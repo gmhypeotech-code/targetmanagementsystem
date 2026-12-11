@@ -1448,6 +1448,18 @@ td b {
     border-radius: 24px;
   }
 }
+
+/* Mobile navigation: solid drawer with tap-outside backdrop */
+.sidebar-backdrop{display:none}
+@media(max-width:1024px){
+ .sidebar{background:var(--surface-solid)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important}
+ .sidebar-backdrop{display:block;position:fixed;inset:0;background:rgba(8,12,24,.48);z-index:39;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+ .sidebar.open~.sidebar-backdrop{opacity:1;visibility:visible}
+}
+.overview-search{margin:0 0 16px}
+.overview-search input{width:100%;max-width:440px;padding:13px 16px;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface-solid);color:var(--text);font:600 14px 'Plus Jakarta Sans',sans-serif;outline:none}
+.overview-search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
 </style>
 <style>
 /* Hide number-field spinner controls in the Initial Monthly Target field only. */
@@ -1456,6 +1468,18 @@ td b {
 #fTarget { -moz-appearance: textfield; appearance: textfield; }
 
 /* Lightweight rendering: keep the layout intact while reducing repaint-heavy effects. */
+
+/* Clear, high-visibility target timeline */
+.cardmeta{align-items:center;gap:12px;flex-wrap:wrap}
+.cardmeta .date-range{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cardmeta .date-chip{display:inline-flex;flex-direction:column;gap:3px;padding:7px 10px;border-radius:10px;font:700 13px 'JetBrains Mono',monospace;line-height:1.15;white-space:nowrap}
+.cardmeta .date-chip small{font:800 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.cardmeta .date-start{color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd}
+.cardmeta .date-end{color:#7c3aed;background:#ede9fe;border:1px solid #ddd6fe}
+.days-remaining{display:inline-flex;align-items:center;justify-content:center;margin-top:0;margin-left:2px;padding:9px 13px;min-height:38px;border-radius:11px;background:#dcfce7;border:1px solid #86efac;color:#166534;font:900 15px 'Plus Jakarta Sans',sans-serif;letter-spacing:.01em;white-space:nowrap}
+.days-remaining:before{content:'⏳';font-size:14px;margin-right:7px}
+@media(max-width:600px){.cardmeta{align-items:flex-start}.cardmeta .date-range{justify-content:flex-start;width:100%}.cardmeta .date-chip{font-size:12px;padding:7px 8px}.days-remaining{font-size:15px;padding:9px 12px}}
+.days-remaining:where(:not(:empty)){}
 .target-card.overview-no-description{grid-template-columns:minmax(0,1fr)}
 .target-card.overview-no-description .target-main{grid-column:1/-1}
 body::before{display:none!important}
@@ -1501,10 +1525,7 @@ body::before{display:none!important}
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span>Team Leads</span>
    </button>
-   <button class="navbtn" data-page="targets">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-    <span>Monthly Targets</span>
-   </button>
+
   </div>
   <div class="sidebottom">
    <div class="navlabel">Account</div>
@@ -1518,17 +1539,19 @@ body::before{display:none!important}
    </button>
   </div>
  </aside>
+ <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
  <main class="main">
   <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><div class="muted" style="font-size:13px" id="welcomeLine">Your monthly performance at a glance</div></div></div><div class="top-actions"><div class="clock"><b id="liveTime">--:--:--</b><span id="liveDate">--/--/----</span></div><button class="btn" id="topTheme" title="Toggle theme">◐</button></div></header>
   <section id="overviewPage">
    <div class="stats"><div class="stat"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat"><div class="k">MONTHLY TARGET</div><div class="v" id="statTarget">0</div></div><div class="stat"><div class="k">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
+   <div class="overview-search adminOnly"><input id="overviewTLSearch" type="search" autocomplete="off" placeholder="Search Team Lead by name…" aria-label="Search Team Leads"></div>
    <div class="panel"><div class="panelhead"><h2 id="overviewMonth">This month's performance</h2><div class="toolbar month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="overviewMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="overviewMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="overviewMonthPick" aria-label="Next month">›</button><input type="month" id="overviewMonthPick" hidden></div></div><div id="overviewCards" class="cards"></div></div>
   </section>
   <section id="teamPage" class="hidden">
    <div class="panel"><div class="panelhead"><h2>Team Leads</h2><button class="btn primary adminOnly" id="addTLBtn">＋ Add Team Lead</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Username</th><th>Target period</th><th>Description</th><th>Actions</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
   </section>
   <section id="targetsPage" class="hidden">
-   <div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
+   <div class="stats target-stats"><div class="stat"><div class="k">TEAM LEADS</div><div class="v" id="targetStatTL">0</div></div><div class="stat"><div class="k">MONTHLY TARGET</div><div class="v" id="targetStatTarget">0</div></div><div class="stat"><div class="k">TOTAL ACHIEVED</div><div class="v" id="targetStatAchieved">0</div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="targetStatRate">0%</div></div></div><div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
   </section>
  </main>
 </div>
@@ -1543,7 +1566,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
 const accountApp=initializeApp(firebaseConfig,"TMSAccountProvisioner"),accountAuth=getAuth(accountApp);
 const ROOT="targetManagementSystem"; // Isolated branch: existing database tables are not overwritten.
 const usernameIndexKey=username=>btoa(String(username||"").trim().toLowerCase()).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
-const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US"),monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`,monthName=k=>{let [y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});},dateFmt=v=>{if(!v)return "—";let d=new Date(v+"T00:00:00");return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;},esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US"),monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`,monthName=k=>{let [y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});},dateFmt=v=>{if(!v)return "—";let d=new Date(v+"T00:00:00");return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;},daysRemainingLabel=v=>{if(!v)return "Days remaining: —";const today=pakistanDateKey(),a=new Date(today+"T00:00:00Z"),b=new Date(String(v).slice(0,10)+"T00:00:00Z"),days=Math.round((b-a)/86400000);return days<0?"Expired":days===0?"Ends today":`${days} days remaining`;},esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let currentUser=null,isAdmin=false,team={},targets={},activeMonth=monthKey(new Date()),unsubs=[],tlTargetUnsubs=[],theme=localStorage.getItem("tms-theme")||"light";
 document.documentElement.dataset.theme=theme;
 let noticeTimer=null;function toast(message){const msg=String(message||"Something went wrong."),isError=/error|failed|incorrect|denied|not found|not linked|not authorized|cannot|could not|please|enter |check |invalid|blocked|wait|network/i.test(msg),isSuccess=/updated|saved|added|deleted|completed|success/i.test(msg);const type=isError?"error":isSuccess?"success":"info",icon=isError?"!":isSuccess?"✓":"i",title=isError?"Something needs attention":isSuccess?"All done":"Notice";$("toastHost").innerHTML=`<div class="toast" role="alertdialog" aria-modal="true"><div class="toastbox ${type}"><div class="toasticon">${icon}</div><div class="toasttitle">${title}</div><div class="toastmessage">${esc(msg)}</div><button class="btn primary" id="noticeOk">Got it</button></div></div>`;$("noticeOk").onclick=()=>{$("toastHost").innerHTML="";if(noticeTimer)clearTimeout(noticeTimer)};$("toastHost").firstElementChild.onclick=e=>{if(e.target.classList.contains("toast"))$("noticeOk").click()};if(noticeTimer)clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$("toastHost").innerHTML=""},9000)}
@@ -1551,7 +1574,7 @@ function tick(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia
 function friendlyError(e,fallback="Something went wrong. Please try again."){const code=String(e?.code||"");if(code.includes("permission-denied")||code==="PERMISSION_DENIED")return "You do not have permission to complete this action. Please contact the administrator.";if(code.includes("network"))return "Connection problem. Check your internet and try again.";if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Login details are incorrect. Check your username/email and password.";if(code.includes("too-many-requests"))return "Too many attempts. Please wait a few minutes and try again.";if(code.includes("email-already-in-use"))return "This login is already in use. Please choose another username.";if(code.includes("weak-password"))return "Choose a stronger password (at least 6 characters).";return fallback}
 function listen(path,cb){const r=ref(db,path);const u=onValue(r,s=>cb(s.val()||{}),e=>toast(friendlyError(e,"Could not load the latest information. Please refresh and try again.")));unsubs.push(u);return u}
 function stopListeners(){unsubs.forEach(u=>u());unsubs=[];tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[]}
-function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=isAdmin?"Overview":"Monthly Target"; }
+function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=isAdmin?"Overview":"Monthly Target"; }
 function showLogin(){stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
 function previousMonth(m){let d=new Date(m+"-01T00:00:00");d.setMonth(d.getMonth()-1);return monthKey(d)}
 function loadTLMonths(){if(isAdmin||!currentUser?.tlId)return;tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[];const id=currentUser.tlId;const selected=[$("overviewMonthPick").value||activeMonth,$("targetMonthPick").value||activeMonth];const months=[...new Set(selected.flatMap(m=>[m,previousMonth(m)]))];months.forEach(m=>{let u=onValue(ref(db,ROOT+"/targets/"+m+"/"+id),snap=>{targets[m]={[id]:snap.val()||{}};renderAll()},e=>toast(friendlyError(e,"Could not load your target details. Please refresh and try again.")));tlTargetUnsubs.push(u)})}
@@ -1634,6 +1657,8 @@ $("loginForm").addEventListener("submit",async e=>{
 function navigate(page){if(!isAdmin&&page!=="overview")page="overview";["overview","team","targets"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=page==="team"?"Team Leads":page==="targets"?"Monthly Targets":(isAdmin?"Overview":"Monthly Target");$("welcomeLine").textContent=isAdmin?"Administrator workspace":"Your monthly target and progress";$("sidebar").classList.remove("open")}
 document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+$("sidebarBackdrop").onclick=()=>$("sidebar").classList.remove("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sidebar").classList.remove("open")});
 function toggleTheme(){theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("tms-theme",theme)}
 $("themeBtn").onclick=$("topTheme").onclick=toggleTheme;
 $("signoutBtn").onclick=async()=>{try{if(auth.currentUser)await signOut(auth)}finally{currentUser=null;isAdmin=false;showLogin()}};
@@ -1645,9 +1670,35 @@ function monthLabel(m){const [y,mo]=m.split("-").map(Number);return new Date(y,m
 function syncMonthNav(){$("overviewMonthLabel").textContent=monthLabel($("overviewMonthPick").value||activeMonth);$("targetMonthLabel").textContent=monthLabel($("targetMonthPick").value||activeMonth)}
 function moveMonthPicker(id,step){const input=$(id);const d=new Date((input.value||activeMonth)+"-01T12:00:00");d.setMonth(d.getMonth()+Number(step));input.value=monthKey(d);if(!isAdmin)loadTLMonths();renderAll()}
 document.querySelectorAll("[data-month-step]").forEach(btn=>btn.addEventListener("click",()=>moveMonthPicker(btn.dataset.monthPicker,btn.dataset.monthStep)));
-function cardHTML(tlId,m,hideDescription=false){let tl=team[tlId];if(!tl)return "";let t=targets[m]?.[tlId]||{},carry=carryFor(tlId,m),previous=previousMonth(m),previousData=targets[previous]?.[tlId]||{},goal=Number(t.target||0),ach=Number(t.achieved||0),total=ach+carry,pct=goal>0?Math.round(total/goal*100):0,status=getStatus({...t,achieved:total},m);let cls=status==="complete"?"complete":status==="expired"?"overdue":"",tag=status==="complete"?'<span class="tag green">COMPLETED</span>':status==="expired"?'<span class="tag red">EXPIRED</span>':'<span class="tag blue">IN PROGRESS</span>',description=t.description||tl.description||"";return `<article class="target-card ${cls}${hideDescription?" overview-no-description":""}"><div class="target-main"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="name">${esc(tl.name)}</div>${tag}</div><div class="muted" style="font-size:11px;margin-top:5px">${esc(monthName(m))}</div><div class="target-numbers"><strong>${fmt(total)}</strong><span>/ ${fmt(goal)} achieved</span></div><div class="progress"><i style="width:${Math.min(100,Math.max(0,pct))}%"></i></div><div class="cardmeta"><b>${pct}%</b><span>${dateFmt(t.startDate||tl.startDate)} – ${dateFmt(t.endDate||tl.endDate)}</span></div>${carry?`<div class="excess"><b>＋ ${fmt(carry)} LAST MONTH SURPLUS</b><br><span style="font-weight:500">${esc(monthName(previous))}: ${fmt(Number(previousData.achieved||0))} achieved − ${fmt(Number(previousData.target||0))} target. Added to this month only.</span></div>`:""}<div class="cardactions">${isAdmin?`<button class="btn small" onclick="window.editTarget('${tlId}','${m}')">Edit target</button>`:`${status!=="expired"&&tlCanEditTarget(tlId,m)?`<button class="btn small primary" onclick="window.updateAchieved('${tlId}','${m}')">Update achieved</button>`:""}`}${isAdmin?`<button class="btn small" onclick="window.editTL('${tlId}')">Edit TL</button>`:""}</div></div>${hideDescription?"":`<aside class="target-description ${description?"":"emptydesc"}"><div class="description-head"><h4>Description</h4>${!isAdmin&&status!=="expired"&&tlCanEditTarget(tlId,m)?`<button class="btn small description-edit" onclick="window.editDescription('${tlId}','${m}')" title="Edit description"><span aria-hidden="true">✎</span> Edit</button>`:""}</div><p>${description?esc(description):"No description added."}</p></aside>`}</article>`}
-function renderAll(){if(!currentUser)return;let m=$("overviewMonthPick").value||activeMonth,tm=$("targetMonthPick").value||activeMonth;syncMonthNav();$("overviewMonth").textContent=monthName(m)+" performance";let visible=Object.keys(team).filter(id=>isAdmin||id===currentUser.tlId),list=visible.map(id=>targets[m]?.[id]||{}),sumT=list.reduce((a,t)=>a+Number(t.target||0),0),sumA=visible.reduce((a,id)=>a+Number(targets[m]?.[id]?.achieved||0)+carryFor(id,m),0);$("statTL").textContent=visible.length;$("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRate").textContent=(sumT?Math.round(sumA/sumT*100):0)+"%";$("overviewCards").innerHTML=visible.length?visible.map(id=>cardHTML(id,m,isAdmin)).join(""):'<div class="empty">No Team Leads added yet.</div>';let filter=$("targetTLFilter").value;let ids=visible.filter(id=>!filter||id===filter);$("targetCards").innerHTML=ids.length?ids.map(id=>cardHTML(id,tm)).join(""):'<div class="empty">No monthly target records found.</div>';if(isAdmin){$("teamRows").innerHTML=Object.entries(team).map(([id,t])=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.username)}</td><td>${esc(t.period||"Monthly")}</td><td>${esc(t.description||"—")}</td><td><button class="btn small" onclick="window.editTL('${id}')">Edit</button> <button class="btn small danger" onclick="window.deleteTL('${id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No Team Leads yet.</td></tr>';$("targetTLFilter").innerHTML='<option value="">All Team Leads</option>'+Object.entries(team).map(([id,t])=>`<option value="${id}">${esc(t.name)}</option>`).join("");}}
+function cardHTML(tlId,m,hideDescription=false){let tl=team[tlId];if(!tl)return "";let t=targets[m]?.[tlId]||{},carry=carryFor(tlId,m),previous=previousMonth(m),previousData=targets[previous]?.[tlId]||{},goal=Number(t.target||0),ach=Number(t.achieved||0),total=ach+carry,pct=goal>0?Math.round(total/goal*100):0,status=getStatus({...t,achieved:total},m);let cls=status==="complete"?"complete":status==="expired"?"overdue":"",tag=status==="complete"?'<span class="tag green">COMPLETED</span>':status==="expired"?'<span class="tag red">EXPIRED</span>':'<span class="tag blue">IN PROGRESS</span>',description=t.description||tl.description||"";return `<article class="target-card ${cls}${hideDescription?" overview-no-description":""}"><div class="target-main"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="name">${esc(tl.name)}</div>${tag}</div><div class="muted" style="font-size:11px;margin-top:5px">${esc(monthName(m))}</div><div class="target-numbers"><strong>${fmt(total)}</strong><span>/ ${fmt(goal)} achieved</span></div><div class="progress"><i style="width:${Math.min(100,Math.max(0,pct))}%"></i></div><div class="cardmeta"><b>${pct}%</b><div class="date-range"><span class="date-chip date-start"><small>Start date</small>${dateFmt(t.startDate||tl.startDate)}</span><span class="date-chip date-end"><small>End date</small>${dateFmt(t.endDate||tl.endDate)}</span><strong class="days-remaining">${daysRemainingLabel(t.endDate||tl.endDate)}</strong></div></div>${carry?`<div class="excess"><b>＋ ${fmt(carry)} LAST MONTH SURPLUS</b><br><span style="font-weight:500">${esc(monthName(previous))}: ${fmt(Number(previousData.achieved||0))} achieved − ${fmt(Number(previousData.target||0))} target. Added to this month only.</span></div>`:""}<div class="cardactions">${isAdmin?`<button class="btn small" onclick="window.editTarget('${tlId}','${m}')">Edit target</button>`:`${status!=="expired"&&tlCanEditTarget(tlId,m)?`<button class="btn small primary" onclick="window.updateAchieved('${tlId}','${m}')">Update achieved</button>`:""}`}${isAdmin?`<button class="btn small" onclick="window.editTL('${tlId}')">Edit TL</button>`:""}</div></div>${hideDescription?"":`<aside class="target-description ${description?"":"emptydesc"}"><div class="description-head"><h4>Description</h4>${!isAdmin&&status!=="expired"&&tlCanEditTarget(tlId,m)?`<button class="btn small description-edit" onclick="window.editDescription('${tlId}','${m}')" title="Edit description"><span aria-hidden="true">✎</span> Edit</button>`:""}</div><p>${description?esc(description):"No description added."}</p></aside>`}</article>`}
+function renderAll(){
+ if(!currentUser)return;
+ let m=$("overviewMonthPick").value||activeMonth,tm=$("targetMonthPick").value||activeMonth;
+ syncMonthNav();$("overviewMonth").textContent=monthName(m)+" performance";
+ let visible=Object.keys(team).filter(id=>isAdmin||id===currentUser.tlId);
+ if(isAdmin){const q=($("overviewTLSearch")?.value||"").trim().toLocaleLowerCase();if(q)visible=visible.filter(id=>String(team[id]?.name||"").toLocaleLowerCase().includes(q));}
+ let list=visible.map(id=>targets[m]?.[id]||{}),sumT=list.reduce((a,t)=>a+Number(t.target||0),0),sumA=visible.reduce((a,id)=>a+Number(targets[m]?.[id]?.achieved||0)+carryFor(id,m),0);
+ $("statTL").textContent=visible.length;$("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRate").textContent=(sumT?Math.round(sumA/sumT*100):0)+"%";
+ $("overviewCards").innerHTML=visible.length?visible.map(id=>cardHTML(id,m,false)).join(""):'<div class="empty">No Team Leads added yet.</div>';
+ if(isAdmin){
+  const filterEl=$("targetTLFilter"),previousFilter=filterEl.value;
+  const options='<option value="">All Team Leads</option>'+Object.entries(team).map(([id,t])=>`<option value="${esc(id)}">${esc(t.name)}</option>`).join("");
+  if(filterEl.innerHTML!==options)filterEl.innerHTML=options;
+  filterEl.value=team[previousFilter]?previousFilter:"";
+  $("teamRows").innerHTML=Object.entries(team).map(([id,t])=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.username)}</td><td>${esc(t.period||"Monthly")}</td><td>${esc(t.description||"—")}</td><td><button class="btn small" onclick="window.editTL('${id}')">Edit</button> <button class="btn small danger" onclick="window.deleteTL('${id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No Team Leads yet.</td></tr>';
+ }
+ const filter=isAdmin?$("targetTLFilter").value:"";
+ const targetIds=visible.filter(id=>!filter||id===filter);
+ const targetGoal=targetIds.reduce((a,id)=>a+Number(targets[tm]?.[id]?.target||0),0);
+ const targetAchieved=targetIds.reduce((a,id)=>a+Number(targets[tm]?.[id]?.achieved||0)+carryFor(id,tm),0);
+ $("targetStatTL").textContent=targetIds.length;
+ $("targetStatTarget").textContent=fmt(targetGoal);
+ $("targetStatAchieved").textContent=fmt(targetAchieved);
+ $("targetStatRate").textContent=(targetGoal?Math.round(targetAchieved/targetGoal*100):0)+"%";
+ $("targetCards").innerHTML=targetIds.length?targetIds.map(id=>cardHTML(id,tm)).join(""):'<div class="empty">No monthly target records found.</div>';
+}
 $("targetTLFilter").addEventListener("change",renderAll);
+$("overviewTLSearch").addEventListener("input",renderAll);
 $("overviewMonthPick").value=activeMonth;$("targetMonthPick").value=activeMonth;syncMonthNav();
 function modal(title,body,saveText,onSave){$("modalHost").innerHTML=`<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="btn small" id="closeModal">✕</button></div>${body}<div class="modalfoot"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="saveModal">${saveText}</button></div></div></div>`;$("closeModal").onclick=$("cancelModal").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target.id==="modalBack")closeModal()};$("saveModal").onclick=onSave}
 function closeModal(){$("modalHost").innerHTML=""}
