@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Target Management System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%236366f1%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%238b5cf6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2229%22 cy=%2235%22 r=%2217%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22/%3E%3Ccircle cx=%2229%22 cy=%2235%22 r=%229%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22/%3E%3Cpath d=%22M29 35 49 15m-10 0h10v10%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   ARCHITECTURAL LUXURY DESIGN TOKENS (ALABASTER & OBSIDIAN GLASS)
+   ========================================================================== */
+:root {
+  --bg: #f3f5f9;
+  --bg-aurora-1: rgba(99, 102, 241, 0.11);
+  --bg-aurora-2: rgba(16, 185, 129, 0.08);
+  --bg-aurora-3: rgba(168, 85, 247, 0.07);
+  --dot-color: rgba(15, 23, 42, 0.065);
+
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+  --surface-subtle: rgba(241, 245, 249, 0.85);
+  --surface-hover: rgba(238, 242, 255, 0.75);
+
+  --text: #090d16;
+  --text-secondary: #334155;
+  --muted: #64748b;
+
+  --border: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --rim-light: rgba(255, 255, 255, 0.85);
+
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-bright: #6366f1;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-glow: rgba(79, 70, 229, 0.28);
+
+  --green: #059669;
+  --green-bright: #10b981;
+  --green-soft: rgba(16, 185, 129, 0.11);
+  --green-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 253, 245, 0.94) 100%);
+  --green-border: rgba(16, 185, 129, 0.45);
+  --green-glow: rgba(16, 185, 129, 0.18);
+
+  --red: #e11d48;
+  --red-bright: #f43f5e;
+  --red-soft: rgba(244, 63, 94, 0.10);
+  --red-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 241, 242, 0.94) 100%);
+  --red-border: rgba(244, 63, 94, 0.45);
+  --red-glow: rgba(244, 63, 94, 0.18);
+
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.10);
+
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 28px 60px -15px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.04);
+
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --smooth: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #05070d;
+  --bg-aurora-1: rgba(99, 102, 241, 0.18);
+  --bg-aurora-2: rgba(16, 185, 129, 0.11);
+  --bg-aurora-3: rgba(139, 92, 246, 0.13);
+  --dot-color: rgba(255, 255, 255, 0.055);
+
+  --surface: rgba(14, 19, 32, 0.74);
+  --surface-solid: #0d121f;
+  --surface-elevated: rgba(19, 26, 44, 0.88);
+  --surface-subtle: rgba(22, 30, 50, 0.78);
+  --surface-hover: rgba(99, 102, 241, 0.12);
+
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --muted: #8b9bb4;
+
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --rim-light: rgba(255, 255, 255, 0.09);
+
+  --accent: #818cf8;
+  --accent-2: #a78bfa;
+  --accent-bright: #6366f1;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-glow: rgba(99, 102, 241, 0.36);
+
+  --green: #34d399;
+  --green-bright: #10b981;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --green-surface: linear-gradient(155deg, rgba(14, 21, 35, 0.9) 0%, rgba(6, 44, 34, 0.75) 100%);
+  --green-border: rgba(52, 211, 153, 0.42);
+  --green-glow: rgba(16, 185, 129, 0.22);
+
+  --red: #fb7185;
+  --red-bright: #f43f5e;
+  --red-soft: rgba(251, 113, 133, 0.14);
+  --red-surface: linear-gradient(155deg, rgba(17, 19, 34, 0.9) 0%, rgba(56, 15, 28, 0.75) 100%);
+  --red-border: rgba(251, 113, 133, 0.42);
+  --red-glow: rgba(244, 63, 94, 0.22);
+
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.14);
+
+  --input-bg: rgba(9, 13, 24, 0.85);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 16px 38px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--rim-light);
+  --shadow-lg: 0 32px 72px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 var(--rim-light);
+}
+
+/* ==========================================================================
+   GLOBAL RESET & AMBIENT ATMOSPHERE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 12% -8%, var(--bg-aurora-1), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 92% 8%, var(--bg-aurora-3), transparent 55%),
+    radial-gradient(ellipse 70% 55% at 75% 105%, var(--bg-aurora-2), transparent 60%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 0.35s var(--smooth), color 0.35s var(--smooth);
+}
+
+/* Architectural micro-dot matrix overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 40%, transparent 100%);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+/* Luxury Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 155, 180, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 155, 180, 0.55);
+}
+
+/* ==========================================================================
+   EXECUTIVE LOGIN PORTAL (FLOATING AURORA GLASS VAULT)
+   ========================================================================== */
+.login-wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login {
+  position: relative;
+  width: min(448px, 100%);
+  background: var(--surface-elevated);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  padding: 40px 36px 34px;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
+  animation: vaultReveal 0.65s var(--spring) both;
+}
+
+.login::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 36px;
+  right: 36px;
+  height: 2px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  opacity: 0.85;
+}
+
+@keyframes vaultReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 700 17.5px/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.brand small {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  margin-top: 3px;
+  color: var(--accent) !important;
+}
+
+.logo {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #7c3aed 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.login h1 {
+  font: 700 28px/1.15 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+  margin: 30px 0 6px;
+}
+
+.login > p.muted {
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   PRECISION INPUTS & TACTILE BUTTONS
+   ========================================================================== */
+.field {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.field label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input, textarea, select {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  background: var(--input-bg);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.22s var(--smooth), box-shadow 0.22s var(--smooth), background-color 0.22s;
+}
+
+input:hover, textarea:hover, select:hover {
+  border-color: var(--accent);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-sm);
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
+  transition: transform 0.22s var(--spring), background-color 0.2s, border-color 0.2s, box-shadow 0.22s, color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.14);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 55%, var(--accent-2) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 22px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 14px 28px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn.danger {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: var(--red-border);
+  box-shadow: none;
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: var(--red-bright);
+  color: #ffffff;
+  border-color: var(--red-bright);
+  box-shadow: 0 8px 20px -6px var(--red-glow);
+}
+
+.btn.small {
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login .btn {
+  width: 100%;
+  padding: 13.5px 20px;
+  margin-top: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 14px;
+}
+
+/* ==========================================================================
+   FLOATING GLASSMORPHIC WORKSPACE SHELL & NAVIGATION RAIL
+   ========================================================================== */
+.app {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  gap: 22px;
+  padding: 18px;
+  min-height: 100vh;
+  max-width: 1640px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  background: var(--surface);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: sticky;
+  top: 18px;
+  height: calc(100vh - 36px);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
+  z-index: 20;
+}
+
+.sidebar .brand {
+  padding: 4px 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.navlabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0 14px 10px;
+}
+
+.navbtn {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--muted);
+  padding: 11.5px 14px;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.22s var(--spring);
+}
+
+.navbtn svg {
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: transform 0.22s var(--spring), opacity 0.2s, color 0.2s;
+}
+
+.navbtn:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+  transform: translateX(3px);
+}
+
+.navbtn:hover svg {
+  opacity: 1;
+}
+
+.navbtn.active {
+  background: linear-gradient(135deg, var(--accent-soft) 0%, rgba(139, 92, 246, 0.08) 100%);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.25), var(--shadow-sm);
+}
+
+.navbtn.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24%;
+  bottom: 24%;
+  width: 3.5px;
+  border-radius: 0 99px 99px 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.navbtn.active svg {
+  opacity: 1;
+  color: var(--accent);
+  transform: scale(1.06);
+}
+
+.sidebottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   EXECUTIVE COMMAND TOPBAR & SWISS-CHRONOMETER PKT CLOCK
+   ========================================================================== */
+.main {
+  min-width: 0;
+  padding: 4px 6px 44px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px 22px;
+  background: var(--surface);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
+}
+
+.topbar h1 {
+  font: 700 24px/1.15 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0 0 3px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+#topTheme {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 14px;
+  font-size: 17px;
+}
+
+/* Swiss-Chronometer Telemetry Clock */
+.clock {
+  position: relative;
+  min-width: 198px;
+  padding: 10px 18px 10px 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
+  text-align: right;
+  line-height: 1.15;
+}
+
+.clock::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  box-shadow: 0 0 0 4px var(--green-soft), 0 0 12px var(--green-bright);
+  animation: beaconPulse 2.2s infinite ease-in-out;
+}
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.45; transform: translateY(-50%) scale(0.82); }
+}
+
+.clock b {
+  display: block;
+  font: 700 21px/1.1 'JetBrains Mono', monospace;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock span {
+  display: block;
+  margin-top: 3px;
+  font: 600 10.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SCULPTED BENTO KPI CARDS
+   ========================================================================== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
+  transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.28s;
+}
+
+.stat::before {
+  content: "";
+  position: absolute;
+  top: -35px;
+  right: -35px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  pointer-events: none;
+  transition: transform 0.35s var(--spring);
+}
+
+.stat:nth-child(2)::before {
+  background: radial-gradient(circle, var(--blue-soft) 0%, transparent 70%);
+}
+
+.stat:nth-child(3)::before {
+  background: radial-gradient(circle, var(--green-soft) 0%, transparent 70%);
+}
+
+.stat:nth-child(4)::before {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+}
+
+.stat::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 2.5px;
+  border-radius: 99px 99px 0 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0.35;
+  transition: opacity 0.28s var(--smooth);
+}
+
+.stat:nth-child(2)::after {
+  background: linear-gradient(90deg, var(--blue), #38bdf8);
+}
+
+.stat:nth-child(3)::after {
+  background: linear-gradient(90deg, var(--green), #34d399);
+}
+
+.stat:nth-child(4)::after {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
+  border-color: var(--border-strong);
+}
+
+.stat:hover::before {
+  transform: scale(1.25);
+}
+
+.stat:hover::after {
+  opacity: 1;
+}
+
+.stat .k {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stat .v {
+  font: 700 32px/1.1 'Space Grotesk', sans-serif;
+  letter-spacing: -0.035em;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   GLASS WORKSPACE PANELS & SLEEK PILL MONTH NAVIGATOR
+   ========================================================================== */
+.panel {
+  background: var(--surface);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 26px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
+}
+
+.panelhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panelhead h2 {
+  font: 700 19px/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.toolbar input, .toolbar select {
+  width: auto;
+  min-width: 185px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 14px;
+}
+
+/* Pill Month Switcher */
+.month-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.month-nav .month-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font: 700 18px/1 'Space Grotesk', sans-serif;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s var(--spring);
+}
+
+.month-nav .month-arrow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.month-nav .month-arrow:active {
+  transform: scale(0.94);
+}
+
+.month-nav .month-label {
+  min-width: 146px;
+  padding: 0 10px;
+  text-align: center;
+  font: 700 13px/1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   LUXURY EXECUTIVE TARGET CARDS (FULL-CARD LUMINOUS STATUS & SHIMMER)
+   ========================================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+  gap: 20px;
+}
+
+.target-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(240px, 290px);
+  gap: 22px;
+  align-items: stretch;
+  min-height: 232px;
+  transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.28s;
+}
+
+/* Top ambient status bar on every card */
+.target-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0.7;
+  transition: opacity 0.25s;
+}
+
+.target-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
+  border-color: var(--accent);
+}
+
+/* COMPLETED STATE: Luminous Emerald Surface + Border + Glow */
+.target-card.complete {
+  background: var(--green-surface);
+  border-color: var(--green-border);
+  box-shadow: var(--shadow-sm), 0 10px 30px -10px var(--green-glow), inset 0 1px 0 var(--rim-light);
+}
+
+.target-card.complete::before {
+  background: linear-gradient(90deg, #059669, var(--green-bright), #34d399);
+  opacity: 1;
+}
+
+.target-card.complete:hover {
+  border-color: var(--green-bright);
+  box-shadow: var(--shadow-md), 0 16px 38px -10px var(--green-glow);
+}
+
+/* OVERDUE STATE: Luminous Crimson Surface + Border + Glow */
+.target-card.overdue {
+  background: var(--red-surface);
+  border-color: var(--red-border);
+  box-shadow: var(--shadow-sm), 0 10px 30px -10px var(--red-glow), inset 0 1px 0 var(--rim-light);
+}
+
+.target-card.overdue::before {
+  background: linear-gradient(90deg, #be123c, var(--red-bright), #fb7185);
+  opacity: 1;
+}
+
+.target-card.overdue:hover {
+  border-color: var(--red-bright);
+  box-shadow: var(--shadow-md), 0 16px 38px -10px var(--red-glow);
+}
+
+.target-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.target-card .name {
+  font: 700 17px/1.25 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Luminous Status Pills */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4.5px 10.5px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.tag.green {
+  color: var(--green);
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+
+.tag.red {
+  color: var(--red);
+  background: var(--red-soft);
+  border-color: var(--red-border);
+}
+
+.tag.blue {
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Metric Readout & Liquid Shimmer Progress Bar */
+.target-numbers {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 18px 0 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.target-numbers strong {
+  font: 700 30px/1 'Space Grotesk', sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.target-numbers span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.progress {
+  height: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  padding: 1px;
+}
+
+.progress > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.7s var(--spring);
+}
+
+.progress > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  animation: liquidShimmer 2.4s infinite linear;
+}
+
+@keyframes liquidShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.complete .progress > i {
+  background: linear-gradient(90deg, #059669 0%, var(--green-bright) 100%);
+}
+
+.overdue .progress > i {
+  background: linear-gradient(90deg, #be123c 0%, var(--red-bright) 100%);
+}
+
+.cardmeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardmeta b {
+  font: 700 12px 'JetBrains Mono', monospace;
+  color: var(--text);
+}
+
+/* Previous Month Surplus Banner */
+.excess {
+  margin-top: 14px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.excess span {
+  display: inline-block;
+  margin-top: 2px;
+  opacity: 0.92;
+}
+
+.cardactions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* Right Column: Description Compartment */
+.target-description {
+  border-left: 1px solid var(--border);
+  padding: 2px 4px 2px 20px;
+  min-width: 0;
+  max-height: 232px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.description-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.target-description h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.description-edit {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  border-color: rgba(129, 140, 248, 0.35);
+  background: var(--accent-soft);
+}
+
+.description-edit:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.description-edit span {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.target-description p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.target-description.emptydesc p {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   ARCHITECTURAL DATA TABLE (TEAM LEADS)
+   ========================================================================== */
+.tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  text-align: left;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+th {
+  background: var(--surface-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+tbody tr {
+  transition: background-color 0.18s var(--smooth);
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td b {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   FROSTED GLASS MODALS & EXECUTIVE TOAST DIALOGS
+   ========================================================================== */
+.modalback {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 15, 0.68);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+  animation: backdropIn 0.22s var(--smooth);
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  position: relative;
+  width: min(565px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
+  animation: modalSpring 0.32s var(--spring);
+}
+
+@keyframes modalSpring {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modalhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalhead h2 {
+  font: 700 20px/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+}
+
+.formgrid .full {
+  grid-column: 1 / -1;
+}
+
+.modalfoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Executive Notice Overlay */
+.toast {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 7, 15, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 100;
+}
+
+.toastbox {
+  width: min(415px, 100%);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  padding: 30px 28px;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
+  text-align: center;
+  animation: modalSpring 0.28s var(--spring);
+}
+
+.toasticon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  font: 700 24px/1 'Space Grotesk', sans-serif;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+}
+
+.toastbox.error .toasticon {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: var(--red-border);
+}
+
+.toastbox.success .toasticon {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: var(--green-border);
+}
+
+.toasttitle {
+  font: 700 20px/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.toastmessage {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.toastbox .btn {
+  min-width: 132px;
+  margin-top: 22px;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.mobilemenu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 14px;
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADAPTATION (DESKTOP, TABLET, MOBILE)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 0;
+  }
+  .sidebar {
+    position: fixed;
+    z-index: 40;
+    left: -300px;
+    top: 12px;
+    bottom: 12px;
+    height: auto;
+    width: 274px;
+    box-shadow: var(--shadow-lg);
+    transition: left 0.34s var(--spring);
+  }
+  .sidebar.open {
+    left: 12px;
+  }
+  .mobilemenu {
+    display: inline-flex;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 740px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .target-card {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 42%);
+    gap: 16px;
+    padding: 20px;
+  }
+  .target-description {
+    padding-left: 16px;
+    max-height: 210px;
+  }
+}
+
+@media (max-width: 580px) {
+  .app {
+    padding: 10px;
+  }
+  .target-card {
+    grid-template-columns: 1fr;
+  }
+  .target-description {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 14px 0 0;
+    max-height: 135px;
+  }
+  .topbar {
+    padding: 14px 16px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+  }
+  .topbar h1 {
+    font-size: 20px;
+  }
+  .clock {
+    min-width: 0;
+    padding: 8px 12px 8px 28px;
+    border-radius: 13px;
+  }
+  .clock::before {
+    left: 11px;
+    width: 7px;
+    height: 7px;
+  }
+  .clock b {
+    font-size: 16.5px;
+  }
+  .clock span {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+  .stats {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .stat .v {
+    font-size: 24px;
+  }
+  .panel {
+    padding: 18px 15px;
+    border-radius: 20px;
+  }
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+  .formgrid .full {
+    grid-column: auto;
+  }
+  .login {
+    padding: 30px 22px;
+    border-radius: 24px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-wrap">
+ <div class="login">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="20" cy="28" r="15" fill="none" stroke="white" stroke-width="3.5"/><circle cx="20" cy="28" r="7" fill="none" stroke="white" stroke-width="3.5"/><path d="M20 28 39 9m-10 0h10v10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Target Management<small class="muted" style="display:block;font:500 11px 'Plus Jakarta Sans'">TEAM PERFORMANCE PORTAL</small></div></div>
+  <h1>Welcome back</h1><p class="muted">Sign in to manage monthly team targets.</p>
+  <form id="loginForm">
+   <div class="field"><label>LOGIN AS</label><select id="loginRole"><option value="admin">Administrator</option><option value="tl">Team Lead</option></select></div>
+   <div class="field"><label id="loginIdLabel">ADMIN EMAIL</label><input id="loginId" type="email" placeholder="admin@example.com" required></div>
+   <div class="field"><label>PASSWORD</label><input id="loginPass" type="password" placeholder="Enter password" required></div>
+   <button class="btn primary" id="loginBtn">Sign in securely</button>
+  </form>
+  <p class="hint" style="margin:20px 0 0;text-align:center">Pakistan Standard Time · PKT (UTC+05:00)</p>
+ </div>
+</div>
+<div id="appScreen" class="app hidden">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="20" cy="28" r="15" fill="none" stroke="white" stroke-width="3.5"/><circle cx="20" cy="28" r="7" fill="none" stroke="white" stroke-width="3.5"/><path d="M20 28 39 9m-10 0h10v10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Target Management<small class="muted" style="display:block;font:500 11px 'Plus Jakarta Sans'">WORKSPACE</small></div></div>
+  <div>
+   <div class="navlabel">Workspace</div>
+   <button class="navbtn active" data-page="overview">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Overview</span>
+   </button>
+   <button class="navbtn adminOnly" data-page="team">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Team Leads</span>
+   </button>
+   <button class="navbtn" data-page="targets">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    <span>Monthly Targets</span>
+   </button>
+  </div>
+  <div class="sidebottom">
+   <div class="navlabel">Account</div>
+   <button class="navbtn" id="themeBtn">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    <span>Toggle appearance</span>
+   </button>
+   <button class="navbtn" id="signoutBtn">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    <span>Sign out</span>
+   </button>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><div class="muted" style="font-size:13px" id="welcomeLine">Your monthly performance at a glance</div></div></div><div class="top-actions"><div class="clock"><b id="liveTime">--:--:--</b><span id="liveDate">--/--/----</span></div><button class="btn" id="topTheme" title="Toggle theme">◐</button></div></header>
+  <section id="overviewPage">
+   <div class="stats"><div class="stat"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat"><div class="k">MONTHLY TARGET</div><div class="v" id="statTarget">0</div></div><div class="stat"><div class="k">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
+   <div class="panel"><div class="panelhead"><h2 id="overviewMonth">This month's performance</h2><div class="toolbar month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="overviewMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="overviewMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="overviewMonthPick" aria-label="Next month">›</button><input type="month" id="overviewMonthPick" hidden></div></div><div id="overviewCards" class="cards"></div></div>
+  </section>
+  <section id="teamPage" class="hidden">
+   <div class="panel"><div class="panelhead"><h2>Team Leads</h2><button class="btn primary adminOnly" id="addTLBtn">＋ Add Team Lead</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Username</th><th>Target period</th><th>Description</th><th>Actions</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
+  </section>
+  <section id="targetsPage" class="hidden">
+   <div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
+  </section>
+ </main>
+</div>
+<div id="modalHost"></div><div id="toastHost"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getDatabase,ref,set,update,remove,onValue,get,child} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+
+const firebaseConfig={apiKey:"AIzaSyAR0hv4NFLBCwXkHnOEgEjJ8ZPqhx1udKo",authDomain:"artgallery-427a4.firebaseapp.com",databaseURL:"https://artgallery-427a4-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"artgallery-427a4",storageBucket:"artgallery-427a4.firebasestorage.app",messagingSenderId:"1089466181792",appId:"1:1089466181792:web:ca2536dc0c8ffd28bf81c5",measurementId:"G-BEX5KL87DZ"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
+const accountApp=initializeApp(firebaseConfig,"TMSAccountProvisioner"),accountAuth=getAuth(accountApp);
+const ROOT="targetManagementSystem"; // Isolated branch: existing database tables are not overwritten.
+const usernameIndexKey=username=>btoa(String(username||"").trim().toLowerCase()).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US"),monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`,monthName=k=>{let [y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});},dateFmt=v=>{if(!v)return "—";let d=new Date(v+"T00:00:00");return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;},esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let currentUser=null,isAdmin=false,team={},targets={},activeMonth=monthKey(new Date()),unsubs=[],tlTargetUnsubs=[],theme=localStorage.getItem("tms-theme")||"light";
+document.documentElement.dataset.theme=theme;
+let noticeTimer=null;function toast(message){const msg=String(message||"Something went wrong."),isError=/error|failed|incorrect|denied|not found|not linked|not authorized|cannot|could not|please|enter |check |invalid|blocked|wait|network/i.test(msg),isSuccess=/updated|saved|added|deleted|completed|success/i.test(msg);const type=isError?"error":isSuccess?"success":"info",icon=isError?"!":isSuccess?"✓":"i",title=isError?"Something needs attention":isSuccess?"All done":"Notice";$("toastHost").innerHTML=`<div class="toast" role="alertdialog" aria-modal="true"><div class="toastbox ${type}"><div class="toasticon">${icon}</div><div class="toasttitle">${title}</div><div class="toastmessage">${esc(msg)}</div><button class="btn primary" id="noticeOk">Got it</button></div></div>`;$("noticeOk").onclick=()=>{$("toastHost").innerHTML="";if(noticeTimer)clearTimeout(noticeTimer)};$("toastHost").firstElementChild.onclick=e=>{if(e.target.classList.contains("toast"))$("noticeOk").click()};if(noticeTimer)clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$("toastHost").innerHTML=""},9000)}
+function tick(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));$("liveTime").textContent=d.toLocaleTimeString("en-GB",{hour12:false});$("liveDate").textContent=dateFmt(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)}tick();setInterval(tick,1000);
+function listen(path,cb){const r=ref(db,path);const u=onValue(r,s=>cb(s.val()||{}),e=>toast("Database: "+e.message));unsubs.push(u);return u}
+function stopListeners(){unsubs.forEach(u=>u());unsubs=[];tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[]}
+function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=isAdmin?"Overview":"Monthly Target"; }
+function showLogin(){stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
+function previousMonth(m){let d=new Date(m+"-01T00:00:00");d.setMonth(d.getMonth()-1);return monthKey(d)}
+function loadTLMonths(){if(isAdmin||!currentUser?.tlId)return;tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[];const id=currentUser.tlId;const selected=[$("overviewMonthPick").value||activeMonth,$("targetMonthPick").value||activeMonth];const months=[...new Set(selected.flatMap(m=>[m,previousMonth(m)]))];months.forEach(m=>{let u=onValue(ref(db,ROOT+"/targets/"+m+"/"+id),snap=>{targets[m]={[id]:snap.val()||{}};renderAll()},e=>toast("Target read failed: "+e.message));tlTargetUnsubs.push(u)})}
+function initData(){stopListeners();team={};targets={};if(isAdmin){listen(ROOT+"/team",v=>{team=v;renderAll()});listen(ROOT+"/targets",v=>{targets=v;renderAll()})}else{let id=currentUser.tlId;listen(ROOT+"/team/"+id,v=>{team=v?{[id]:v}:{};renderAll()});loadTLMonths()}}
+onAuthStateChanged(auth,async user=>{
+ if(!user){currentUser=null;isAdmin=false;return}
+ try{
+  if((user.email||"").toLowerCase()==="hypeotech@gmail.com"){
+   currentUser={uid:user.uid,email:user.email,role:"admin"};isAdmin=true;
+  }else{
+   let profile=null;
+   const profileSnap=await get(ref(db,ROOT+"/tlAuth/"+user.uid));
+   if(profileSnap.exists()) profile=profileSnap.val();
+   // Backward-compatible recovery for Team Leads whose tlAuth profile is missing.
+   if(!profile || !profile.tlId){
+    const teamSnap=await get(ref(db,ROOT+"/team"));
+    const all=teamSnap.val()||{};
+    const match=Object.entries(all).find(([id,t])=>t && (t.authUid===user.uid || (t.authEmail||"").toLowerCase()===(user.email||"").toLowerCase()));
+    if(match){profile={...(profile||{}),tlId:match[0],name:match[1].name||"Team Lead",username:match[1].username||""};}
+   }
+   if(!profile || !profile.tlId){
+    await signOut(auth);toast("This Firebase account is not linked to an active Team Lead. Ask the administrator to edit and save this Team Lead login.");return;
+   }
+   currentUser={uid:user.uid,role:"tl",tlId:profile.tlId,name:profile.name||"Team Lead"};isAdmin=false;
+  }
+  showApp();initData();navigate("overview");
+ }catch(e){toast("Login verification failed: "+(e.code||e.message));try{await signOut(auth)}catch(_){}}
+});
+$("loginRole").addEventListener("change",()=>{let tl=$("loginRole").value==="tl";$("loginIdLabel").textContent=tl?"TEAM LEAD USERNAME":"ADMIN EMAIL";$("loginId").type=tl?"text":"email";$("loginId").placeholder=tl?"Enter username":"admin@example.com"});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const role=$("loginRole").value,id=$("loginId").value.trim(),pass=$("loginPass").value;
+ $("loginBtn").disabled=true;$("loginBtn").textContent="Signing in…";
+ try{
+  if(!id || !pass){toast("Please enter your login ID and password.");return}
+  if(role==="admin"){
+   // Firebase email sign-in is case-insensitive; normalize whitespace/case before sending.
+   const adminEmail=id.toLowerCase();
+   await signInWithEmailAndPassword(auth,adminEmail,pass);
+  }else{
+   const key=id.toLowerCase();
+   if(!key || !pass){toast("Enter your Team Lead username and password.");return}
+   let account=null;
+   // New safe index supports usernames containing dots; old records remain supported.
+   const indexed=await get(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(key)));
+   if(indexed.exists()) account=indexed.val();
+   if(!account && /^[a-z0-9_-]{3,32}$/.test(key)){
+    const legacy=await get(ref(db,ROOT+"/usernameLookup/"+key));
+    if(legacy.exists()) account=legacy.val();
+   }
+   // Recover older/missing username lookup entries from the Team Lead records.
+   if(!account || !account.authEmail){
+    const teamSnap=await get(ref(db,ROOT+"/team"));
+    const all=teamSnap.val()||{};
+    const match=Object.entries(all).find(([tlId,t])=>t && String(t.username||"").trim().toLowerCase()===key);
+    if(match) account={...(account||{}),tlId:match[0],authEmail:match[1].authEmail||"",name:match[1].name||"Team Lead"};
+   }
+   if(!account || !account.authEmail){
+    toast("Team Lead username not found or its login is not linked. Ask admin to edit this Team Lead and set a password.");return;
+   }
+   await signInWithEmailAndPassword(auth,account.authEmail,pass);
+  }
+ }catch(err){
+  const code=String(err?.code||"");
+  const raw=String(err?.message||"");
+  let message="Login request failed. Please try again.";
+  // Firebase Identity Toolkit commonly returns HTTP 400 for rejected credentials.
+  if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(code)){
+   message="Firebase rejected the login details (HTTP 400 / INVALID_LOGIN_CREDENTIALS). Check the exact email/username and password. If this is a Team Lead account, ask the admin to reset its password from Team Leads.";
+  }else if(code==="auth/too-many-requests")message="Too many attempts. Please wait a few minutes and try again.";
+  else if(code==="auth/network-request-failed")message="Network error. Check your internet connection and try again.";
+  else if(code==="auth/operation-not-allowed")message="Email/Password sign-in is disabled for this Firebase project.";
+  else if(code==="auth/invalid-api-key"||/API key not valid|API_KEY_INVALID/i.test(raw))message="Firebase API key was rejected. Verify the Web API key belongs to the configured Firebase project.";
+  else if(code==="PERMISSION_DENIED"||code==="database/permission-denied")message="Firebase Database permission denied. Check read permissions for usernameIndex, team and tlAuth.";
+  else if(raw)message=raw;
+  console.error("Firebase login failure:",code,raw,err);
+  toast("Login failed: "+message);
+ }finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely"}
+});
+function navigate(page){if(!isAdmin&&page!=="overview")page="overview";["overview","team","targets"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=page==="team"?"Team Leads":page==="targets"?"Monthly Targets":(isAdmin?"Overview":"Monthly Target");$("welcomeLine").textContent=isAdmin?"Administrator workspace":"Your monthly target and progress";$("sidebar").classList.remove("open")}
+document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+function toggleTheme(){theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("tms-theme",theme)}
+$("themeBtn").onclick=$("topTheme").onclick=toggleTheme;
+$("signoutBtn").onclick=async()=>{try{if(auth.currentUser)await signOut(auth)}finally{currentUser=null;isAdmin=false;showLogin()}};
+function carryFor(tlId,m){const previous=previousMonth(m),p=targets[previous]?.[tlId];if(!p)return 0;return Math.max(0,Number(p.achieved||0)-Number(p.target||0))}
+function getStatus(t){let now=new Date(),end=new Date((t.endDate||"9999-12-31")+"T23:59:59");if(Number(t.achieved||0)>=Number(t.target||0)&&Number(t.target||0)>0)return "complete";if(now>end)return "overdue";return "progress"}
+function pakistanDateKey(){const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function tlCanEditTarget(tlId,m){const tl=team[tlId]||{},t=targets[m]?.[tlId]||{},dueDate=t.endDate||tl.endDate||"";return !!dueDate&&pakistanDateKey()<=dueDate}
+function monthLabel(m){const [y,mo]=m.split("-").map(Number);return new Date(y,mo-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})}
+function syncMonthNav(){$("overviewMonthLabel").textContent=monthLabel($("overviewMonthPick").value||activeMonth);$("targetMonthLabel").textContent=monthLabel($("targetMonthPick").value||activeMonth)}
+function moveMonthPicker(id,step){const input=$(id);const d=new Date((input.value||activeMonth)+"-01T12:00:00");d.setMonth(d.getMonth()+Number(step));input.value=monthKey(d);if(!isAdmin)loadTLMonths();renderAll()}
+document.querySelectorAll("[data-month-step]").forEach(btn=>btn.addEventListener("click",()=>moveMonthPicker(btn.dataset.monthPicker,btn.dataset.monthStep)));
+function cardHTML(tlId,m){let tl=team[tlId];if(!tl)return "";let t=targets[m]?.[tlId]||{},carry=carryFor(tlId,m),previous=previousMonth(m),previousData=targets[previous]?.[tlId]||{},goal=Number(t.target||0),ach=Number(t.achieved||0),total=ach+carry,pct=goal>0?Math.round(total/goal*100):0,status=getStatus({...t,achieved:total});let cls=status==="complete"?"complete":status==="overdue"?"overdue":"",tag=status==="complete"?'<span class="tag green">COMPLETED</span>':status==="overdue"?'<span class="tag red">OVERDUE</span>':'<span class="tag blue">IN PROGRESS</span>',description=t.description||tl.description||"";return `<article class="target-card ${cls}"><div class="target-main"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="name">${esc(tl.name)}</div>${tag}</div><div class="muted" style="font-size:11px;margin-top:5px">${esc(monthName(m))}</div><div class="target-numbers"><strong>${fmt(total)}</strong><span>/ ${fmt(goal)} achieved</span></div><div class="progress"><i style="width:${Math.min(100,Math.max(0,pct))}%"></i></div><div class="cardmeta"><b>${pct}%</b><span>${dateFmt(t.startDate||tl.startDate)} – ${dateFmt(t.endDate||tl.endDate)}</span></div>${carry?`<div class="excess"><b>＋ ${fmt(carry)} LAST MONTH SURPLUS</b><br><span style="font-weight:500">${esc(monthName(previous))}: ${fmt(Number(previousData.achieved||0))} achieved − ${fmt(Number(previousData.target||0))} target. Added to this month only.</span></div>`:""}<div class="cardactions">${isAdmin?`<button class="btn small" onclick="window.editTarget('${tlId}','${m}')">Edit target</button>`:`${tlCanEditTarget(tlId,m)?`<button class="btn small primary" onclick="window.updateAchieved('${tlId}','${m}')">Update achieved</button>`:""}`}${isAdmin?`<button class="btn small" onclick="window.editTL('${tlId}')">Edit TL</button>`:""}</div></div><aside class="target-description ${description?"":"emptydesc"}"><div class="description-head"><h4>Description</h4>${!isAdmin&&tlCanEditTarget(tlId,m)?`<button class="btn small description-edit" onclick="window.editDescription('${tlId}','${m}')" title="Edit description"><span aria-hidden="true">✎</span> Edit</button>`:""}</div><p>${description?esc(description):"No description added."}</p></aside></article>`}
+function renderAll(){if(!currentUser)return;let m=$("overviewMonthPick").value||activeMonth,tm=$("targetMonthPick").value||activeMonth;syncMonthNav();$("overviewMonth").textContent=monthName(m)+" performance";let visible=Object.keys(team).filter(id=>isAdmin||id===currentUser.tlId),list=visible.map(id=>targets[m]?.[id]||{}),sumT=list.reduce((a,t)=>a+Number(t.target||0),0),sumA=visible.reduce((a,id)=>a+Number(targets[m]?.[id]?.achieved||0)+carryFor(id,m),0);$("statTL").textContent=visible.length;$("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRate").textContent=(sumT?Math.round(sumA/sumT*100):0)+"%";$("overviewCards").innerHTML=visible.length?visible.map(id=>cardHTML(id,m)).join(""):'<div class="empty">No Team Leads added yet.</div>';let filter=$("targetTLFilter").value;let ids=visible.filter(id=>!filter||id===filter);$("targetCards").innerHTML=ids.length?ids.map(id=>cardHTML(id,tm)).join(""):'<div class="empty">No monthly target records found.</div>';if(isAdmin){$("teamRows").innerHTML=Object.entries(team).map(([id,t])=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.username)}</td><td>${esc(t.period||"Monthly")}</td><td>${esc(t.description||"—")}</td><td><button class="btn small" onclick="window.editTL('${id}')">Edit</button> <button class="btn small danger" onclick="window.deleteTL('${id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No Team Leads yet.</td></tr>';$("targetTLFilter").innerHTML='<option value="">All Team Leads</option>'+Object.entries(team).map(([id,t])=>`<option value="${id}">${esc(t.name)}</option>`).join("");}}
+$("targetTLFilter").addEventListener("change",renderAll);
+$("overviewMonthPick").value=activeMonth;$("targetMonthPick").value=activeMonth;syncMonthNav();
+function modal(title,body,saveText,onSave){$("modalHost").innerHTML=`<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="btn small" id="closeModal">✕</button></div>${body}<div class="modalfoot"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="saveModal">${saveText}</button></div></div></div>`;$("closeModal").onclick=$("cancelModal").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target.id==="modalBack")closeModal()};$("saveModal").onclick=onSave}
+function closeModal(){$("modalHost").innerHTML=""}
+function monthRange(m){let [y,mo]=m.split("-").map(Number),last=new Date(y,mo,0).getDate();return {start:`${m}-01`,end:`${m}-${String(last).padStart(2,"0")}`}}
+$("addTLBtn").onclick=()=>window.editTL("");
+window.editTL=id=>{let t=team[id]||{},editing=!!id;modal(editing?"Edit Team Lead":"Add Team Lead",`<div class="formgrid"><div class="field"><label>TEAM LEAD NAME</label><input id="fName" value="${esc(t.name||"")}" placeholder="Full name"></div><div class="field"><label>USERNAME (LOGIN)</label><input id="fUser" value="${esc(t.username||"")}" placeholder="e.g. ali"></div><div class="field"><label>MONTHLY TARGET START DATE</label><input id="fStart" type="date" value="${t.startDate||monthRange(activeMonth).start}"></div><div class="field"><label>MONTHLY TARGET END DATE</label><input id="fEnd" type="date" value="${t.endDate||monthRange(activeMonth).end}"></div><div class="field"><label>INITIAL MONTHLY TARGET</label><input id="fTarget" type="number" min="0" value="${targets[activeMonth]?.[id]?.target||0}"></div><div class="field"><label>${editing?"NEW PASSWORD (OPTIONAL)":"TEAM LEAD PASSWORD"}</label><input id="fPass" type="password" placeholder="${editing?"Set new password to reset":"Set password"}"></div><div class="field full"><label>DESCRIPTION</label><textarea id="fDesc" placeholder="Add notes or responsibilities…">${esc(t.description||"")}</textarea></div></div><p class="hint">Team Lead passwords are handled by Firebase Authentication and are not stored in the database. If you enter a new password while editing, a replacement secure login is created.</p>`,editing?"Save changes":"Create Team Lead",async()=>{let name=$("fName").value.trim(),username=$("fUser").value.trim().toLowerCase(),pass=$("fPass").value,startDate=$("fStart").value,endDate=$("fEnd").value;if(!name||!username||!startDate||!endDate||endDate<startDate){toast("Please complete required fields and check dates.");return}if(!/^[a-z0-9._-]{3,32}$/.test(username)){toast("Username must be 3–32 characters: letters, numbers, dot, underscore or hyphen.");return}let dup=Object.entries(team).some(([k,v])=>k!==id&&v.username===username);if(dup){toast("Username already exists.");return}let key=id||("tl_"+Date.now());if((!editing||!t.authUid)&&!pass){toast("Set a new Firebase password for this Team Lead before saving.");return}try{let oldUid=t.authUid||null,authEmail=t.authEmail||null,newUid=oldUid;if(pass){const syntheticEmail=`tl_${key}_${Date.now()}@tms-login.com`;const cred=await createUserWithEmailAndPassword(accountAuth,syntheticEmail,pass);newUid=cred.user.uid;authEmail=syntheticEmail;await signOut(accountAuth);await set(ref(db,ROOT+"/tlAuth/"+newUid),{tlId:key,name,username,createdAt:Date.now()});if(oldUid)await remove(ref(db,ROOT+"/tlAuth/"+oldUid));}else if(!editing){toast("Set a password for this Team Lead.");return}let data={...t,name,username,startDate,endDate,description:$("fDesc").value.trim(),period:"Monthly",authUid:newUid,authEmail,updatedAt:Date.now()};delete data.password;await set(ref(db,ROOT+"/team/"+key),data);await set(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(username)),{authEmail,tlId:key,name});if(/^[a-z0-9_-]{3,32}$/.test(username))await set(ref(db,ROOT+"/usernameLookup/"+username),{authEmail,tlId:key});if(editing&&t.username&&t.username!==username){await remove(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(t.username)));if(/^[a-z0-9_-]{3,32}$/.test(t.username))await remove(ref(db,ROOT+"/usernameLookup/"+t.username));}let tg=targets[activeMonth]?.[key]||{};await set(ref(db,ROOT+"/targets/"+activeMonth+"/"+key),{...tg,target:Number($("fTarget").value||tg.target||0),achieved:Number(tg.achieved||0),carryIn:carryFor(key,activeMonth),startDate,endDate,description:data.description,updatedAt:Date.now()});closeModal();toast(editing?"Team Lead updated":"Team Lead added");}catch(e){toast("Could not save Team Lead: "+e.message)}})};
+window.deleteTL=id=>{let t=team[id];if(!confirm(`Delete ${t?.name||"this Team Lead"} and all their monthly target records?`))return;(async()=>{try{await remove(ref(db,ROOT+"/team/"+id));if(t?.authUid)await remove(ref(db,ROOT+"/tlAuth/"+t.authUid));if(t?.username){await remove(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(t.username)));if(/^[a-z0-9_-]{3,32}$/.test(t.username))await remove(ref(db,ROOT+"/usernameLookup/"+t.username));}for(let m of Object.keys(targets))if(targets[m]?.[id])await remove(ref(db,ROOT+"/targets/"+m+"/"+id));toast("Team Lead and records deleted. Their old Auth login is no longer authorized.")}catch(e){toast(e.message)}})()};
+window.editTarget=(id,m)=>{let t=targets[m]?.[id]||{},tl=team[id]||{},c=Number(t.carryIn??carryFor(id,m));modal("Assign monthly target",`<p class="muted">${esc(tl.name)} · ${esc(monthName(m))}</p><div class="formgrid"><div class="field"><label>TARGET AMOUNT</label><input id="tGoal" type="number" min="0" value="${t.target||0}"></div><div class="field"><label>ACHIEVED AMOUNT</label><input id="tAch" type="number" min="0" value="${t.achieved||0}"></div><div class="field"><label>START DATE</label><input id="tStart" type="date" value="${t.startDate||tl.startDate||monthRange(m).start}"></div><div class="field"><label>END DATE</label><input id="tEnd" type="date" value="${t.endDate||tl.endDate||monthRange(m).end}"></div><div class="field full"><label>DESCRIPTION</label><textarea id="tDesc">${esc(t.description||tl.description||"")}</textarea></div></div><p class="hint">Previous month excess: ${fmt(c)}. It is added to this month's achieved total for progress display.</p>`,`Save target`,async()=>{let startDate=$("tStart").value,endDate=$("tEnd").value;if(!startDate||!endDate||endDate<startDate){toast("Check target dates.");return}try{await set(ref(db,ROOT+"/targets/"+m+"/"+id),{target:Number($("tGoal").value||0),achieved:Number($("tAch").value||0),carryIn:c,startDate,endDate,description:$("tDesc").value,updatedAt:Date.now()});closeModal();toast("Monthly target saved")}catch(e){toast(e.message)}})};
+window.editDescription=(id,m)=>{if(isAdmin||!currentUser||currentUser.tlId!==id){toast("You can only edit your own description.");return}if(!tlCanEditTarget(id,m)){toast("The selected target due date has passed. Editing is closed.");return}let t=targets[m]?.[id]||{},tl=team[id]||{},current=t.description??tl.description??"";modal("Edit target description",`<p class="muted">${esc(tl.name||"Team Lead")} · ${esc(monthName(m))}</p><div class="field"><label>DESCRIPTION</label><textarea id="newDescription" maxlength="3000" placeholder="Write your monthly target description…">${esc(current)}</textarea></div><p class="hint">Only your own monthly target description can be changed. Target amount and dates will remain unchanged.</p>`,`Save description`,async()=>{let description=$("newDescription").value.trim();try{await set(ref(db,ROOT+"/targets/"+m+"/"+id+"/description"),description);closeModal();toast("Description updated")}catch(e){toast("Firebase blocked this description update (PERMISSION_DENIED). Update the description rule shown in the setup note.")}})};
+window.updateAchieved=(id,m)=>{if(isAdmin||!currentUser||currentUser.tlId!==id){toast("You can only update your own achieved amount.");return}if(!tlCanEditTarget(id,m)){toast("The selected target due date has passed. Editing is closed.");return}let t=targets[m]?.[id]||{};modal("Update achieved amount",`<p class="muted">${esc(team[id]?.name||"Team Lead")} · ${esc(monthName(m))}</p><div class="field"><label>ACHIEVED AMOUNT (YOUR WORK ONLY)</label><input id="newAch" type="number" min="0" step="1" value="${t.achieved||0}"></div>`,`Update`,async()=>{let value=Number($("newAch").value);if(!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount.");return}try{await set(ref(db,ROOT+"/targets/"+m+"/"+id+"/achieved"),value);closeModal();toast("Achievement updated")}catch(e){toast("Permission denied. Publish the Target Management System rules supplied with this updated file, then sign in again.")}})};
+</script>
+</body></html>
