@@ -2,80 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Target Management System</title>
+<title>Target Management System · Executive Workspace</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%236366f1%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%238b5cf6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2229%22 cy=%2235%22 r=%2217%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22/%3E%3Ccircle cx=%2229%22 cy=%2235%22 r=%229%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22/%3E%3Cpath d=%22M29 35 49 15m-10 0h10v10%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   ARCHITECTURAL LUXURY DESIGN TOKENS (ALABASTER & OBSIDIAN GLASS)
+   ULTRA-PREMIUM EXECUTIVE DESIGN TOKENS (ALABASTER & OBSIDIAN GLASS)
    ========================================================================== */
 :root {
-  --bg: #f3f5f9;
-  --bg-aurora-1: rgba(99, 102, 241, 0.11);
-  --bg-aurora-2: rgba(16, 185, 129, 0.08);
-  --bg-aurora-3: rgba(168, 85, 247, 0.07);
-  --dot-color: rgba(15, 23, 42, 0.065);
+  --bg: #eef2f8;
+  --bg-aurora-1: rgba(79, 70, 229, 0.14);
+  --bg-aurora-2: rgba(16, 185, 129, 0.10);
+  --bg-aurora-3: rgba(139, 92, 246, 0.11);
+  --dot-color: rgba(15, 23, 42, 0.06);
 
-  --surface: rgba(255, 255, 255, 0.78);
+  --surface: rgba(255, 255, 255, 0.84);
   --surface-solid: #ffffff;
-  --surface-elevated: rgba(255, 255, 255, 0.94);
-  --surface-subtle: rgba(241, 245, 249, 0.85);
-  --surface-hover: rgba(238, 242, 255, 0.75);
+  --surface-elevated: rgba(255, 255, 255, 0.96);
+  --surface-subtle: rgba(241, 245, 251, 0.9);
+  --surface-hover: rgba(238, 242, 255, 0.88);
 
   --text: #090d16;
   --text-secondary: #334155;
   --muted: #64748b;
 
-  --border: rgba(15, 23, 42, 0.085);
+  --border: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.14);
-  --rim-light: rgba(255, 255, 255, 0.85);
+  --rim-light: rgba(255, 255, 255, 0.92);
 
   --accent: #4f46e5;
   --accent-2: #7c3aed;
   --accent-bright: #6366f1;
-  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-soft: rgba(79, 70, 229, 0.10);
   --accent-glow: rgba(79, 70, 229, 0.28);
 
   --green: #059669;
   --green-bright: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.11);
-  --green-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 253, 245, 0.94) 100%);
-  --green-border: rgba(16, 185, 129, 0.45);
-  --green-glow: rgba(16, 185, 129, 0.18);
+  --green-soft: rgba(16, 185, 129, 0.12);
+  --green-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 253, 245, 0.96) 100%);
+  --green-border: rgba(16, 185, 129, 0.48);
+  --green-glow: rgba(16, 185, 129, 0.20);
 
   --red: #e11d48;
   --red-bright: #f43f5e;
-  --red-soft: rgba(244, 63, 94, 0.10);
-  --red-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 241, 242, 0.94) 100%);
-  --red-border: rgba(244, 63, 94, 0.45);
-  --red-glow: rgba(244, 63, 94, 0.18);
+  --red-soft: rgba(244, 63, 94, 0.11);
+  --red-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 242, 0.96) 100%);
+  --red-border: rgba(244, 63, 94, 0.46);
+  --red-glow: rgba(244, 63, 94, 0.20);
 
   --blue: #2563eb;
-  --blue-soft: rgba(37, 99, 235, 0.10);
+  --blue-soft: rgba(37, 99, 235, 0.11);
 
-  --input-bg: rgba(255, 255, 255, 0.9);
-  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 28px 60px -15px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --gold: #d97706;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+
+  --input-bg: rgba(255, 255, 255, 0.95);
+  --shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 14px 34px -8px rgba(15, 23, 42, 0.09), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 30px 70px -15px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.05);
 
   --spring: cubic-bezier(0.16, 1, 0.3, 1);
   --smooth: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #05070d;
-  --bg-aurora-1: rgba(99, 102, 241, 0.18);
-  --bg-aurora-2: rgba(16, 185, 129, 0.11);
-  --bg-aurora-3: rgba(139, 92, 246, 0.13);
+  --bg: #040711;
+  --bg-aurora-1: rgba(99, 102, 241, 0.22);
+  --bg-aurora-2: rgba(16, 185, 129, 0.13);
+  --bg-aurora-3: rgba(139, 92, 246, 0.16);
   --dot-color: rgba(255, 255, 255, 0.055);
 
-  --surface: rgba(14, 19, 32, 0.74);
-  --surface-solid: #0d121f;
-  --surface-elevated: rgba(19, 26, 44, 0.88);
-  --surface-subtle: rgba(22, 30, 50, 0.78);
-  --surface-hover: rgba(99, 102, 241, 0.12);
+  --surface: rgba(13, 19, 34, 0.82);
+  --surface-solid: #0c1222;
+  --surface-elevated: rgba(18, 26, 46, 0.94);
+  --surface-subtle: rgba(23, 32, 56, 0.86);
+  --surface-hover: rgba(99, 102, 241, 0.14);
 
   --text: #f8fafc;
   --text-secondary: #cbd5e1;
@@ -88,30 +91,33 @@
   --accent: #818cf8;
   --accent-2: #a78bfa;
   --accent-bright: #6366f1;
-  --accent-soft: rgba(129, 140, 248, 0.14);
-  --accent-glow: rgba(99, 102, 241, 0.36);
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --accent-glow: rgba(99, 102, 241, 0.38);
 
   --green: #34d399;
   --green-bright: #10b981;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --green-surface: linear-gradient(155deg, rgba(14, 21, 35, 0.9) 0%, rgba(6, 44, 34, 0.75) 100%);
-  --green-border: rgba(52, 211, 153, 0.42);
-  --green-glow: rgba(16, 185, 129, 0.22);
+  --green-soft: rgba(52, 211, 153, 0.15);
+  --green-surface: linear-gradient(155deg, rgba(14, 23, 39, 0.94) 0%, rgba(6, 46, 36, 0.82) 100%);
+  --green-border: rgba(52, 211, 153, 0.45);
+  --green-glow: rgba(16, 185, 129, 0.25);
 
   --red: #fb7185;
   --red-bright: #f43f5e;
-  --red-soft: rgba(251, 113, 133, 0.14);
-  --red-surface: linear-gradient(155deg, rgba(17, 19, 34, 0.9) 0%, rgba(56, 15, 28, 0.75) 100%);
-  --red-border: rgba(251, 113, 133, 0.42);
-  --red-glow: rgba(244, 63, 94, 0.22);
+  --red-soft: rgba(251, 113, 133, 0.15);
+  --red-surface: linear-gradient(155deg, rgba(18, 21, 38, 0.94) 0%, rgba(58, 15, 29, 0.82) 100%);
+  --red-border: rgba(251, 113, 133, 0.45);
+  --red-glow: rgba(244, 63, 94, 0.24);
 
   --blue: #60a5fa;
-  --blue-soft: rgba(96, 165, 250, 0.14);
+  --blue-soft: rgba(96, 165, 250, 0.16);
 
-  --input-bg: rgba(9, 13, 24, 0.85);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 16px 38px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--rim-light);
-  --shadow-lg: 0 32px 72px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 var(--rim-light);
+  --gold: #fbbf24;
+  --gold-soft: rgba(251, 191, 36, 0.16);
+
+  --input-bg: rgba(9, 13, 24, 0.9);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 16px 38px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--rim-light);
+  --shadow-lg: 0 34px 76px -14px rgba(0, 0, 0, 0.84), inset 0 1px 0 var(--rim-light);
 }
 
 /* ==========================================================================
@@ -132,28 +138,15 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 75% 55% at 12% -8%, var(--bg-aurora-1), transparent 60%),
-    radial-gradient(ellipse 65% 50% at 92% 8%, var(--bg-aurora-3), transparent 55%),
-    radial-gradient(ellipse 70% 55% at 75% 105%, var(--bg-aurora-2), transparent 60%);
+    radial-gradient(ellipse 78% 58% at 10% -6%, var(--bg-aurora-1), transparent 60%),
+    radial-gradient(ellipse 68% 52% at 92% 6%, var(--bg-aurora-3), transparent 55%),
+    radial-gradient(ellipse 72% 58% at 76% 105%, var(--bg-aurora-2), transparent 60%);
   background-attachment: fixed;
   color: var(--text);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
   overflow-x: hidden;
   transition: background-color 0.35s var(--smooth), color 0.35s var(--smooth);
-}
-
-/* Architectural micro-dot matrix overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 40%, transparent 100%);
 }
 
 button, input, textarea, select {
@@ -195,7 +188,7 @@ h1, h2, h3, p {
 }
 
 /* ==========================================================================
-   EXECUTIVE LOGIN PORTAL (FLOATING AURORA GLASS VAULT)
+   EXECUTIVE LOGIN PORTAL (ARCHITECTURAL AURORA GLASS VAULT)
    ========================================================================== */
 .login-wrap {
   position: relative;
@@ -204,17 +197,95 @@ h1, h2, h3, p {
   display: grid;
   place-items: center;
   padding: 24px;
+  overflow: hidden;
+}
+
+/* Ambient Floating Aurora Orbs & Precision Architectural Grid on Login */
+.login-aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.login-aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--dot-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dot-color) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 30%, transparent 100%);
+}
+
+.login-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.72;
+  animation: orbFloat 14s ease-in-out infinite alternate;
+}
+
+.login-orb.orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -90px;
+  left: 10%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.34), transparent 70%);
+}
+
+.login-orb.orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -80px;
+  right: 10%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.25), transparent 70%);
+  animation-delay: -5s;
+}
+
+.login-orb.orb-3 {
+  width: 300px;
+  height: 300px;
+  top: 40%;
+  right: 26%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.24), transparent 70%);
+  animation-delay: -9s;
+}
+
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(26px, -22px) scale(1.08); }
+}
+
+.login-theme-float {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 14px;
+  font-size: 17px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
 }
 
 .login {
   position: relative;
-  width: min(448px, 100%);
+  z-index: 2;
+  width: min(460px, 100%);
   background: var(--surface-elevated);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(165%);
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
   border: 1px solid var(--border-strong);
-  border-radius: 28px;
-  padding: 40px 36px 34px;
+  border-radius: 30px;
+  padding: 40px 38px 34px;
   box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
   animation: vaultReveal 0.65s var(--spring) both;
 }
@@ -223,18 +294,18 @@ h1, h2, h3, p {
   content: "";
   position: absolute;
   top: 0;
-  left: 36px;
-  right: 36px;
-  height: 2px;
+  left: 42px;
+  right: 42px;
+  height: 3px;
   border-radius: 0 0 99px 99px;
-  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
-  opacity: 0.85;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), var(--green-bright), transparent);
+  opacity: 0.92;
 }
 
 @keyframes vaultReveal {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.97);
+    transform: translateY(22px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -246,15 +317,15 @@ h1, h2, h3, p {
   display: flex;
   align-items: center;
   gap: 14px;
-  font: 700 17.5px/1.2 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
+  font: 700 18px/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -0.025em;
   color: var(--text);
 }
 
 .brand small {
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 9.5px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase;
   margin-top: 3px;
@@ -263,26 +334,80 @@ h1, h2, h3, p {
 
 .logo {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
-  border-radius: 14px;
+  border-radius: 15px;
   background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #7c3aed 100%);
   display: grid;
   place-items: center;
   color: #fff;
-  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 12px 26px -6px rgba(79, 70, 229, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 24px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: var(--accent);
+  font: 700 10px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.login-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  box-shadow: 0 0 8px var(--green-bright);
 }
 
 .login h1 {
-  font: 700 28px/1.15 'Space Grotesk', sans-serif;
+  font: 700 30px/1.15 'Space Grotesk', sans-serif;
   letter-spacing: -0.03em;
-  margin: 30px 0 6px;
+  margin: 14px 0 6px;
 }
 
 .login > p.muted {
   font-size: 14px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+}
+
+.pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pass-wrap input {
+  padding-right: 68px;
+}
+
+.pass-toggle {
+  position: absolute;
+  right: 8px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font: 700 11px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s var(--smooth);
+}
+
+.pass-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface-hover);
 }
 
 /* ==========================================================================
@@ -291,13 +416,13 @@ h1, h2, h3, p {
 .field {
   display: grid;
   gap: 8px;
-  margin: 16px 0;
+  margin: 15px 0;
 }
 
 .field label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -364,14 +489,14 @@ textarea {
 .btn.primary {
   background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 55%, var(--accent-2) 100%);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 22px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 22px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn.primary:hover:not(:disabled) {
-  filter: brightness(1.06);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 14px 28px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(1.07);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 14px 28px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn.danger {
@@ -402,8 +527,8 @@ textarea {
 
 .login .btn {
   width: 100%;
-  padding: 13.5px 20px;
-  margin-top: 12px;
+  padding: 14px 20px;
+  margin-top: 14px;
   font-size: 14.5px;
   font-weight: 700;
   border-radius: 14px;
@@ -416,24 +541,22 @@ textarea {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr);
+  grid-template-columns: 278px minmax(0, 1fr);
   gap: 22px;
   padding: 18px;
   min-height: 100vh;
-  max-width: 1640px;
+  max-width: 1680px;
   margin: 0 auto;
 }
 
 .sidebar {
   background: var(--surface);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
   border: 1px solid var(--border);
   border-radius: 26px;
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 26px;
   position: sticky;
   top: 18px;
   height: calc(100vh - 36px);
@@ -452,7 +575,7 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
   padding: 0 14px 10px;
 }
 
@@ -465,8 +588,8 @@ textarea {
   text-align: left;
   background: transparent;
   color: var(--muted);
-  padding: 11.5px 14px;
-  margin-bottom: 4px;
+  padding: 12px 14px;
+  margin-bottom: 5px;
   border-radius: 14px;
   font-weight: 600;
   font-size: 14px;
@@ -475,7 +598,7 @@ textarea {
 
 .navbtn svg {
   flex-shrink: 0;
-  opacity: 0.72;
+  opacity: 0.74;
   transition: transform 0.22s var(--spring), opacity 0.2s, color 0.2s;
 }
 
@@ -490,28 +613,28 @@ textarea {
 }
 
 .navbtn.active {
-  background: linear-gradient(135deg, var(--accent-soft) 0%, rgba(139, 92, 246, 0.08) 100%);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, rgba(139, 92, 246, 0.10) 100%);
   color: var(--accent);
   font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.25), var(--shadow-sm);
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.28), var(--shadow-sm);
 }
 
 .navbtn.active::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 24%;
-  bottom: 24%;
+  top: 22%;
+  bottom: 22%;
   width: 3.5px;
   border-radius: 0 99px 99px 0;
   background: linear-gradient(180deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 10px var(--accent-glow);
+  box-shadow: 0 0 12px var(--accent-glow);
 }
 
 .navbtn.active svg {
   opacity: 1;
   color: var(--accent);
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 .sidebottom {
@@ -525,28 +648,38 @@ textarea {
    ========================================================================== */
 .main {
   min-width: 0;
-  padding: 4px 6px 44px;
+  padding: 2px 4px 44px;
   display: flex;
   flex-direction: column;
 }
 
 .topbar {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 24px;
-  padding: 16px 22px;
+  margin-bottom: 22px;
+  padding: 18px 24px;
   background: var(--surface);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 24px;
   box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
 }
 
+.topbar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+}
+
 .topbar h1 {
-  font: 700 24px/1.15 'Space Grotesk', sans-serif;
+  font: 700 25px/1.15 'Space Grotesk', sans-serif;
   letter-spacing: -0.03em;
   margin: 0 0 3px;
 }
@@ -558,18 +691,18 @@ textarea {
 }
 
 #topTheme {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   padding: 0;
-  border-radius: 14px;
+  border-radius: 15px;
   font-size: 17px;
 }
 
 /* Swiss-Chronometer Telemetry Clock */
 .clock {
   position: relative;
-  min-width: 198px;
-  padding: 10px 18px 10px 36px;
+  min-width: 204px;
+  padding: 10px 18px 10px 38px;
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   background: var(--surface-elevated);
@@ -581,7 +714,7 @@ textarea {
 .clock::before {
   content: "";
   position: absolute;
-  left: 15px;
+  left: 16px;
   top: 50%;
   transform: translateY(-50%);
   width: 8px;
@@ -608,42 +741,40 @@ textarea {
 .clock span {
   display: block;
   margin-top: 3px;
-  font: 600 10.5px/1 'JetBrains Mono', monospace;
+  font: 700 10.5px/1 'JetBrains Mono', monospace;
   letter-spacing: 0.1em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   SCULPTED BENTO KPI CARDS
+   SCULPTED BENTO KPI CARDS (6-CARD EXECUTIVE TELEMETRY GRID)
    ========================================================================== */
 .stats {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
 }
 
 .stat {
   position: relative;
   overflow: hidden;
   background: var(--surface);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   border-radius: 22px;
-  padding: 22px 24px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
-  transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.28s;
+  transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring), border-color 0.25s;
 }
 
 .stat::before {
   content: "";
   position: absolute;
-  top: -35px;
-  right: -35px;
-  width: 110px;
-  height: 110px;
+  top: -36px;
+  right: -36px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
   background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
   pointer-events: none;
@@ -651,50 +782,66 @@ textarea {
 }
 
 .stat:nth-child(2)::before {
-  background: radial-gradient(circle, var(--blue-soft) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, transparent 70%);
 }
 
 .stat:nth-child(3)::before {
-  background: radial-gradient(circle, var(--green-soft) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--blue-soft) 0%, transparent 70%);
 }
 
 .stat:nth-child(4)::before {
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--green-soft) 0%, transparent 70%);
+}
+
+.stat:nth-child(5)::before {
+  background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+}
+
+.stat:nth-child(6)::before {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
 }
 
 .stat::after {
   content: "";
   position: absolute;
   bottom: 0;
-  left: 24px;
-  right: 24px;
-  height: 2.5px;
+  left: 22px;
+  right: 22px;
+  height: 3px;
   border-radius: 99px 99px 0 0;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: 0.35;
+  opacity: 0.42;
   transition: opacity 0.28s var(--smooth);
 }
 
 .stat:nth-child(2)::after {
-  background: linear-gradient(90deg, var(--blue), #38bdf8);
-}
-
-.stat:nth-child(3)::after {
-  background: linear-gradient(90deg, var(--green), #34d399);
-}
-
-.stat:nth-child(4)::after {
   background: linear-gradient(90deg, #8b5cf6, #ec4899);
 }
 
+.stat:nth-child(3)::after {
+  background: linear-gradient(90deg, var(--blue), #38bdf8);
+}
+
+.stat:nth-child(4)::after {
+  background: linear-gradient(90deg, var(--green), #34d399);
+}
+
+.stat:nth-child(5)::after {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.stat:nth-child(6)::after {
+  background: linear-gradient(90deg, #10b981, #6366f1);
+}
+
 .stat:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
   border-color: var(--border-strong);
 }
 
 .stat:hover::before {
-  transform: scale(1.25);
+  transform: scale(1.22);
 }
 
 .stat:hover::after {
@@ -703,24 +850,206 @@ textarea {
 
 .stat .k {
   font-family: 'JetBrains Mono', monospace;
-  font-size: clamp(8px, .68vw, 10.5px);
+  font-size: 10px;
   white-space: nowrap;
-  letter-spacing: 0.06em;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .stat-month {
-  display:block; margin-top:7px; font:600 10px/1.25 'JetBrains Mono',monospace; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; white-space:normal; overflow-wrap:anywhere;
+  display: block;
+  margin-top: 7px;
+  font: 700 10px/1.25 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
+
 .stat .v {
-  font: 700 32px/1.1 'Space Grotesk', sans-serif;
+  font: 700 30px/1.1 'Space Grotesk', sans-serif;
   letter-spacing: -0.035em;
-  margin-top: 12px;
+  margin-top: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--text);
+}
+
+/* ==========================================================================
+   PRESTIGIOUS BONUS BANNER & TOP 1 PERFORMER CHAMPIONSHIP PODIUM
+   ========================================================================== */
+.bonus-announcement {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #fde047 0%, #facc15 55%, #f59e0b 100%);
+  color: #111827;
+  border: 1.5px solid rgba(202, 138, 4, 0.65);
+  border-radius: 22px;
+  padding: 22px 26px;
+  margin: 0 0 20px;
+  box-shadow: 0 14px 32px -10px rgba(217, 119, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.bonus-announcement::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45), transparent 70%);
+  pointer-events: none;
+}
+
+.bonus-announcement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bonus-announcement-title {
+  font: 800 clamp(19px, 2.8vw, 27px)/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -0.025em;
+  color: #090d16;
+}
+
+.bonus-announcement-message {
+  font-size: clamp(15px, 1.9vw, 19px);
+  font-weight: 700;
+  line-height: 1.5;
+  margin-top: 10px;
+  color: #111827;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bonus-announcement-countdown {
+  font: 800 clamp(15px, 1.8vw, 20px)/1.1 'JetBrains Mono', monospace;
+  background: #090d16;
+  color: #fde047;
+  border: 1px solid rgba(253, 224, 71, 0.35);
+  border-radius: 14px;
+  padding: 11px 16px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4);
+}
+
+.bonus-announcement-end {
+  font: 700 11.5px/1.3 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #422006;
+  margin-top: 10px;
+}
+
+/* Championship Podium Banner */
+.top-performer-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 20px;
+  padding: 20px 24px;
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgba(124, 58, 237, 0.13) 0%, rgba(37, 99, 235, 0.09) 48%, var(--surface-elevated) 100%);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
+}
+
+.top-performer-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7c3aed, #2563eb, #10b981);
+}
+
+.top-performer-icon {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
+  color: #fff;
+  font-size: 30px;
+  box-shadow: 0 12px 26px -6px rgba(99, 102, 241, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.top-performer-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.top-performer-label {
+  font: 700 10px/1.2 'JetBrains Mono', monospace;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.top-performer-name {
+  font: 700 clamp(20px, 2.8vw, 28px)/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -0.025em;
+  margin-top: 5px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.top-performer-team {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 650;
+  margin-top: 5px;
+}
+
+.top-performer-month {
+  margin-left: auto;
+  align-self: flex-start;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  color: var(--accent);
+  font: 700 11px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Overview Search Bar */
+.overview-search {
+  margin: 0 0 18px;
+}
+
+.overview-search input {
+  width: 100%;
+  max-width: 440px;
+  padding: 13px 18px 13px 42px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background-color: var(--surface-elevated);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  color: var(--text);
+  font: 600 14px 'Plus Jakarta Sans', sans-serif;
+  box-shadow: var(--shadow-sm);
+  outline: none;
+}
+
+.overview-search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-sm);
 }
 
 /* ==========================================================================
@@ -728,8 +1057,6 @@ textarea {
    ========================================================================== */
 .panel {
   background: var(--surface);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid var(--border);
   border-radius: 26px;
   padding: 26px;
@@ -749,7 +1076,7 @@ textarea {
 }
 
 .panelhead h2 {
-  font: 700 19px/1.2 'Space Grotesk', sans-serif;
+  font: 700 20px/1.2 'Space Grotesk', sans-serif;
   letter-spacing: -0.025em;
   margin: 0;
 }
@@ -783,8 +1110,8 @@ textarea {
 }
 
 .month-nav .month-arrow {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
@@ -809,8 +1136,8 @@ textarea {
 }
 
 .month-nav .month-label {
-  min-width: 146px;
-  padding: 0 10px;
+  min-width: 150px;
+  padding: 0 12px;
   text-align: center;
   font: 700 13px/1 'Plus Jakarta Sans', sans-serif;
   letter-spacing: -0.01em;
@@ -819,32 +1146,37 @@ textarea {
 }
 
 /* ==========================================================================
-   LUXURY EXECUTIVE TARGET CARDS (FULL-CARD LUMINOUS STATUS & SHIMMER)
+   LUXURY EXECUTIVE TARGET CARDS (FULL-CARD LUMINOUS STATUS & TEAM PANES)
    ========================================================================== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 545px), 1fr));
   gap: 20px;
 }
 
 @keyframes saleArrivalPulse {
-  0%,100% { box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light); border-color: var(--border-strong); }
-  18%,55% { box-shadow: 0 0 0 3px rgba(16,185,129,.22), 0 0 26px rgba(16,185,129,.42), inset 0 1px 0 var(--rim-light); border-color: #10b981; }
+  0%, 100% { box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light); border-color: var(--border-strong); }
+  18%, 55% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24), 0 0 28px rgba(16, 185, 129, 0.44), inset 0 1px 0 var(--rim-light); border-color: #10b981; }
 }
 @keyframes saleStatPulse {
-  0%,100% { background: var(--surface-elevated); box-shadow: var(--shadow-sm); }
-  20%,58% { background: rgba(16,185,129,.16); box-shadow: 0 0 0 3px rgba(16,185,129,.18), 0 0 24px rgba(16,185,129,.32); }
+  0%, 100% { background: var(--surface); box-shadow: var(--shadow-sm); }
+  20%, 58% { background: rgba(16, 185, 129, 0.16); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.20), 0 0 24px rgba(16, 185, 129, 0.34); }
 }
 #overviewCards .target-card.sale-arrived { animation: saleArrivalPulse .9s ease-in-out infinite; }
-.solo-account-tag{display:inline-flex;align-items:center;margin-left:7px;padding:3px 7px;border-radius:6px;background:rgba(124,58,237,.12);color:#7c3aed;font:800 9px/1 'Plus Jakarta Sans';letter-spacing:.08em;vertical-align:middle;}
+.solo-account-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 3.5px 8px;
+  border-radius: 7px;
+  background: rgba(124, 58, 237, 0.14);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  color: var(--accent);
+  font: 700 9.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
 #statAchieved.sale-arrived { border-radius: 14px; animation: saleStatPulse .9s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .target-card.sale-arrived, #statAchieved.sale-arrived { animation: none; outline: 3px solid #10b981; } }
-
-
-.top-performer-panel{display:flex;align-items:center;gap:18px;margin:0 0 20px;padding:20px 24px;border:1px solid rgba(124,58,237,.22);border-radius:20px;background:linear-gradient(115deg,rgba(124,58,237,.12),rgba(14,165,233,.08),var(--surface-elevated));box-shadow:var(--shadow-sm);}
-.top-performer-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:29px;box-shadow:0 8px 22px rgba(99,102,241,.25)}
-.top-performer-copy{min-width:0;flex:1}.top-performer-label{font-size:10px;font-weight:900;letter-spacing:.16em;color:#7c3aed;text-transform:uppercase}.top-performer-name{font-size:clamp(20px,3vw,29px);font-weight:900;line-height:1.2;margin-top:4px;color:var(--text);overflow-wrap:anywhere}.top-performer-team{font-size:13px;color:var(--muted);font-weight:650;margin-top:5px}.top-performer-month{margin-left:auto;align-self:flex-start;padding:7px 11px;border-radius:999px;background:rgba(124,58,237,.12);color:#7c3aed;font-size:11px;font-weight:850;white-space:nowrap}
-@media(max-width:560px){.top-performer-panel{gap:12px;padding:15px}.top-performer-icon{width:46px;height:46px;flex-basis:46px;border-radius:14px;font-size:23px}.top-performer-month{font-size:10px;padding:6px 8px}}
 
 .target-card.solo-target-card { grid-template-columns: minmax(0, 1fr); }
 .target-card {
@@ -852,37 +1184,32 @@ textarea {
   overflow: hidden;
   background: var(--surface-elevated);
   border: 1px solid var(--border-strong);
-  border-radius: 22px;
+  border-radius: 24px;
   padding: 24px;
   box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
   display: grid;
-  grid-template-columns: minmax(250px, 1fr) minmax(240px, 290px);
+  grid-template-columns: minmax(250px, 1fr) minmax(245px, 295px);
   gap: 22px;
   align-items: stretch;
-  min-height: 232px;
-  transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.28s;
+  min-height: 236px;
 }
 
-/* Top ambient status bar on every card */
 .target-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 3.5px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: 0.7;
-  transition: opacity 0.25s;
+  opacity: 0.78;
 }
 
 .target-card:hover {
-  transform: translateY(-3px);
   box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
   border-color: var(--accent);
 }
 
-/* COMPLETED STATE: Luminous Emerald Surface + Border + Glow */
 .target-card.complete {
   background: var(--green-surface);
   border-color: var(--green-border);
@@ -899,7 +1226,6 @@ textarea {
   box-shadow: var(--shadow-md), 0 16px 38px -10px var(--green-glow);
 }
 
-/* OVERDUE STATE: Luminous Crimson Surface + Border + Glow */
 .target-card.overdue {
   background: var(--red-surface);
   border-color: var(--red-border);
@@ -923,7 +1249,7 @@ textarea {
 }
 
 .target-card .name {
-  font: 700 17px/1.25 'Space Grotesk', sans-serif;
+  font: 700 18px/1.25 'Space Grotesk', sans-serif;
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -937,7 +1263,7 @@ textarea {
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 4.5px 10.5px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: var(--surface-subtle);
   color: var(--muted);
@@ -969,37 +1295,37 @@ textarea {
 .tag.blue {
   color: var(--blue);
   background: var(--blue-soft);
-  border-color: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.34);
 }
 
-/* Metric Readout & Liquid Shimmer Progress Bar */
+/* Metric Readout & Progress Bar */
 .target-numbers {
   display: flex;
   align-items: baseline;
-  gap: 7px;
+  gap: 8px;
   margin: 18px 0 11px;
   font-variant-numeric: tabular-nums;
 }
 
 .target-numbers strong {
-  font: 700 30px/1 'Space Grotesk', sans-serif;
+  font: 700 31px/1 'Space Grotesk', sans-serif;
   letter-spacing: -0.035em;
   color: var(--text);
 }
 
 .target-numbers span {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
 }
 
 .progress {
-  height: 10px;
+  height: 11px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 999px;
   overflow: hidden;
-  padding: 1px;
+  padding: 1.5px;
 }
 
 .progress > i {
@@ -1009,20 +1335,6 @@ textarea {
   border-radius: 999px;
   position: relative;
   overflow: hidden;
-  transition: width 0.7s var(--spring);
-}
-
-.progress > i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
-  animation: liquidShimmer 2.4s infinite linear;
-}
-
-@keyframes liquidShimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
 }
 
 .complete .progress > i {
@@ -1037,28 +1349,111 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .cardmeta b {
-  font: 700 12px 'JetBrains Mono', monospace;
+  font: 700 13px 'JetBrains Mono', monospace;
   color: var(--text);
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
 }
 
-/* Previous Month Surplus Banner */
+.cardmeta .date-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.cardmeta .date-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  font: 700 12.5px 'JetBrains Mono', monospace;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.cardmeta .date-chip small {
+  font: 800 8.5px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.cardmeta .date-start {
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+}
+
+.cardmeta .date-end {
+  color: #7c3aed;
+  background: #ede9fe;
+  border: 1px solid #ddd6fe;
+}
+
+[data-theme="dark"] .cardmeta .date-start {
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.15);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+[data-theme="dark"] .cardmeta .date-end {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.days-remaining {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  margin-left: 2px;
+  padding: 8px 13px;
+  min-height: 36px;
+  border-radius: 11px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+  font: 800 13.5px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .days-remaining {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.36);
+  color: #6ee7b7;
+}
+
+.days-remaining::before {
+  content: '⏳';
+  font-size: 13px;
+  margin-right: 6px;
+}
+
+/* Extra Achieved Banner */
 .excess {
   margin-top: 14px;
-  padding: 10px 13px;
-  border-radius: 13px;
+  padding: 11px 14px;
+  border-radius: 14px;
   background: var(--green-soft);
   border: 1px solid var(--green-border);
   color: var(--green);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.45;
   font-weight: 700;
 }
@@ -1077,32 +1472,207 @@ textarea {
   flex-wrap: wrap;
 }
 
-/* Team member list */
-.team-members-panel{border-left:1px solid var(--border);padding:2px 4px 2px 20px;min-width:0;display:flex;flex-direction:column;gap:10px}
-.member-head-actions{display:inline-flex;align-items:center;gap:7px;flex-wrap:nowrap}.team-members-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.team-members-head h4{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin:0}
-.team-members-list{display:flex;flex-direction:column;gap:7px;max-height:190px;overflow:auto;overflow-x:auto}
-.team-member-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:7px 7px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);font-size:12px;min-width:0;width:100%;box-sizing:border-box;white-space:nowrap}
-.team-member-row .member-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-weight:600}
-.team-member-achievement{display:flex;align-items:center;gap:5px;min-width:0;width:100%;white-space:nowrap}
-.team-member-achievement input{box-sizing:border-box;flex:0 0 6ch;width:6ch;min-width:6ch;max-width:6ch;height:36px;padding:5px 5px;border:1px solid var(--border-strong);border-radius:7px;background:var(--surface-elevated);color:var(--text);font:inherit;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-.team-member-achievement input::-webkit-inner-spin-button,.team-member-achievement input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.team-member-achievement input[type=number]{-moz-appearance:textfield;appearance:textfield}
-.member-save-btn{height:28px;width:30px;min-width:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;white-space:nowrap;flex-shrink:0}
-.team-member-actions{display:flex;gap:5px;flex-shrink:0}
-.member-icon-btn{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-elevated);color:var(--text-secondary);cursor:pointer;font-size:14px}
-.member-icon-btn.delete{color:var(--red)}
-.member-add-btn{font-size:11px;padding:6px 9px}
-.team-members-empty{font-size:12px;color:var(--muted);font-style:italic}
-@media(max-width:700px){.team-members-panel{border-left:0;border-top:1px solid var(--border);padding:14px 0 0}.team-member-row{grid-template-columns:minmax(0,1fr) auto auto;gap:4px;padding:6px 5px;font-size:11px;min-width:0;width:100%}.team-member-achievement{gap:5px}.team-member-achievement input{height:34px;width:6ch;min-width:6ch;max-width:6ch;flex-basis:6ch;padding:4px 4px;font-size:12px}.team-member-actions{gap:3px}.member-icon-btn{width:24px;height:24px}.member-save-btn{height:27px;width:27px;min-width:27px;padding:0;font-size:14px}}
+/* Team Member Pane inside Target Card */
+.team-members-panel {
+  border-left: 1px solid var(--border);
+  padding: 2px 2px 2px 20px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.member-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+}
+
+.team-members-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.team-members-head h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.team-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 205px;
+  overflow: auto;
+  overflow-x: auto;
+  padding-right: 2px;
+}
+
+.team-member-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  font-size: 12.5px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: nowrap;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.team-member-row:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.team-member-row .member-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.team-member-achievement {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.team-member-achievement input {
+  box-sizing: border-box;
+  flex: 0 0 6.5ch;
+  width: 6.5ch;
+  min-width: 6.5ch;
+  max-width: 6.5ch;
+  height: 34px;
+  padding: 4px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  font: 700 13px 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  box-shadow: none;
+}
+
+.team-member-achievement input::-webkit-inner-spin-button,
+.team-member-achievement input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.team-member-achievement input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.member-save-btn {
+  height: 28px;
+  width: 30px;
+  min-width: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.team-member-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.member-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.18s var(--smooth);
+}
+
+.member-icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.member-icon-btn.delete {
+  color: var(--red);
+}
+
+.member-icon-btn.delete:hover {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+}
+
+.member-add-btn, .member-save-all-btn {
+  font-size: 11px;
+  padding: 6px 10px;
+}
+
+.team-members-empty {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  padding: 10px 4px;
+}
+
+.target-card.viewer-target-card {
+  grid-template-columns: minmax(250px, 1fr) minmax(240px, 290px);
+}
+.target-card.viewer-target-card .target-main {
+  grid-column: 1;
+  min-width: 0;
+}
+.target-card.viewer-target-card .cardmeta {
+  justify-content: space-between;
+}
+.target-card.viewer-target-card .cardmeta .date-range {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+.target-card.overview-no-description {
+  grid-template-columns: minmax(0, 1fr);
+}
+.target-card.overview-no-description .target-main {
+  grid-column: 1 / -1;
+}
 
 /* ==========================================================================
-   ARCHITECTURAL DATA TABLE (TEAM LEADS)
+   ARCHITECTURAL DATA TABLES (TEAM LEADS, BONUS LOGS, ACTIVITY LOGS)
    ========================================================================== */
 .tablewrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
   background: var(--surface-elevated);
   box-shadow: var(--shadow-sm);
 }
@@ -1155,19 +1725,66 @@ td b {
   font-weight: 500;
 }
 
+.bonus-admin-panel {
+  margin: 0 0 18px;
+}
+
+.bonus-log-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bonus-log-table th, .bonus-log-table td {
+  padding: 13px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+
+.bonus-log-table th {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.bonus-status-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  font: 700 10px/1 'JetBrains Mono', monospace;
+}
+
+.bonus-status-expired {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--gold);
+  font: 700 10px/1 'JetBrains Mono', monospace;
+}
+
 /* ==========================================================================
    FROSTED GLASS MODALS & EXECUTIVE TOAST DIALOGS
    ========================================================================== */
 .modalback {
   position: fixed;
   inset: 0;
-  background: rgba(4, 7, 15, 0.68);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(4, 7, 15, 0.72);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
   display: grid;
   place-items: center;
   padding: 20px;
-  z-index: 50;
+  z-index: 60;
   animation: backdropIn 0.22s var(--smooth);
 }
 
@@ -1178,21 +1795,32 @@ td b {
 
 .modal {
   position: relative;
-  width: min(565px, 100%);
+  width: min(575px, 100%);
   max-height: 90vh;
   overflow-y: auto;
   background: var(--surface-elevated);
   border: 1px solid var(--border-strong);
-  border-radius: 26px;
-  padding: 28px;
+  border-radius: 28px;
+  padding: 28px 30px;
   box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
   animation: modalSpring 0.32s var(--spring);
+}
+
+.modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 36px;
+  right: 36px;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
 }
 
 @keyframes modalSpring {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(16px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -1211,7 +1839,7 @@ td b {
 }
 
 .modalhead h2 {
-  font: 700 20px/1.2 'Space Grotesk', sans-serif;
+  font: 700 21px/1.2 'Space Grotesk', sans-serif;
   letter-spacing: -0.025em;
   margin: 0;
 }
@@ -1242,32 +1870,53 @@ td b {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(4, 7, 15, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  z-index: 100;
+  background: rgba(4, 7, 15, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 110;
 }
 
 .toastbox {
-  width: min(415px, 100%);
+  position: relative;
+  overflow: hidden;
+  width: min(420px, 100%);
   background: var(--surface-elevated);
   color: var(--text);
   border: 1px solid var(--border-strong);
-  border-radius: 26px;
-  padding: 30px 28px;
+  border-radius: 28px;
+  padding: 32px 28px;
   box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
   text-align: center;
   animation: modalSpring 0.28s var(--spring);
 }
 
+.toastbox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 36px;
+  right: 36px;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.toastbox.error::before {
+  background: linear-gradient(90deg, transparent, var(--red-bright), transparent);
+}
+
+.toastbox.success::before {
+  background: linear-gradient(90deg, transparent, var(--green-bright), transparent);
+}
+
 .toasticon {
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
+  width: 58px;
+  height: 58px;
+  border-radius: 19px;
   margin: 0 auto 16px;
   display: grid;
   place-items: center;
-  font: 700 24px/1 'Space Grotesk', sans-serif;
+  font: 700 25px/1 'Space Grotesk', sans-serif;
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid rgba(129, 140, 248, 0.28);
@@ -1286,7 +1935,7 @@ td b {
 }
 
 .toasttitle {
-  font: 700 20px/1.2 'Space Grotesk', sans-serif;
+  font: 700 21px/1.2 'Space Grotesk', sans-serif;
   letter-spacing: -0.02em;
   margin-bottom: 8px;
 }
@@ -1299,12 +1948,12 @@ td b {
 }
 
 .toastbox .btn {
-  min-width: 132px;
+  min-width: 140px;
   margin-top: 22px;
 }
 
 .hint {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -1318,9 +1967,67 @@ td b {
   font-size: 18px;
 }
 
+/* Clickable account-type count filters */
+.stats .stat.account-filter {
+  cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+  user-select: none;
+}
+.stats .stat.account-filter:hover {
+  transform: translateY(-2px);
+}
+.stats .stat.account-filter.active {
+  border-color: var(--accent, #7c3aed);
+  box-shadow: 0 0 0 2.5px rgba(124, 58, 237, 0.24), var(--shadow-md);
+}
+.stats .stat.account-filter:focus-visible {
+  outline: 2px solid var(--accent, #7c3aed);
+  outline-offset: 3px;
+}
+
+/* Hide number-field spinner controls in the Initial Monthly Target field only. */
+#fTarget::-webkit-inner-spin-button,
+#fTarget::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+#fTarget { -moz-appearance: textfield; appearance: textfield; }
+
+/* Initial data loading indicator */
+.data-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 700;
+  grid-column: 1 / -1;
+}
+.data-loading .loader-ring {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: dataSpin 0.75s linear infinite;
+  flex: 0 0 auto;
+}
+@keyframes dataSpin {
+  to { transform: rotate(360deg); }
+}
+
+#overviewCards, #targetCards {
+  align-items: start;
+}
+#overviewCards > .target-card, #targetCards > .target-card {
+  will-change: transform;
+}
+
 /* ==========================================================================
    RESPONSIVE ADAPTATION (DESKTOP, TABLET, MOBILE)
    ========================================================================== */
+.sidebar-backdrop { display: none; }
+
 @media (max-width: 1024px) {
   .app {
     grid-template-columns: 1fr;
@@ -1330,16 +2037,32 @@ td b {
   .sidebar {
     position: fixed;
     z-index: 40;
-    left: -300px;
+    left: -305px;
     top: 12px;
     bottom: 12px;
     height: auto;
-    width: 274px;
+    width: 278px;
+    background: var(--surface-solid) !important;
     box-shadow: var(--shadow-lg);
     transition: left 0.34s var(--spring);
   }
   .sidebar.open {
     left: 12px;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 24, 0.54);
+    backdrop-filter: blur(4px);
+    z-index: 39;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+  .sidebar.open ~ .sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
   }
   .mobilemenu {
     display: inline-flex;
@@ -1354,13 +2077,36 @@ td b {
     grid-template-columns: minmax(0, 1fr);
   }
   .target-card {
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 42%);
+    grid-template-columns: minmax(0, 1fr) minmax(205px, 43%);
     gap: 16px;
     padding: 20px;
   }
-  .target-description {
-    padding-left: 16px;
-    max-height: 210px;
+}
+
+@media (max-width: 700px) {
+  .team-members-panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 14px 0 0;
+  }
+  .team-member-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px;
+    padding: 6px 6px;
+    font-size: 11.5px;
+  }
+  .team-member-achievement input {
+    height: 32px;
+    width: 6ch;
+    min-width: 6ch;
+    max-width: 6ch;
+    flex-basis: 6ch;
+    padding: 4px;
+    font-size: 12px;
+  }
+  .member-icon-btn {
+    width: 25px;
+    height: 25px;
   }
 }
 
@@ -1370,12 +2116,6 @@ td b {
   }
   .target-card {
     grid-template-columns: 1fr;
-  }
-  .target-description {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    padding: 14px 0 0;
-    max-height: 135px;
   }
   .topbar {
     padding: 14px 16px;
@@ -1427,88 +2167,65 @@ td b {
     padding: 30px 22px;
     border-radius: 24px;
   }
+  .top-performer-panel {
+    gap: 12px;
+    padding: 15px;
+  }
+  .top-performer-icon {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    border-radius: 14px;
+    font-size: 24px;
+  }
+  .top-performer-month {
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+  .bonus-announcement {
+    padding: 16px;
+  }
+  .bonus-announcement-countdown {
+    width: 100%;
+    text-align: center;
+  }
+  .bonus-log-table {
+    min-width: 680px;
+  }
+  .cardmeta {
+    align-items: flex-start;
+  }
+  .cardmeta .date-range {
+    justify-content: flex-start;
+    width: 100%;
+  }
 }
 
-/* Mobile navigation: solid drawer with tap-outside backdrop */
-.sidebar-backdrop{display:none}
-@media(max-width:1024px){
- .sidebar{background:var(--surface-solid)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important}
- .sidebar-backdrop{display:block;position:fixed;inset:0;background:rgba(8,12,24,.48);z-index:39;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
- .sidebar.open~.sidebar-backdrop{opacity:1;visibility:visible}
-}
-.overview-search{margin:0 0 16px}
-.overview-search input{width:100%;max-width:440px;padding:13px 16px;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface-solid);color:var(--text);font:600 14px 'Plus Jakarta Sans',sans-serif;outline:none}
-.overview-search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-
-
-/* Clickable account-type count filters */
-.stats .stat.account-filter{cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s;user-select:none}
-.stats .stat.account-filter:hover{transform:translateY(-2px)}
-.stats .stat.account-filter.active{border-color:var(--accent,#7c3aed);box-shadow:0 0 0 2px rgba(124,58,237,.16)}
-.stats .stat.account-filter:focus-visible{outline:2px solid var(--accent,#7c3aed);outline-offset:3px}
-
-/* Bonus announcements */
-.bonus-announcement{background:#ffeb3b;color:#111;border:2px solid #e2b900;border-radius:18px;padding:20px 24px;margin:0 0 18px;box-shadow:0 8px 22px rgba(180,140,0,.16)}
-.bonus-announcement-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bonus-announcement-title{font-size:clamp(20px,3vw,30px);font-weight:950;line-height:1.2;color:#111}.bonus-announcement-message{font-size:clamp(16px,2vw,21px);font-weight:800;line-height:1.45;margin-top:8px;color:#111;white-space:pre-wrap;overflow-wrap:anywhere}.bonus-announcement-countdown{font-size:clamp(17px,2vw,23px);font-weight:950;background:#111;color:#ffeb3b;border-radius:12px;padding:10px 15px;white-space:nowrap;font-variant-numeric:tabular-nums}.bonus-announcement-end{font-size:12px;font-weight:800;color:#332900;margin-top:8px}.bonus-admin-panel{margin:0 0 18px}.bonus-log-table{width:100%;border-collapse:collapse}.bonus-log-table th,.bonus-log-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}.bonus-log-table th{font-size:10px;letter-spacing:.08em;color:var(--muted)}.bonus-status-active{color:#087b3c;font-weight:850}.bonus-status-expired{color:#8a5b00;font-weight:850}
-@media(max-width:600px){.bonus-announcement{padding:16px}.bonus-announcement-countdown{width:100%;text-align:center}.bonus-log-table{min-width:680px}}
-
-</style>
-<style>
-/* Hide number-field spinner controls in the Initial Monthly Target field only. */
-#fTarget::-webkit-inner-spin-button,
-#fTarget::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-#fTarget { -moz-appearance: textfield; appearance: textfield; }
-
-/* Initial data loading indicator */
-.data-loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:150px;width:100%;color:var(--text-secondary);font-size:13px;font-weight:700;grid-column:1/-1}
-.data-loading .loader-ring{width:25px;height:25px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:dataSpin .75s linear infinite;flex:0 0 auto}
-@keyframes dataSpin{to{transform:rotate(360deg)}}
-/* Lightweight rendering: keep the layout intact while reducing repaint-heavy effects. */
-
-/* Clear, high-visibility target timeline */
-.cardmeta{align-items:center;gap:12px;flex-wrap:wrap}
-.cardmeta .date-range{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.cardmeta .date-chip{display:inline-flex;flex-direction:column;gap:3px;padding:7px 10px;border-radius:10px;font:700 13px 'JetBrains Mono',monospace;line-height:1.15;white-space:nowrap}
-.cardmeta .date-chip small{font:800 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:.11em;text-transform:uppercase}
-.cardmeta .date-start{color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd}
-.cardmeta .date-end{color:#7c3aed;background:#ede9fe;border:1px solid #ddd6fe}
-.days-remaining{display:inline-flex;align-items:center;justify-content:center;margin-top:0;margin-left:2px;padding:9px 13px;min-height:38px;border-radius:11px;background:#dcfce7;border:1px solid #86efac;color:#166534;font:900 15px 'Plus Jakarta Sans',sans-serif;letter-spacing:.01em;white-space:nowrap}
-.days-remaining:before{content:'⏳';font-size:14px;margin-right:7px}
-@media(max-width:600px){.cardmeta{align-items:flex-start}.cardmeta .date-range{justify-content:flex-start;width:100%}.cardmeta .date-chip{font-size:12px;padding:7px 8px}.days-remaining{font-size:15px;padding:9px 12px}}
-.days-remaining:where(:not(:empty)){}
-/* Viewer cards use the same two-column geometry as Team Lead cards,
-   keeping the performance area and date row aligned consistently. */
-.target-card.viewer-target-card{grid-template-columns:minmax(250px,1fr) minmax(240px,290px);}
-.target-card.viewer-target-card .target-main{grid-column:1;min-width:0;}
-.target-card.viewer-target-card .cardmeta{justify-content:space-between;}
-.target-card.viewer-target-card .cardmeta .date-range{justify-content:flex-end;margin-left:auto;}
-.target-card.overview-no-description{grid-template-columns:minmax(0,1fr)}
-.target-card.overview-no-description .target-main{grid-column:1/-1}
-body::before{display:none!important}
-.target-card,.stat,.panel,.topbar,.sidebar,.btn,.navbtn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.target-card{transition:border-color .12s ease,box-shadow .12s ease!important}
-.target-card:hover{transform:none!important}
-.target-card .progress>i{transition:none!important}
-.progress>i::after{display:none!important;animation:none!important}
-@media (max-width: 900px){
-  .target-card,.stat,.panel{box-shadow:0 1px 4px rgba(15,23,42,.06)!important}
-  .target-card:hover,.stat:hover{transform:none!important}
-  .target-card{transition:none!important}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 <body>
 <div id="loginScreen" class="login-wrap">
+ <div class="login-aurora" aria-hidden="true">
+  <span class="login-orb orb-1"></span>
+  <span class="login-orb orb-2"></span>
+  <span class="login-orb orb-3"></span>
+ </div>
+ <button class="btn login-theme-float" id="loginThemeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
  <div class="login">
   <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="20" cy="28" r="15" fill="none" stroke="white" stroke-width="3.5"/><circle cx="20" cy="28" r="7" fill="none" stroke="white" stroke-width="3.5"/><path d="M20 28 39 9m-10 0h10v10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Target Management<small class="muted" style="display:block;font:500 11px 'Plus Jakarta Sans'">TEAM PERFORMANCE PORTAL</small></div></div>
-  <h1>Welcome back</h1><p class="muted">Sign in to manage monthly team targets.</p>
+  <div class="login-badge"><i></i>LIVE REAL-TIME SYNC</div>
+  <h1>Welcome back</h1><p class="muted">Sign in to manage monthly team targets &amp; live telemetry.</p>
   <form id="loginForm">
    <div class="field"><label>LOGIN AS</label><select id="loginRole"><option value="admin">Administrator</option><option value="tl">Team Lead</option><option value="solo">Solo</option><option value="viewer">Viewer</option></select></div>
    <div class="field"><label id="loginIdLabel">ADMIN EMAIL</label><input id="loginId" type="email" placeholder="admin@example.com" required></div>
-   <div class="field"><label>PASSWORD</label><input id="loginPass" type="password" placeholder="Enter password" required></div>
+   <div class="field"><label>PASSWORD</label><div class="pass-wrap"><input id="loginPass" type="password" placeholder="Enter password" required><button type="button" class="pass-toggle" id="loginPassToggle" aria-label="Show password">Show</button></div></div>
    <button class="btn primary" id="loginBtn">Sign in securely</button>
   </form>
   <p class="hint" style="margin:20px 0 0;text-align:center">Pakistan Standard Time · PKT (UTC+05:00)</p>
@@ -1523,6 +2240,10 @@ body::before{display:none!important}
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>Overview</span>
    </button>
+   <button class="navbtn tlOnly" data-page="targets">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
+    <span>Monthly Target</span>
+   </button>
    <button class="navbtn adminOnly" data-page="team">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span>Team Leads &amp; Solo</span>
@@ -1531,7 +2252,10 @@ body::before{display:none!important}
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5C10 6 12 7 12 7Z"/><path d="M12 7h4.5A2.5 2.5 0 1 0 14 4.5C14 6 12 7 12 7Z"/></svg>
     <span>Bonus</span>
    </button>
-
+   <button class="navbtn adminOnly" data-page="logs">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    <span>Activity Logs</span>
+   </button>
   </div>
   <div class="sidebottom">
    <div class="navlabel">Account</div>
@@ -1553,7 +2277,7 @@ body::before{display:none!important}
  <main class="main">
   <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><div class="muted" style="font-size:13px" id="welcomeLine">Your monthly performance at a glance</div></div></div><div class="top-actions"><div class="clock"><b id="liveTime">--:--:--</b><span id="liveDate">--/--/----</span></div><button class="btn" id="topTheme" title="Toggle theme">◐</button></div></header>
   <section id="overviewPage">
-   <div class="stats"><div class="stat" id="statTLCard"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat" id="statSoloCard"><div class="k">SOLO</div><div class="v" id="statSolo">0</div></div><div class="stat"><div class="k" id="statTargetLabel">MONTHLY TARGET</div><div class="v" id="statTarget">0</div><div class="stat-month" id="statTargetMonth"></div></div><div class="stat"><div class="k" id="statAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div><div class="stat-month" id="statAchievedMonth"></div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
+   <div class="stats"><div class="stat" id="statTLCard"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat" id="statSoloCard"><div class="k">SOLO</div><div class="v" id="statSolo">0</div></div><div class="stat"><div class="k" id="statTargetLabel">MONTHLY TARGET</div><div class="v" id="statTarget">0</div><div class="stat-month" id="statTargetMonth"></div></div><div class="stat"><div class="k" id="statAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div><div class="stat-month" id="statAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="statRemaining">0</div><div class="stat-month" id="statRemainingMonth"></div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
 
    <div id="bonusAnnouncementsOverview"></div>
    <div id="overviewTopPerformer"></div>
@@ -1567,7 +2291,20 @@ body::before{display:none!important}
    <div class="panel"><div class="panelhead"><h2>Team Leads &amp; Solo</h2><button class="btn primary adminOnly" id="addTLBtn">＋ Add</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Type</th><th>Username</th><th>Target period</th><th>Team Members</th><th>Actions</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
   </section>
   <section id="targetsPage" class="hidden">
-   <div class="stats target-stats"><div class="stat" id="targetStatTLCard"><div class="k">TEAM LEADS</div><div class="v" id="targetStatTL">0</div></div><div class="stat" id="targetStatSoloCard"><div class="k">SOLO</div><div class="v" id="targetStatSolo">0</div></div><div class="stat"><div class="k" id="targetStatTargetLabel">MONTHLY TARGET</div><div class="v" id="targetStatTarget">0</div><div class="stat-month" id="targetStatTargetMonth"></div></div><div class="stat"><div class="k" id="targetStatAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="targetStatAchieved">0</div><div class="stat-month" id="targetStatAchievedMonth"></div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="targetStatRate">0%</div></div></div><div id="bonusAnnouncementsTargets"></div><div id="targetTopPerformer"></div><div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
+   <div class="stats target-stats"><div class="stat" id="targetStatTLCard"><div class="k">TEAM LEADS</div><div class="v" id="targetStatTL">0</div></div><div class="stat" id="targetStatSoloCard"><div class="k">SOLO</div><div class="v" id="targetStatSolo">0</div></div><div class="stat"><div class="k" id="targetStatTargetLabel">MONTHLY TARGET</div><div class="v" id="targetStatTarget">0</div><div class="stat-month" id="targetStatTargetMonth"></div></div><div class="stat"><div class="k" id="targetStatAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="targetStatAchieved">0</div><div class="stat-month" id="targetStatAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="targetStatRemaining">0</div><div class="stat-month" id="targetStatRemainingMonth"></div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="targetStatRate">0%</div></div></div><div id="bonusAnnouncementsTargets"></div><div id="targetTopPerformer"></div><div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
+  </section>
+  <section id="logsPage" class="hidden">
+   <div class="panel">
+    <div class="panelhead" style="gap:12px;flex-wrap:wrap">
+     <div><h2>Activity Logs</h2><p class="muted" style="margin:5px 0 0;font-size:12px">Complete record of account and sales activity</p></div>
+     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input id="activitySearchFilter" type="search" aria-label="Search activity by employee, Team Lead, Solo or Admin" placeholder="Search Updated By…" style="min-width:245px">
+      <input id="activityDateFilter" type="date" aria-label="Filter logs by date" style="min-width:160px">
+      <button class="btn" id="clearActivityFilter">All Logs</button>
+     </div>
+    </div>
+    <div class="tablewrap"><table class="bonus-log-table"><thead><tr><th>DATE &amp; TIME (PKT)</th><th>UPDATED BY</th><th>ACTIVITY</th><th>WHOSE ENTRY</th><th>MONTH</th><th>OLD VALUE</th><th>NEW VALUE</th><th>SALE</th><th>ACTION</th></tr></thead><tbody id="activityLogRows"><tr><td colspan="9" class="empty">Loading activity logs…</td></tr></tbody></table></div>
+   </div>
   </section>
  </main>
 </div>
@@ -1575,7 +2312,7 @@ body::before{display:none!important}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,createUserWithEmailAndPassword,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {getDatabase,ref,set,update,remove,onValue,get,child} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+import {getDatabase,ref,set,update,remove,onValue,get,child,push} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
 
 const firebaseConfig={apiKey:"AIzaSyAR0hv4NFLBCwXkHnOEgEjJ8ZPqhx1udKo",authDomain:"artgallery-427a4.firebaseapp.com",databaseURL:"https://artgallery-427a4-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"artgallery-427a4",storageBucket:"artgallery-427a4.firebasestorage.app",messagingSenderId:"1089466181792",appId:"1:1089466181792:web:ca2536dc0c8ffd28bf81c5",measurementId:"G-BEX5KL87DZ"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
@@ -1590,13 +2327,100 @@ let noticeTimer=null;function toast(message){const msg=String(message||"Somethin
 function tick(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));$("liveTime").textContent=d.toLocaleTimeString("en-GB",{hour12:false});$("liveDate").textContent=dateFmt(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)}tick();setInterval(tick,1000);
 function friendlyError(e,fallback="Something went wrong. Please try again."){const code=String(e?.code||"");if(code.includes("permission-denied")||code==="PERMISSION_DENIED")return "You do not have permission to complete this action. Please contact the administrator.";if(code.includes("network"))return "Connection problem. Check your internet and try again.";if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Login details are incorrect. Check your username/email and password.";if(code.includes("too-many-requests"))return "Too many attempts. Please wait a few minutes and try again.";if(code.includes("email-already-in-use"))return "This login is already in use. Please choose another username.";if(code.includes("weak-password"))return "Choose a stronger password (at least 6 characters).";return fallback}
 function listen(path,cb){const r=ref(db,path);const u=onValue(r,s=>cb(s.val()||{}),e=>toast(friendlyError(e,"Could not load the latest information. Please refresh and try again.")));unsubs.push(u);return u}
+let activityLogs={};
+function pktParts(ts){const d=new Date(Number(ts)||Date.now()),p=new Date(d.getTime()+5*60*60*1000);return {date:p.toISOString().slice(0,10),stamp:p.toISOString().slice(0,10)+" "+p.toISOString().slice(11,19)}}
+async function writeActivityLog(action,record,details,before="",after="",context={}){try{if(!currentUser)return;const now=Date.now(),entry={timestamp:now,date:pktParts(now).date,actor:String(currentUser.name||currentUser.displayName||currentUser.email||"User"),actorType:isAdmin?"Admin":(currentUser.type==="solo"?"Solo":currentUser.type==="viewer"?"Viewer":"Team Lead"),action:String(action||"Updated"),record:String(record||"—"),subject:String(record||"—"),details:String(details||""),month:(String(details||"").match(/(January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}/)||[])[0]||"",before:String(before??""),after:String(after??""),valueChange:(before!==""||after!=="")?`${String(before??"—")} → ${String(after??"—")}`:"",accountType:String(context.accountType||""),teamName:String(context.teamName||""),employeeName:String(context.employeeName||record||"")};await set(push(ref(db,ROOT+"/activityLogs")),entry)}catch(err){console.error("Activity log could not be saved",err);toast(friendlyError(err,"Activity log could not be saved. Check Firebase database rules for activityLogs write access."))}}
+function renderActivityLogs(){
+ if(!isAdmin)return;
+ const body=$("activityLogRows");if(!body)return;
+ const selected=$("activityDateFilter")?.value||"";
+ const query=String($("activitySearchFilter")?.value||"").trim().toLocaleLowerCase();
+ const rows=Object.entries(activityLogs||{}).map(([id,x])=>({id,...x}))
+  .sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0))
+  .filter(x=>{
+   const dateMatch=!selected||String(x.date||pktParts(x.timestamp).date)===selected;
+   const searchable=[x.actor,x.actorType]
+    .map(v=>String(v??"")).join(" ").toLocaleLowerCase();
+   return dateMatch&&(!query||searchable.includes(query));
+  });
+ if(!rows.length){
+  body.innerHTML=`<tr><td colspan="9" class="empty">${query||selected?"No matching activity found.":"No activity has been recorded yet."}</td></tr>`;
+  return;
+ }
+ body.innerHTML=rows.map(x=>{
+  const d=new Date(Number(x.timestamp)||Date.now());
+  const when=d.toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+  const isAchievementChange=/achievement updated|revenue updated|monthly target updated/i.test(String(x.action||""));
+  const numericAchieved=value=>{
+   if(value===undefined||value===null||value==="")return "—";
+   const raw=String(value).trim();
+   // Older Solo logs may store the full target/achieved display string.
+   const achievedMatch=raw.match(/([\d,]+(?:\.\d+)?)\s*achieved\b/i);
+   if(achievedMatch)return achievedMatch[1].replace(/,/g,"");
+   const slashParts=raw.split("/");
+   if(slashParts.length>1){
+    const lastNumber=slashParts[slashParts.length-1].match(/-?\d[\d,]*(?:\.\d+)?/);
+    if(lastNumber)return lastNumber[0].replace(/,/g,"");
+   }
+   const numeric=Number(raw.replace(/,/g,""));
+   return Number.isFinite(numeric)?String(numeric):raw;
+  };
+  const hasBeforeAfter=(x.before!==undefined&&x.before!==null&&x.before!=="")||(x.after!==undefined&&x.after!==null&&x.after!=="");
+  const isSolo=x.accountType==="solo"||String(x.actorType||"").toLowerCase()==="solo";
+  const oldValueText=hasBeforeAfter?(isAchievementChange||isSolo?numericAchieved(x.before):String(x.before??"—")):"—";
+  const newValueText=hasBeforeAfter?(isAchievementChange||isSolo?numericAchieved(x.after):String(x.after??"—")):"—";
+  const numericValue=value=>{const cleaned=numericAchieved(value);const n=Number(String(cleaned).replace(/,/g,""));return Number.isFinite(n)?n:null};
+  let saleText="—";
+  if(isAchievementChange&&hasBeforeAfter){const oldValue=numericValue(x.before),newValue=numericValue(x.after);if(oldValue!==null&&newValue!==null){const difference=newValue-oldValue;saleText=(difference>0?"+":"")+String(Number(difference.toFixed(2)));}}
+  const change=esc(saleText);
+  const teamName=x.teamName||((x.details||"").match(/^(.+?)\\s*\\(Team Lead\\)/i)||[])[1]||"";
+  const employeeName=x.employeeName||x.subject||x.record||"—";
+  const employee=isSolo?employeeName:(teamName?`${teamName} · ${employeeName}`:employeeName);
+  return `<tr>
+   <td style="white-space:nowrap">${when}</td>
+   <td><b>${esc(x.actor||"User")}</b><div class="muted">${esc(x.actorType||"")}</div></td>
+   <td><b>${esc(x.action||"Activity")}</b>${x.details?`<div class="muted" style="font-size:11px;margin-top:3px">${esc(x.details)}</div>`:""}</td>
+   <td><b>${esc(employee)}</b></td>
+   <td>${esc(x.month||"—")}</td>
+   <td style="white-space:nowrap">${esc(oldValueText)}</td>
+   <td style="white-space:nowrap;font-weight:700;color:var(--green)">${esc(newValueText)}</td>
+   <td style="white-space:nowrap">${change}</td>
+   <td><button class="btn small danger" onclick="window.deleteActivityLog('${esc(x.id)}')">Delete</button></td>
+  </tr>`;
+ }).join("");
+}
+window.deleteActivityLog=async id=>{
+ if(!isAdmin||!id)return;
+ const entry=activityLogs?.[id];if(!entry)return;
+ const who=entry.subject||entry.record||"this activity";
+ modal("Delete activity log?",`
+  <div style="display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--red-border);background:var(--red-soft);border-radius:16px;margin-bottom:16px">
+   <div style="width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font-size:22px;font-weight:800">!</div>
+   <div style="min-width:0"><div style="font-weight:800;color:var(--text);font-size:15px">${esc(who)}</div><div class="muted" style="font-size:12px">Updated by ${esc(entry.actor||"User")} · ${esc(entry.actorType||"")}</div></div>
+  </div>
+  <p style="font-size:13px;line-height:1.7;color:var(--text-secondary)">This activity record will be permanently deleted from the Activity Logs. This action cannot be undone.</p>
+ `,"Delete permanently",async()=>{
+  const btn=$("saveModal");if(btn){btn.disabled=true;btn.textContent="Deleting…"}
+  try{await remove(ref(db,ROOT+"/activityLogs/"+id));closeModal();toast("Activity log deleted successfully.")}
+  catch(e){if(btn){btn.disabled=false;btn.textContent="Delete permanently"}toast(friendlyError(e,"Could not delete this log."))}
+ });
+};
+$("activityDateFilter")?.addEventListener("change",renderActivityLogs);
+$("activitySearchFilter")?.addEventListener("input",renderActivityLogs);
+$("clearActivityFilter")?.addEventListener("click",()=>{
+ $("activityDateFilter").value="";
+ $("activitySearchFilter").value="";
+ renderActivityLogs();
+});
+
+
 function stopListeners(){unsubs.forEach(u=>u());unsubs=[];tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[]}
 function welcomeName(){if(currentUser?.name)return currentUser.name;if(isAdmin){const raw=currentUser?.displayName||currentUser?.email?.split("@")[0]||"Admin";return raw.replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}return "there";}
 function setWelcome(){$("welcomeLine").textContent=`Welcome, ${welcomeName()}`;}
-function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(el=>el.classList.toggle("hidden",isViewer));document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));$("bonusAdminPanel")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="bonus"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=(isAdmin||isViewer)?"Overview":"Monthly Target";$("changePasswordBtn").style.display=(isAdmin||isViewer)?"none":"flex";setWelcome(); }
+function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");const overviewNav=document.querySelector('.navbtn[data-page="overview"]'),targetsNav=document.querySelector('.navbtn[data-page="targets"]');if(overviewNav&&targetsNav){if(!isAdmin&&!isViewer)overviewNav.parentNode.insertBefore(targetsNav,overviewNav);else overviewNav.parentNode.insertBefore(overviewNav,targetsNav);}document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(el=>el.classList.toggle("hidden",isViewer));document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));$("bonusAdminPanel")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="bonus"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]')?.classList.toggle("hidden",isAdmin||isViewer);document.querySelector('[data-page="overview"] span').textContent="Overview";$("changePasswordBtn").style.display=(isAdmin||isViewer)?"none":"flex";setWelcome(); }
 function showLogin(){pendingTLProfile=null;isViewer=false;isAdmin=false;stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
 function previousMonth(m){let d=new Date(m+"-01T00:00:00");d.setMonth(d.getMonth()-1);return monthKey(d)}
-function loadTLMonths(){if(isAdmin||!currentUser?.tlId)return;tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[];targetDataLoaded=false;loadedTargetMonths=new Set();const id=currentUser.tlId;const selected=[$("overviewMonthPick").value||activeMonth,$("targetMonthPick").value||activeMonth];const months=[...new Set(selected.flatMap(m=>[m,previousMonth(m)]))];months.forEach(m=>{let u=onValue(ref(db,ROOT+"/targets/"+m+"/"+id),snap=>{targets[m]={[id]:snap.val()||{}};loadedTargetMonths.add(m);targetDataLoaded=months.every(x=>loadedTargetMonths.has(x));renderAll()},e=>toast(friendlyError(e,"Could not load your target details. Please refresh and try again.")));tlTargetUnsubs.push(u)})}
+function loadTLMonths(){if(isAdmin||!currentUser?.tlId)return;tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[];targetDataLoaded=false;loadedTargetMonths=new Set();const id=currentUser.tlId;const selected=[$("overviewMonthPick").value||activeMonth,$("targetMonthPick").value||activeMonth];const months=[...new Set(selected.flatMap(m=>[m,previousMonth(m)]))];months.forEach(m=>{let u=onValue(ref(db,ROOT+"/targets/"+m+"/"+id),snap=>{targets[m]={...(targets[m]||{}),[id]:snap.val()||{}};loadedTargetMonths.add(m);targetDataLoaded=months.every(x=>loadedTargetMonths.has(x));renderAll()},e=>toast(friendlyError(e,"Could not load your target details. Please refresh and try again.")));tlTargetUnsubs.push(u)})}
 function pulseSaleCards(ids){if(!isAdmin||$("overviewPage").classList.contains("hidden"))return;ids.forEach(id=>pendingSalePulses.add(String(id)));document.querySelectorAll("#overviewCards .target-card[data-tl-id]").forEach(card=>{if(pendingSalePulses.has(card.dataset.tlId))card.classList.add("sale-arrived")});const total=$("statAchieved");if(total)total.classList.add("sale-arrived")}
 window.stopSalePulse=function(id){id=String(id);pendingSalePulses.delete(id);document.querySelectorAll(`#overviewCards .target-card[data-tl-id="${CSS.escape(id)}"]`).forEach(card=>card.classList.remove("sale-arrived"));if(!pendingSalePulses.size){$("statAchieved")?.classList.remove("sale-arrived")}};
 function loadingMarkup(label="Loading your data…"){return `<div class="data-loading"><span class="loader-ring" aria-hidden="true"></span><span>${label}</span></div>`}
@@ -1606,12 +2430,12 @@ function bonusCountdown(endAt){let ms=Math.max(0,Number(endAt||0)-Date.now());if
 function activeBonuses(){const now=Date.now();return Object.entries(bonusAnnouncements||{}).filter(([id,a])=>a&&Number(a.endAt)>now).sort((a,b)=>Number(a[1].createdAt||0)-Number(b[1].createdAt||0))}
 function renderBonusAnnouncements(){const active=activeBonuses();const html=active.map(([id,a])=>`<article class="bonus-announcement" data-bonus-id="${esc(id)}"><div class="bonus-announcement-head"><div class="bonus-announcement-title">🎁 BONUS ANNOUNCEMENT</div><div class="bonus-announcement-countdown" data-bonus-countdown="${esc(id)}">${bonusCountdown(a.endAt)}</div></div><div class="bonus-announcement-message">${esc(a.message||"")}</div><div class="bonus-announcement-end">Valid until ${pkDateTime(a.endAt)} (Pakistan time)</div></article>`).join("");["bonusAnnouncementsOverview","bonusAnnouncementsTargets"].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});if(isAdmin){const rows=Object.entries(bonusAnnouncements||{}).sort((a,b)=>Number(b[1]?.createdAt||0)-Number(a[1]?.createdAt||0));const body=$("bonusLogRows");if(body)body.innerHTML=rows.map(([id,a])=>{const live=Number(a?.endAt||0)>Date.now();return `<tr><td><b>${esc(a?.message||"")}</b></td><td>${pkDateTime(a?.createdAt)}</td><td>${a?.endAt?pkDateTime(a.endAt).split(",")[0]:"—"}</td><td>${a?.endAt?pkDateTime(a.endAt).split(",").slice(1).join(",").trim():"—"}</td><td><span class="${live?"bonus-status-active":"bonus-status-expired"}">${live?"ACTIVE":"EXPIRED"}</span></td><td><button class="btn small" onclick="window.editBonusAnnouncement('${esc(id)}')">Edit</button> <button class="btn small danger" onclick="window.deleteBonusAnnouncement('${esc(id)}')">Delete</button></td></tr>`}).join("")||'<tr><td colspan="6" class="empty">No bonus announcements yet.</td></tr>'}}
 function refreshBonusCountdowns(){document.querySelectorAll("[data-bonus-countdown]").forEach(el=>{const a=bonusAnnouncements?.[el.dataset.bonusCountdown];if(!a||Number(a.endAt)<=Date.now()){renderBonusAnnouncements();return}el.textContent=bonusCountdown(a.endAt)})}
-function bonusModal(id=null){if(!isAdmin)return;const old=id?bonusAnnouncements[id]||{}:{};const d=old.endAt?new Date(Number(old.endAt)):new Date(Date.now()+86400000);const localDate=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,localTime=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;const body=`<div class="formgrid"><div class="field full"><label>BONUS ANNOUNCEMENT</label><textarea id="bonusMessageInput" rows="4" maxlength="1200" placeholder="Write the bonus announcement for everyone…">${esc(old.message||"")}</textarea></div><div class="field"><label>END DATE</label><input id="bonusEndDate" type="date" value="${localDate}" required></div><div class="field"><label>END TIME (PAKISTAN)</label><input id="bonusEndTime" type="time" value="${localTime}" required></div></div><p class="hint">Announcement will automatically disappear for everyone at the exact end date and time. Date format in history: DD/MM/YY.</p>`;modal(id?"Update bonus announcement":"Announce a bonus",body,id?"Update announcement":"Publish announcement",async()=>{const message=$("bonusMessageInput").value.trim(),date=$("bonusEndDate").value,time=$("bonusEndTime").value;if(!message||!date||!time){toast("Please enter the announcement and its end date and time.");return}const endAt=new Date(`${date}T${time}:00+05:00`).getTime();if(!Number.isFinite(endAt)||endAt<=Date.now()){toast("End date and time must be in the future.");return}const btn=$("saveModal");btn.disabled=true;btn.textContent="Saving…";try{const key=id||String(Date.now());const payload={message,endAt,createdAt:old.createdAt||Date.now(),createdBy:old.createdBy||currentUser?.name||"Admin",updatedAt:Date.now()};await set(ref(db,ROOT+"/bonusAnnouncements/"+key),payload);closeModal();toast(id?"Bonus announcement updated successfully.":"Bonus announcement published successfully.")}catch(e){btn.disabled=false;btn.textContent=id?"Update announcement":"Publish announcement";toast(friendlyError(e,"Could not save the bonus announcement."))}})}
+function bonusModal(id=null){if(!isAdmin)return;const old=id?bonusAnnouncements[id]||{}:{};const d=old.endAt?new Date(Number(old.endAt)):new Date(Date.now()+86400000);const localDate=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,localTime=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;const body=`<div class="formgrid"><div class="field full"><label>BONUS ANNOUNCEMENT</label><textarea id="bonusMessageInput" rows="4" maxlength="1200" placeholder="Write the bonus announcement for everyone…">${esc(old.message||"")}</textarea></div><div class="field"><label>END DATE</label><input id="bonusEndDate" type="date" value="${localDate}" required></div><div class="field"><label>END TIME (PAKISTAN)</label><input id="bonusEndTime" type="time" value="${localTime}" required></div></div><p class="hint">Announcement will automatically disappear for everyone at the exact end date and time. Date format in history: DD/MM/YY.</p>`;modal(id?"Update bonus announcement":"Announce a bonus",body,id?"Update announcement":"Publish announcement",async()=>{const message=$("bonusMessageInput").value.trim(),date=$("bonusEndDate").value,time=$("bonusEndTime").value;if(!message||!date||!time){toast("Please enter the announcement and its end date and time.");return}const endAt=new Date(`${date}T${time}:00+05:00`).getTime();if(!Number.isFinite(endAt)||endAt<=Date.now()){toast("End date and time must be in the future.");return}const btn=$("saveModal");btn.disabled=true;btn.textContent="Saving…";try{const key=id||String(Date.now());const payload={message,endAt,createdAt:old.createdAt||Date.now(),createdBy:old.createdBy||currentUser?.name||"Admin",updatedAt:Date.now()};await set(ref(db,ROOT+"/bonusAnnouncements/"+key),payload);await writeActivityLog(id?"Bonus announcement updated":"Bonus announcement created","Bonus announcement",message);closeModal();toast(id?"Bonus announcement updated successfully.":"Bonus announcement published successfully.")}catch(e){btn.disabled=false;btn.textContent=id?"Update announcement":"Publish announcement";toast(friendlyError(e,"Could not save the bonus announcement."))}})}
 window.editBonusAnnouncement=id=>bonusModal(id);
-window.deleteBonusAnnouncement=async id=>{if(!isAdmin)return;if(!confirm("Delete this bonus announcement and remove it for everyone?"))return;try{await remove(ref(db,ROOT+"/bonusAnnouncements/"+id));toast("Bonus announcement deleted successfully.")}catch(e){toast(friendlyError(e,"Could not delete the bonus announcement."))}};
+window.deleteBonusAnnouncement=async id=>{if(!isAdmin)return;if(!confirm("Delete this bonus announcement and remove it for everyone?"))return;try{const deletedMessage=bonusAnnouncements[id]?.message||id;await remove(ref(db,ROOT+"/bonusAnnouncements/"+id));await writeActivityLog("Bonus announcement deleted","Bonus announcement",deletedMessage,deletedMessage,"Deleted");toast("Bonus announcement deleted successfully.")}catch(e){toast(friendlyError(e,"Could not delete the bonus announcement."))}};
 if($("addBonusBtn"))$("addBonusBtn").onclick=()=>bonusModal();
 setInterval(refreshBonusCountdowns,1000);
-function initData(){stopListeners();team={};targets={};lastTargetsSnapshot=null;teamDataLoaded=false;targetDataLoaded=false;loadedTargetMonths=new Set();$("overviewCards").innerHTML=loadingMarkup();$("targetCards").innerHTML=loadingMarkup();listen(ROOT+"/team",v=>{team=v;teamDataLoaded=true;renderAll()});listen(ROOT+"/targets",v=>{const month=$("overviewMonthPick")?.value||activeMonth,oldMonth=lastTargetsSnapshot?.[month]||{},newMonth=v?.[month]||{},increased=[];if(lastTargetsSnapshot&&isAdmin){for(const [id,record] of Object.entries(newMonth)){const before=Number(oldMonth[id]?.achieved||0),after=Number(record?.achieved||0);if(after>before)increased.push(id)}}targets=v;lastTargetsSnapshot=v||{};targetDataLoaded=true;renderAll();if(increased.length)pulseSaleCards(increased)});listen(ROOT+"/bonusAnnouncements",v=>{bonusAnnouncements=v||{};renderBonusAnnouncements()})}
+function initData(){stopListeners();team={};targets={};lastTargetsSnapshot=null;teamDataLoaded=false;targetDataLoaded=false;loadedTargetMonths=new Set();$("overviewCards").innerHTML=loadingMarkup();$("targetCards").innerHTML=loadingMarkup();listen(ROOT+"/team",v=>{team=v;teamDataLoaded=true;renderAll()});listen(ROOT+"/targets",v=>{const month=$("overviewMonthPick")?.value||activeMonth,oldMonth=lastTargetsSnapshot?.[month]||{},newMonth=v?.[month]||{},increased=[];if(lastTargetsSnapshot&&isAdmin){for(const [id,record] of Object.entries(newMonth)){const before=Number(oldMonth[id]?.achieved||0),after=Number(record?.achieved||0);if(after>before)increased.push(id)}}targets=v;lastTargetsSnapshot=v||{};targetDataLoaded=true;renderAll();if(increased.length)pulseSaleCards(increased)});listen(ROOT+"/bonusAnnouncements",v=>{bonusAnnouncements=v||{};renderBonusAnnouncements()});if(isAdmin)listen(ROOT+"/activityLogs",v=>{activityLogs=v||{};renderActivityLogs()})}
 onAuthStateChanged(auth,async user=>{
  if(!user){currentUser=null;isAdmin=false;return}
  try{
@@ -1637,10 +2461,11 @@ onAuthStateChanged(auth,async user=>{
    }
    const accountType=profile.type||"tl";currentUser={uid:user.uid,email:user.email,authEmail:user.email,role:accountType,type:accountType,tlId:profile.tlId,name:profile.name||(accountType==="solo"?"Solo":accountType==="viewer"?"Viewer":"Team Lead")};isAdmin=false;isViewer=accountType==="viewer";
   }
-  showApp();initData();navigate("overview");
+  showApp();initData();navigate((!isAdmin&&!isViewer)?"targets":"overview");
  }catch(e){toast(friendlyError(e,"Could not verify your account. Please sign in again or contact the administrator."));try{await signOut(auth)}catch(_){}}
 });
 $("loginRole").addEventListener("change",()=>{let staff=$("loginRole").value!=="admin";$("loginIdLabel").textContent=staff?"USERNAME":"ADMIN EMAIL";$("loginId").type=staff?"text":"email";$("loginId").placeholder=staff?"Enter username":"admin@example.com"});
+$("loginPassToggle")?.addEventListener("click",()=>{const f=$("loginPass"),show=f.type==="password";f.type=show?"text":"password";$("loginPassToggle").textContent=show?"Hide":"Show"});
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const role=$("loginRole").value,id=$("loginId").value.trim(),pass=$("loginPass").value;
@@ -1696,13 +2521,14 @@ $("loginForm").addEventListener("submit",async e=>{
   toast("Login failed: "+message);
  }finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely"}
 });
-function navigate(page){if(!isAdmin&&page!=="overview")page="overview";["overview","team","targets","bonus"].forEach(p=>$(p+"Page")?.classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=page==="team"?"Team Leads & Solo":page==="targets"?"Monthly Targets":page==="bonus"?"Bonus Announcements":(isAdmin?"Overview":"Monthly Target");setWelcome();$("sidebar").classList.remove("open")}
+function navigate(page){if(!isAdmin&&!isViewer&&!(["overview","targets"].includes(page)))page="overview";if(!isAdmin&&(["team","bonus","logs"].includes(page)))page="overview";if((isAdmin||isViewer)&&page==="targets")page="overview";["overview","team","targets","bonus","logs"].forEach(p=>$(p+"Page")?.classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=page==="team"?"Team Leads & Solo":page==="targets"?"Monthly Target":page==="bonus"?"Bonus Announcements":page==="logs"?"Activity Logs":"Overview";if(page==="logs")renderActivityLogs();setWelcome();$("sidebar").classList.remove("open")}
 document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 $("sidebarBackdrop").onclick=()=>$("sidebar").classList.remove("open");
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sidebar").classList.remove("open")});
 function toggleTheme(){theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("tms-theme",theme)}
 $("themeBtn").onclick=$("topTheme").onclick=toggleTheme;
+if($("loginThemeBtn"))$("loginThemeBtn").onclick=toggleTheme;
 $("signoutBtn").onclick=async()=>{try{if(auth.currentUser)await signOut(auth)}finally{currentUser=null;isAdmin=false;showLogin()}};
 $("changePasswordBtn").onclick=()=>{if(isAdmin||!auth.currentUser){toast("Please sign in as a Team Lead or Solo account.");return}const body=`<div class="formgrid"><div class="field full"><label>CURRENT PASSWORD</label><input id="selfCurrentPass" type="password" autocomplete="current-password" placeholder="Enter current password"></div><div class="field full"><label>NEW PASSWORD</label><div style="display:flex;gap:8px"><input id="selfNewPass" type="password" autocomplete="new-password" placeholder="At least 6 characters" style="flex:1;min-width:0"><button class="btn" type="button" id="toggleSelfNew" aria-label="Show new password">Show</button></div></div><div class="field full"><label>CONFIRM NEW PASSWORD</label><input id="selfConfirmPass" type="password" autocomplete="new-password" placeholder="Re-enter new password"></div></div><p class="hint">Your password will update securely. You may need to sign in again if your session expires.</p>`;modal("Change password",body,"Update password",async()=>{const oldPass=$("selfCurrentPass").value,newPass=$("selfNewPass").value,confirm=$("selfConfirmPass").value;if(!oldPass||!newPass||!confirm){toast("Please fill in all password fields.");return}if(newPass.length<6){toast("New password must be at least 6 characters.");return}if(newPass!==confirm){toast("New password and confirmation do not match.");return}const btn=$("saveModal");btn.disabled=true;btn.textContent="Updating…";try{const user=auth.currentUser;if(!user?.email)throw new Error("Your login session is not available. Please sign in again.");const credential=EmailAuthProvider.credential(user.email,oldPass);await reauthenticateWithCredential(user,credential);await updatePassword(user,newPass);closeModal();toast("Password changed successfully.")}catch(e){btn.disabled=false;btn.textContent="Update password";if(e?.code==="auth/wrong-password"||e?.code==="auth/invalid-credential")toast("Current password is incorrect.");else if(e?.code==="auth/requires-recent-login")toast("For security, please sign out and sign in again, then change your password.");else toast(friendlyError(e,"Could not change your password. Please try again."))}});$("toggleSelfNew").onclick=()=>{const f=$("selfNewPass"),show=f.type==="password";f.type=show?"text":"password";$("toggleSelfNew").textContent=show?"Hide":"Show"}};
 function carryFor(tlId,m){return 0}
@@ -1719,19 +2545,56 @@ document.querySelectorAll("[data-month-step]").forEach(btn=>btn.addEventListener
 function topPerformerHTML(month){
  const eligible=Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer");
  let best=null;
- eligible.forEach(tlId=>{const tl=team[tlId]||{};if(tl.type==="solo")return;const active=Array.isArray(tl.teamMembers)?tl.teamMembers:Object.values(tl.teamMembers||{});const archived=Array.isArray(tl.deletedTeamMembers)?tl.deletedTeamMembers:Object.values(tl.deletedTeamMembers||{});[...active,...archived].forEach(member=>{const name=typeof member==="string"?member:String(member?.name||"");const amount=typeof member==="string"?0:Number(member?.achievedByMonth?.[month]||0);if(name.trim()&&amount>0&&(!best||amount>best.amount))best={name,amount,team:tl.name||"Team Lead"}})});
+ eligible.forEach(tlId=>{
+  const tl=team[tlId]||{};
+  if(tl.type==="solo"){
+   const amount=achievedFor(tlId,month);
+   const name=String(tl.name||"Solo").trim();
+   if(name&&amount>0&&(!best||amount>best.amount))best={name,amount,kind:"solo"};
+   return;
+  }
+  const active=Array.isArray(tl.teamMembers)?tl.teamMembers:Object.values(tl.teamMembers||{});
+  const archived=Array.isArray(tl.deletedTeamMembers)?tl.deletedTeamMembers:Object.values(tl.deletedTeamMembers||{});
+  [...active,...archived].forEach(member=>{
+   const name=typeof member==="string"?member:String(member?.name||"");
+   const amount=typeof member==="string"?0:Number(member?.achievedByMonth?.[month]||0);
+   if(name.trim()&&amount>0&&(!best||amount>best.amount))best={name,amount,kind:"team",team:tl.name||"Team Lead"};
+  });
+ });
  const currentMonth=pakistanDateKey().slice(0,7);
  const emptyTitle=month>currentMonth?"Month Not Started Yet":month<currentMonth?"Not Measured":"Awaiting (Kuch kr lo)";
- return `<div class="top-performer-panel"><div class="top-performer-icon">🏆</div><div class="top-performer-copy"><div class="top-performer-label">TOP 1 PERFORMER · ${esc(monthName(month))}</div>${best?`<div class="top-performer-name">${esc(best.name)} - Team ${esc(best.team)}</div>`:`<div class="top-performer-name">${emptyTitle}</div>`}</div><div class="top-performer-month">${esc(monthName(month))}</div></div>`;
+ const winner=best?(best.kind==="solo"?`${esc(best.name)} · Solo`:`${esc(best.name)} - Team ${esc(best.team)}`):emptyTitle;
+ return `<div class="top-performer-panel"><div class="top-performer-icon">🏆</div><div class="top-performer-copy"><div class="top-performer-label">TOP 1 PERFORMER · ${esc(monthName(month))}</div><div class="top-performer-name">${winner}</div></div><div class="top-performer-month">${esc(monthName(month))}</div></div>`;
 }
-function cardHTML(tlId,m,hideDescription=false,showSoloTag=false){let tl=team[tlId];if(!tl)return "";let t=targets[m]?.[tlId]||{},members=Array.isArray(tl.teamMembers)?tl.teamMembers:Object.values(tl.teamMembers||{}),surplus=surplusFor(tlId,m),goal=Number(t.target||0),ach=achievedFor(tlId,m),total=ach,pct=goal>0?Number((total/goal*100).toFixed(2)):0,status=getStatus({...t,achieved:ach},m);let cls=status==="complete"?"complete":status==="expired"?"overdue":"",tag=status==="complete"?'<span class="tag green">COMPLETED</span>':status==="expired"?'<span class="tag red">EXPIRED</span>':'<span class="tag blue">IN PROGRESS</span>';let canManage=(isAdmin||(!isAdmin&&currentUser?.tlId===tlId))&&tl.type!=="solo";let memberPanel=tl.type!=="solo"&&!isViewer?`<aside class="team-members-panel"><div class="team-members-head"><h4>Team Members (${members.length})</h4>${canManage?`<span class="member-head-actions"><button class="btn small primary member-add-btn" onclick="event.stopPropagation();window.addTeamMember('${esc(tlId)}')" title="Add team member">＋ Add</button><button class="btn small member-save-all-btn" onclick="event.stopPropagation();window.saveAllTeamMemberAchievements('${esc(tlId)}','${esc(m)}')" title="Save total of all team members">💾 Save</button></span>`:""}</div><div class="team-members-list" id="member-list-${String(tlId).replace(/[^a-zA-Z0-9_-]/g,"_")}-${m}">${members.length?members.map((member,index)=>{let memberId=member?.id??index,memberName=typeof member==="string"?member:(member?.name||""),memberAch=typeof member==="string"?0:Number(member?.achievedByMonth?.[m]||0),memberInputId=`member-ach-${String(tlId).replace(/[^a-zA-Z0-9_-]/g,"_")}-${String(memberId).replace(/[^a-zA-Z0-9_-]/g,"_")}-${m}`;return `<div class="team-member-row"><span class="member-name">${esc(memberName)}</span>${canManage?`<span class="team-member-achievement"><input data-member-ach-index="${index}" id="${memberInputId}" type="number" min="0" step="1" value="${memberAch}" placeholder="Achieved" aria-label="${esc(memberName)} achieved this month" onclick="event.stopPropagation()"></span><span class="team-member-actions"><button class="member-icon-btn" onclick="event.stopPropagation();window.editTeamMember('${esc(tlId)}','${esc(memberId)}')" title="Edit member" aria-label="Edit member">✎</button><button class="member-icon-btn delete" onclick="event.stopPropagation();window.deleteTeamMember('${esc(tlId)}','${esc(memberId)}')" title="Delete member" aria-label="Delete member">🗑</button></span>`:""}</div>`}).join(""):'<div class="team-members-empty">No team members added yet.</div>'}</div></aside>`:"";return `<article class="target-card ${isViewer?"viewer-target-card ":""}${tl.type==="solo"?"solo-target-card ":""}${cls}${pendingSalePulses.has(String(tlId))?" sale-arrived":""}" data-tl-id="${esc(tlId)}" onclick="window.stopSalePulse('${esc(tlId)}')"><div class="target-main"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="name">${esc(tl.name)}${showSoloTag&&isAdmin&&tl.type==="solo"?'<span class="solo-account-tag">(SOLO)</span>':""}</div>${tag}</div><div class="muted" style="font-size:11px;margin-top:5px">${esc(monthName(m))}</div><div class="target-numbers"><strong>${fmt(total)}</strong><span>/ ${fmt(goal)} achieved</span></div><div class="progress"><i style="width:${Math.min(100,Math.max(0,pct))}%"></i></div><div class="cardmeta"><b>${pct}%</b>${m===activeMonth?`<div class="date-range"><span class="date-chip date-start"><small>Start date</small>${dateFmt(t.startDate||tl.startDate)}</span><span class="date-chip date-end"><small>End date</small>${dateFmt(t.endDate||tl.endDate)}</span><strong class="days-remaining">${daysRemainingLabel(t.endDate||tl.endDate)}</strong></div>`:""}</div>${surplus?`<div class="excess"><b>＋ ${fmt(surplus)} EXTRA ACHIEVED</b><br><span style="font-weight:500">This month: ${fmt(ach)} achieved − ${fmt(goal)} target.</span></div>`:""}<div class="cardactions">${isAdmin?`<button class="btn small" onclick="event.stopPropagation();window.editTarget('${esc(tlId)}','${esc(m)}')">Edit target</button>`:""}${!isAdmin&&currentUser?.type==="solo"&&currentUser?.tlId===tlId&&m===pakistanDateKey().slice(0,7)?`<button class="btn small primary" onclick="event.stopPropagation();window.updateAchieved('${esc(tlId)}','${esc(m)}')">↗ Update Revenue</button>`:""}${isAdmin?`<button class="btn small" onclick="event.stopPropagation();window.editTL('${esc(tlId)}')">Edit TL</button>`:""}</div></div>${memberPanel}</article>`}
+function cardHTML(tlId,m,hideDescription=false,showSoloTag=false){let tl=team[tlId];if(!tl)return "";let t=targets[m]?.[tlId]||{},members=Array.isArray(tl.teamMembers)?tl.teamMembers:Object.values(tl.teamMembers||{}),surplus=surplusFor(tlId,m),goal=Number(t.target||0),ach=achievedFor(tlId,m),total=ach,pct=goal>0?Number((total/goal*100).toFixed(2)):0,status=getStatus({...t,achieved:ach},m);let cls=status==="complete"?"complete":status==="expired"?"overdue":"",tag=status==="complete"?'<span class="tag green">COMPLETED</span>':status==="expired"?'<span class="tag red">EXPIRED</span>':'<span class="tag blue">IN PROGRESS</span>';let canManage=(isAdmin||(!isAdmin&&currentUser?.tlId===tlId))&&tl.type!=="solo";let memberPanel=tl.type!=="solo"&&!isViewer&&currentUser?.type!=="solo"?`<aside class="team-members-panel"><div class="team-members-head"><h4>Team Members (${members.length})</h4>${canManage?`<span class="member-head-actions"><button class="btn small primary member-add-btn" onclick="event.stopPropagation();window.addTeamMember('${esc(tlId)}')" title="Add team member">＋ Add</button><button class="btn small member-save-all-btn" onclick="event.stopPropagation();window.saveAllTeamMemberAchievements('${esc(tlId)}','${esc(m)}')" title="Save total of all team members">💾 Save</button></span>`:""}</div><div class="team-members-list" id="member-list-${String(tlId).replace(/[^a-zA-Z0-9_-]/g,"_")}-${m}">${members.length?members.map((member,index)=>{let memberId=member?.id??index,memberName=typeof member==="string"?member:(member?.name||""),memberAch=typeof member==="string"?0:Number(member?.achievedByMonth?.[m]||0),memberInputId=`member-ach-${String(tlId).replace(/[^a-zA-Z0-9_-]/g,"_")}-${String(memberId).replace(/[^a-zA-Z0-9_-]/g,"_")}-${m}`;return `<div class="team-member-row"><span class="member-name">${esc(memberName)}</span>${canManage?`<span class="team-member-achievement"><input data-member-ach-index="${index}" id="${memberInputId}" type="number" min="0" step="1" value="${memberAch}" placeholder="Achieved" aria-label="${esc(memberName)} achieved this month" onclick="event.stopPropagation()"></span><span class="team-member-actions"><button class="member-icon-btn" onclick="event.stopPropagation();window.editTeamMember('${esc(tlId)}','${esc(memberId)}')" title="Edit member" aria-label="Edit member">✎</button><button class="member-icon-btn delete" onclick="event.stopPropagation();window.deleteTeamMember('${esc(tlId)}','${esc(memberId)}')" title="Delete member" aria-label="Delete member">🗑</button></span>`:""}</div>`}).join(""):'<div class="team-members-empty">No team members added yet.</div>'}</div></aside>`:"";return `<article class="target-card ${isViewer?"viewer-target-card ":""}${tl.type==="solo"?"solo-target-card ":""}${cls}${pendingSalePulses.has(String(tlId))?" sale-arrived":""}" data-tl-id="${esc(tlId)}" onclick="window.stopSalePulse('${esc(tlId)}')"><div class="target-main"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="name">${esc(tl.name)}${showSoloTag&&isAdmin&&tl.type==="solo"?'<span class="solo-account-tag">(SOLO)</span>':""}</div>${tag}</div><div class="muted" style="font-size:11px;margin-top:5px">${esc(monthName(m))}</div><div class="target-numbers"><strong>${fmt(total)}</strong><span>/ ${fmt(goal)} achieved</span></div><div class="progress"><i style="width:${Math.min(100,Math.max(0,pct))}%"></i></div><div class="cardmeta"><b>${pct}%</b>${m===activeMonth?`<div class="date-range"><span class="date-chip date-start"><small>Start date</small>${dateFmt(t.startDate||tl.startDate)}</span><span class="date-chip date-end"><small>End date</small>${dateFmt(t.endDate||tl.endDate)}</span><strong class="days-remaining">${daysRemainingLabel(t.endDate||tl.endDate)}</strong></div>`:""}</div>${surplus?`<div class="excess"><b>＋ ${fmt(surplus)} EXTRA ACHIEVED</b><br><span style="font-weight:500">This month: ${fmt(ach)} achieved − ${fmt(goal)} target.</span></div>`:""}<div class="cardactions">${isAdmin?`<button class="btn small" onclick="event.stopPropagation();window.editTarget('${esc(tlId)}','${esc(m)}')">Edit target</button>`:""}${!isAdmin&&currentUser?.type==="solo"&&currentUser?.tlId===tlId&&m===pakistanDateKey().slice(0,7)?`<button class="btn small primary" onclick="event.stopPropagation();window.updateAchieved('${esc(tlId)}','${esc(m)}')">↗ Update Revenue</button>`:""}${isAdmin?`<button class="btn small" onclick="event.stopPropagation();window.editTL('${esc(tlId)}')">Edit TL</button>`:""}</div></div>${memberPanel}</article>`}
+function rankedCardIds(ids,month){
+ return [...ids].sort((a,b)=>{
+  const ta=Number(targets[month]?.[a]?.target||0),tb=Number(targets[month]?.[b]?.target||0);
+  const aa=Number(achievedFor(a,month)||0),ab=Number(achievedFor(b,month)||0);
+  const pa=ta>0?aa/ta*100:(aa>0?Infinity:0),pb=tb>0?ab/tb*100:(ab>0?Infinity:0);
+  return (pb-pa)||(ab-aa)||String(team[a]?.name||"").localeCompare(String(team[b]?.name||""));
+ });
+}
+function renderRankedCardList(container,ids,month){
+ if(!container)return;
+ const previous=new Map([...container.querySelectorAll(":scope > .target-card[data-tl-id]")].map(el=>[el.dataset.tlId,el.getBoundingClientRect()]));
+ const ordered=rankedCardIds(ids,month);
+ container.innerHTML=ordered.length?ordered.map(id=>cardHTML(id,month,false,isAdmin)).join(""):'<div class="empty">No Team Leads or Solo accounts added yet.</div>';
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+ container.querySelectorAll(":scope > .target-card[data-tl-id]").forEach(el=>{
+  const old=previous.get(el.dataset.tlId);if(!old)return;
+  const now=el.getBoundingClientRect(),dx=old.left-now.left,dy=old.top-now.top;
+  if(Math.abs(dx)+Math.abs(dy)<2)return;
+  el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"translate(0,0)"}],{duration:560,easing:"cubic-bezier(.2,.75,.25,1)"});
+ });
+}
 function renderAll(){
  if(!currentUser)return;
  if(!teamDataLoaded||!targetDataLoaded){const loading=loadingMarkup();$("overviewCards").innerHTML=loading;$("targetCards").innerHTML=loading;if(isAdmin)$("teamRows").innerHTML=`<tr><td colspan="6">${loadingMarkup("Loading Team Leads & Solo…")}</td></tr>`;return;}
  let m=$("overviewMonthPick").value||activeMonth,tm=$("targetMonthPick").value||activeMonth;
  $("overviewTopPerformer").innerHTML=topPerformerHTML(m);$("targetTopPerformer").innerHTML=topPerformerHTML(tm);
  syncMonthNav();$("overviewMonth").textContent=monthName(m)+" performance";
- let visible=Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer"&&(isAdmin||isViewer||id===currentUser.tlId));
+ let visible=Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer"&&(isAdmin||isViewer||!!currentUser?.tlId));
  if(isAdmin&&selectedAccountTypeFilter)visible=visible.filter(id=>(team[id]?.type||"tl")===selectedAccountTypeFilter);
  if(isAdmin){const q=($("overviewTLSearch")?.value||"").trim().toLocaleLowerCase();if(q)visible=visible.filter(id=>String(team[id]?.name||"").toLocaleLowerCase().includes(q));}
  let list=visible.map(id=>targets[m]?.[id]||{}),sumT=list.reduce((a,t)=>a+Number(t.target||0),0),sumA=visible.reduce((a,id)=>a+achievedFor(id,m),0);
@@ -1741,8 +2604,8 @@ function renderAll(){
  [$("statTLCard"),$("targetStatTLCard")].forEach(el=>{el.classList.add("account-filter");el.classList.toggle("active",selectedAccountTypeFilter==="tl");el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-pressed",String(selectedAccountTypeFilter==="tl"))});
  [$("statSoloCard"),$("targetStatSoloCard")].forEach(el=>{el.classList.add("account-filter");el.classList.toggle("active",selectedAccountTypeFilter==="solo");el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-pressed",String(selectedAccountTypeFilter==="solo"))});
  $("statTargetLabel").textContent="MONTHLY TARGET";$("statAchievedLabel").textContent="TOTAL ACHIEVED";$("statTargetMonth").textContent=monthName(m);$("statAchievedMonth").textContent=monthName(m);
- $("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRate").textContent=(sumT?((sumA/sumT*100).toFixed(2)):"0.00")+"%";
- $("overviewCards").innerHTML=visible.length?visible.map(id=>cardHTML(id,m,false)).join(""):'<div class="empty">No Team Leads or Solo accounts added yet.</div>';
+ $("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRemaining").textContent=fmt(Math.max(0,sumT-sumA));$("statRemainingMonth").textContent=monthName(m);$("statRate").textContent=(sumT?((sumA/sumT*100).toFixed(2)):"0.00")+"%";
+ renderRankedCardList($("overviewCards"),visible,m);
  if(isAdmin){
   const filterEl=$("targetTLFilter"),previousFilter=filterEl.value;
   const options='<option value="">All Team Leads</option>'+Object.entries(team).filter(([id,t])=>t?.type!=="viewer").map(([id,t])=>`<option value="${esc(id)}">${esc(t.name)}</option>`).join("");
@@ -1751,7 +2614,7 @@ function renderAll(){
   $("teamRows").innerHTML=Object.entries(team).map(([id,t])=>`<tr><td><b>${esc(t.name)}</b></td><td>${t.type==="solo"?"Solo":t.type==="viewer"?"Viewer":"Team Lead"}</td><td>${esc(t.username)}</td><td>${esc(t.period||"Monthly")}</td><td>${t.type==="solo"||t.type==="viewer"?"—":(Array.isArray(t.teamMembers)?t.teamMembers.length:Object.keys(t.teamMembers||{}).length)}</td><td><button class="btn small" onclick="window.editTL('${id}')">Edit</button> <button class="btn small danger" onclick="window.deleteTL('${id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No Team Leads or Solo accounts yet.</td></tr>';
  }
  const filter=isAdmin?$("targetTLFilter").value:"";
- const targetIds=visible.filter(id=>!filter||id===filter);
+ const targetIds=isAdmin?visible.filter(id=>!filter||id===filter):(!isViewer&&currentUser?.tlId?[currentUser.tlId].filter(id=>team[id]&&(team[id]?.type||"tl")!=="viewer"):visible);
  const targetGoal=targetIds.reduce((a,id)=>a+Number(targets[tm]?.[id]?.target||0),0);
  const targetAchieved=targetIds.reduce((a,id)=>a+achievedFor(id,tm),0);
  const targetTLCount=targetIds.filter(id=>(team[id]?.type||"tl")!=="solo").length,targetSoloCount=targetIds.filter(id=>team[id]?.type==="solo").length;
@@ -1760,8 +2623,9 @@ function renderAll(){
  $("targetStatTargetLabel").textContent="MONTHLY TARGET";$("targetStatAchievedLabel").textContent="TOTAL ACHIEVED";$("targetStatTargetMonth").textContent=monthName(tm);$("targetStatAchievedMonth").textContent=monthName(tm);
  $("targetStatTarget").textContent=fmt(targetGoal);
  $("targetStatAchieved").textContent=fmt(targetAchieved);
+ $("targetStatRemaining").textContent=fmt(Math.max(0,targetGoal-targetAchieved));$("targetStatRemainingMonth").textContent=monthName(tm);
  $("targetStatRate").textContent=(targetGoal?((targetAchieved/targetGoal*100).toFixed(2)):"0.00")+"%";
- $("targetCards").innerHTML=targetIds.length?targetIds.map(id=>cardHTML(id,tm)).join(""):'<div class="empty">No monthly target records found.</div>';
+ renderRankedCardList($("targetCards"),targetIds,tm);
 }
 function toggleAccountTypeFilter(type){if(!isAdmin)return;selectedAccountTypeFilter=selectedAccountTypeFilter===type?"":type;renderAll()}
 [ ["statTLCard","tl"],["targetStatTLCard","tl"],["statSoloCard","solo"],["targetStatSoloCard","solo"] ].forEach(([id,type])=>{const el=$(id);el.addEventListener("click",()=>toggleAccountTypeFilter(type));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleAccountTypeFilter(type)}})});
@@ -1772,17 +2636,17 @@ function modal(title,body,saveText,onSave){$("modalHost").innerHTML=`<div class=
 function closeModal(){$("modalHost").innerHTML=""}
 function monthRange(m){let [y,mo]=m.split("-").map(Number),last=new Date(y,mo,0).getDate();return {start:`${m}-01`,end:`${m}-${String(last).padStart(2,"0")}`}}
 $("addTLBtn").onclick=()=>window.editTL("");
-window.editTL=id=>{let t=team[id]||{},editing=!!id,initialType=t.type||"tl";const body=`<div class="formgrid"><div class="field full"><label>ACCOUNT TYPE</label><select id="fType"><option value="tl" ${initialType==="tl"?"selected":""}>Team Lead</option><option value="solo" ${initialType==="solo"?"selected":""}>Solo</option><option value="viewer" ${initialType==="viewer"?"selected":""}>Viewer</option></select></div><div class="field"><label>NAME</label><input id="fName" value="${esc(t.name||"")}" placeholder="Full name"></div><div class="field"><label>USERNAME (LOGIN)</label><input id="fUser" value="${esc(t.username||"")}" placeholder="e.g. ali"></div><div class="field viewer-target-field"><label>MONTHLY TARGET START DATE</label><input id="fStart" type="date" value="${t.startDate||monthRange(activeMonth).start}"></div><div class="field viewer-target-field"><label>MONTHLY TARGET END DATE</label><input id="fEnd" type="date" value="${t.endDate||monthRange(activeMonth).end}"></div><div class="field viewer-target-field"><label>INITIAL MONTHLY TARGET</label><input id="fTarget" type="number" min="0" value="${targets[activeMonth]?.[id]?.target||0}"></div><div class="field"><label>${editing?"SET NEW PASSWORD (OPTIONAL)":"PASSWORD"}</label><div style="display:flex;gap:8px"><input id="fPass" type="password" autocomplete="new-password" placeholder="${editing?"Leave blank to keep current password":"Set password"}" style="flex:1;min-width:0"><button class="btn" type="button" id="toggleAdminPass" aria-label="Show password">Show</button></div></div></div><p class="hint">All account types use a username and password. Solo accounts work independently. Viewer accounts can see the complete Overview but cannot see team-member lists or use management buttons. For security, the existing password cannot be viewed; enter a new password here only if you want to reset it.</p>`;modal(editing?"Edit Account":"Add",body,editing?"Save changes":"Create account",async()=>{let type=$("fType").value,name=$("fName").value.trim(),username=$("fUser").value.trim().toLowerCase(),pass=$("fPass").value,startDate=$("fStart").value,endDate=$("fEnd").value;if(!name||!username||(type!=="viewer"&&(!startDate||!endDate||endDate<startDate))){toast("Please complete required fields and check dates.");return}if(!/^[a-z0-9._-]{3,32}$/.test(username)){toast("Username must be 3–32 characters: letters, numbers, dot, underscore or hyphen.");return}let dup=Object.entries(team).some(([k,v])=>k!==id&&String(v.username||"").toLowerCase()===username);if(dup){toast("Username already exists.");return}let key=id||((type==="solo"?"solo_":type==="viewer"?"viewer_":"tl_")+Date.now());if((!editing||!t.authUid)&&!pass){toast("Set a password before creating this account.");return}try{let oldUid=t.authUid||null,authEmail=t.authEmail||null,newUid=oldUid;if(pass){const syntheticEmail=`tms_${type}_${key}_${Date.now()}@tms-login.com`;const cred=await createUserWithEmailAndPassword(accountAuth,syntheticEmail,pass);newUid=cred.user.uid;authEmail=syntheticEmail;await signOut(accountAuth);await set(ref(db,ROOT+"/tlAuth/"+newUid),{tlId:key,name,username,type,createdAt:Date.now()});if(oldUid)await remove(ref(db,ROOT+"/tlAuth/"+oldUid));}else if(!editing){toast("Set a password for this account.");return}if(newUid)await set(ref(db,ROOT+"/tlAuth/"+newUid),{tlId:key,name,username,type,createdAt:t.createdAt||Date.now(),updatedAt:Date.now()});let data={...t,name,username,type,startDate,endDate,period:"Monthly",authUid:newUid,authEmail,updatedAt:Date.now()};delete data.password;delete data.description;if(type==="viewer"){delete data.startDate;delete data.endDate;}await set(ref(db,ROOT+"/team/"+key),data);const indexData={authEmail,tlId:key,name,type};await set(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(username)),indexData);if(/^[a-z0-9_-]{3,32}$/.test(username))await set(ref(db,ROOT+"/usernameLookup/"+username),indexData);if(editing&&t.username&&t.username!==username){await remove(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(t.username)));if(/^[a-z0-9_-]{3,32}$/.test(t.username))await remove(ref(db,ROOT+"/usernameLookup/"+t.username));}let tg=targets[activeMonth]?.[key]||{};if(type==="viewer"){await remove(ref(db,ROOT+"/targets/"+activeMonth+"/"+key));}else{await set(ref(db,ROOT+"/targets/"+activeMonth+"/"+key),{...tg,target:Number($("fTarget").value||tg.target||0),achieved:Number(tg.achieved||0),carryIn:0,startDate,endDate,updatedAt:Date.now()});}closeModal();toast(editing?"Account updated":"Account added");}catch(e){toast(friendlyError(e,"Could not save this account. Please try again."))}});const syncViewerFields=()=>{document.querySelectorAll(".viewer-target-field").forEach(el=>el.classList.toggle("hidden",$("fType").value==="viewer"))};$("fType").onchange=syncViewerFields;syncViewerFields();$("toggleAdminPass").onclick=()=>{const f=$("fPass"),show=f.type==="password";f.type=show?"text":"password";$("toggleAdminPass").textContent=show?"Hide":"Show"}};
-window.deleteTL=id=>{if(!isAdmin)return;let t=team[id];if(!t)return;modal("Delete Account?",`<div style="display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--red-border);background:var(--red-soft);border-radius:16px;margin-bottom:16px"><div style="width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font-size:22px;font-weight:800">!</div><div><div style="font-weight:800;color:var(--text);font-size:15px">${esc(t.name||"Team Lead")}</div><div class="muted" style="font-size:12px">@${esc(t.username||"no username")}</div></div></div><p style="font-size:13px;line-height:1.7;color:var(--text-secondary)">This permanently deletes this account, its login links, <b>all team members (including deleted-member history), and every monthly target and achieved value</b> from the database. This action cannot be undone.</p><p class="hint">Please confirm only if you are sure you want to permanently remove the complete account and its team data.</p>`,"Delete permanently",async()=>{let btn=$("saveModal");btn.disabled=true;btn.textContent="Deleting…";try{const changes={};changes["team/"+id]=null;if(t.authUid)changes["tlAuth/"+t.authUid]=null;if(t.username){changes["usernameIndex/"+usernameIndexKey(t.username)]=null;if(/^[a-z0-9_-]{3,32}$/.test(t.username))changes["usernameLookup/"+t.username]=null;}for(const month of Object.keys(targets||{}))changes["targets/"+month+"/"+id]=null;await update(ref(db,ROOT),changes);delete team[id];for(const month of Object.keys(targets||{}))if(targets[month])delete targets[month][id];closeModal();renderAll();toast("Account, complete team, and all monthly values permanently deleted.")}catch(e){btn.disabled=false;btn.textContent="Delete permanently";toast(friendlyError(e,"Could not delete this account and its team data. Please try again."))}})};
-window.editTarget=(id,m)=>{let t=targets[m]?.[id]||{},tl=team[id]||{},currentAchieved=achievedFor(id,m);modal("Assign monthly target",`<p class="muted">${esc(tl.name)} · ${esc(monthName(m))}</p><div class="formgrid"><div class="field"><label>TARGET AMOUNT</label><input id="tGoal" type="number" min="0" step="any" value="${t.target||0}"></div><div class="field"><label>ACHIEVED AMOUNT</label><input id="tAch" type="number" min="0" step="any" value="${currentAchieved}"></div><div class="field"><label>START DATE</label><input id="tStart" type="date" value="${t.startDate||tl.startDate||monthRange(m).start}"></div><div class="field"><label>END DATE</label><input id="tEnd" type="date" value="${t.endDate||tl.endDate||monthRange(m).end}"></div></div><p class="hint">Admin-entered achieved amount is shown until team member values are saved. When Save is clicked, the achieved total is replaced by the actual sum of all members’ saved values. Existing member values are included even if they were not changed. Deleted members’ saved sales history remains included.</p>`,`Save target`,async()=>{let startDate=$("tStart").value,endDate=$("tEnd").value,goal=Number($("tGoal").value),achieved=Number($("tAch").value);if(!startDate||!endDate||endDate<startDate||!Number.isFinite(goal)||goal<0||!Number.isFinite(achieved)||achieved<0){toast("Check target amounts and dates.");return}try{const activeMembers=memberListFor(id),archivedMembers=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{}),memberBaseline=[...activeMembers,...archivedMembers].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[m]||0),0);const updated={...(targets[m]?.[id]||{}),target:goal,achieved,adminAchievedOverride:true,adminMemberBaseline:0,adminAchievedBase:achieved,carryIn:0,startDate,endDate,updatedAt:Date.now()};await set(ref(db,ROOT+"/targets/"+m+"/"+id),updated);targets[m]={...(targets[m]||{}),[id]:updated};renderAll();closeModal();toast("Monthly target saved")}catch(e){toast(friendlyError(e,"Could not save the monthly target. Please try again."))}})};
+window.editTL=id=>{let t=team[id]||{},editing=!!id,initialType=t.type||"tl";const body=`<div class="formgrid"><div class="field full"><label>ACCOUNT TYPE</label><select id="fType"><option value="tl" ${initialType==="tl"?"selected":""}>Team Lead</option><option value="solo" ${initialType==="solo"?"selected":""}>Solo</option><option value="viewer" ${initialType==="viewer"?"selected":""}>Viewer</option></select></div><div class="field"><label>NAME</label><input id="fName" value="${esc(t.name||"")}" placeholder="Full name"></div><div class="field"><label>USERNAME (LOGIN)</label><input id="fUser" value="${esc(t.username||"")}" placeholder="e.g. ali"></div><div class="field viewer-target-field"><label>MONTHLY TARGET START DATE</label><input id="fStart" type="date" value="${t.startDate||monthRange(activeMonth).start}"></div><div class="field viewer-target-field"><label>MONTHLY TARGET END DATE</label><input id="fEnd" type="date" value="${t.endDate||monthRange(activeMonth).end}"></div><div class="field viewer-target-field"><label>INITIAL MONTHLY TARGET</label><input id="fTarget" type="number" min="0" value="${targets[activeMonth]?.[id]?.target||0}"></div><div class="field"><label>${editing?"SET NEW PASSWORD (OPTIONAL)":"PASSWORD"}</label><div style="display:flex;gap:8px"><input id="fPass" type="password" autocomplete="new-password" placeholder="${editing?"Leave blank to keep current password":"Set password"}" style="flex:1;min-width:0"><button class="btn" type="button" id="toggleAdminPass" aria-label="Show password">Show</button></div></div></div><p class="hint">All account types use a username and password. Solo accounts work independently. Viewer accounts can see the complete Overview but cannot see team-member lists or use management buttons. For security, the existing password cannot be viewed; enter a new password here only if you want to reset it.</p>`;modal(editing?"Edit Account":"Add",body,editing?"Save changes":"Create account",async()=>{let type=$("fType").value,name=$("fName").value.trim(),username=$("fUser").value.trim().toLowerCase(),pass=$("fPass").value,startDate=$("fStart").value,endDate=$("fEnd").value;if(!name||!username||(type!=="viewer"&&(!startDate||!endDate||endDate<startDate))){toast("Please complete required fields and check dates.");return}if(!/^[a-z0-9._-]{3,32}$/.test(username)){toast("Username must be 3–32 characters: letters, numbers, dot, underscore or hyphen.");return}let dup=Object.entries(team).some(([k,v])=>k!==id&&String(v.username||"").toLowerCase()===username);if(dup){toast("Username already exists.");return}let key=id||((type==="solo"?"solo_":type==="viewer"?"viewer_":"tl_")+Date.now());if((!editing||!t.authUid)&&!pass){toast("Set a password before creating this account.");return}try{let oldUid=t.authUid||null,authEmail=t.authEmail||null,newUid=oldUid;if(pass){const syntheticEmail=`tms_${type}_${key}_${Date.now()}@tms-login.com`;const cred=await createUserWithEmailAndPassword(accountAuth,syntheticEmail,pass);newUid=cred.user.uid;authEmail=syntheticEmail;await signOut(accountAuth);await set(ref(db,ROOT+"/tlAuth/"+newUid),{tlId:key,name,username,type,createdAt:Date.now()});if(oldUid)await remove(ref(db,ROOT+"/tlAuth/"+oldUid));}else if(!editing){toast("Set a password for this account.");return}if(newUid)await set(ref(db,ROOT+"/tlAuth/"+newUid),{tlId:key,name,username,type,createdAt:t.createdAt||Date.now(),updatedAt:Date.now()});let data={...t,name,username,type,startDate,endDate,period:"Monthly",authUid:newUid,authEmail,updatedAt:Date.now()};delete data.password;delete data.description;if(type==="viewer"){delete data.startDate;delete data.endDate;}await set(ref(db,ROOT+"/team/"+key),data);const indexData={authEmail,tlId:key,name,type};await set(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(username)),indexData);if(/^[a-z0-9_-]{3,32}$/.test(username))await set(ref(db,ROOT+"/usernameLookup/"+username),indexData);if(editing&&t.username&&t.username!==username){await remove(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(t.username)));if(/^[a-z0-9_-]{3,32}$/.test(t.username))await remove(ref(db,ROOT+"/usernameLookup/"+t.username));}let tg=targets[activeMonth]?.[key]||{};if(type==="viewer"){await remove(ref(db,ROOT+"/targets/"+activeMonth+"/"+key));}else{await set(ref(db,ROOT+"/targets/"+activeMonth+"/"+key),{...tg,target:Number($("fTarget").value||tg.target||0),achieved:Number(tg.achieved||0),carryIn:0,startDate,endDate,updatedAt:Date.now()});}await writeActivityLog(editing?"Account updated":"Account created",name,`${type.toUpperCase()} account · username @${username}`,editing?`${t.name||""} (@${t.username||""})`:"",`${name} (@${username})`);closeModal();toast(editing?"Account updated":"Account added");}catch(e){toast(friendlyError(e,"Could not save this account. Please try again."))}});const syncViewerFields=()=>{document.querySelectorAll(".viewer-target-field").forEach(el=>el.classList.toggle("hidden",$("fType").value==="viewer"))};$("fType").onchange=syncViewerFields;syncViewerFields();$("toggleAdminPass").onclick=()=>{const f=$("fPass"),show=f.type==="password";f.type=show?"text":"password";$("toggleAdminPass").textContent=show?"Hide":"Show"}};
+window.deleteTL=id=>{if(!isAdmin)return;let t=team[id];if(!t)return;modal("Delete Account?",`<div style="display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--red-border);background:var(--red-soft);border-radius:16px;margin-bottom:16px"><div style="width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font-size:22px;font-weight:800">!</div><div><div style="font-weight:800;color:var(--text);font-size:15px">${esc(t.name||"Team Lead")}</div><div class="muted" style="font-size:12px">@${esc(t.username||"no username")}</div></div></div><p style="font-size:13px;line-height:1.7;color:var(--text-secondary)">This permanently deletes this account, its login links, <b>all team members (including deleted-member history), and every monthly target and achieved value</b> from the database. This action cannot be undone.</p><p class="hint">Please confirm only if you are sure you want to permanently remove the complete account and its team data.</p>`,"Delete permanently",async()=>{let btn=$("saveModal");btn.disabled=true;btn.textContent="Deleting…";try{const changes={};changes["team/"+id]=null;if(t.authUid)changes["tlAuth/"+t.authUid]=null;if(t.username){changes["usernameIndex/"+usernameIndexKey(t.username)]=null;if(/^[a-z0-9_-]{3,32}$/.test(t.username))changes["usernameLookup/"+t.username]=null;}for(const month of Object.keys(targets||{}))changes["targets/"+month+"/"+id]=null;await update(ref(db,ROOT),changes);await writeActivityLog("Account deleted",t.name||id,`Deleted ${t.type||"team lead"} account, its members and monthly values`,t.name||id,"Deleted");delete team[id];for(const month of Object.keys(targets||{}))if(targets[month])delete targets[month][id];closeModal();renderAll();toast("Account, complete team, and all monthly values permanently deleted.")}catch(e){btn.disabled=false;btn.textContent="Delete permanently";toast(friendlyError(e,"Could not delete this account and its team data. Please try again."))}})};
+window.editTarget=(id,m)=>{let t=targets[m]?.[id]||{},tl=team[id]||{},currentAchieved=achievedFor(id,m);modal("Assign monthly target",`<p class="muted">${esc(tl.name)} · ${esc(monthName(m))}</p><div class="formgrid"><div class="field"><label>TARGET AMOUNT</label><input id="tGoal" type="number" min="0" step="any" value="${t.target||0}"></div><div class="field"><label>ACHIEVED AMOUNT</label><input id="tAch" type="number" min="0" step="any" value="${currentAchieved}"></div><div class="field"><label>START DATE</label><input id="tStart" type="date" value="${t.startDate||tl.startDate||monthRange(m).start}"></div><div class="field"><label>END DATE</label><input id="tEnd" type="date" value="${t.endDate||tl.endDate||monthRange(m).end}"></div></div><p class="hint">Admin-entered achieved amount is shown until team member values are saved. When Save is clicked, the achieved total is replaced by the actual sum of all members’ saved values. Existing member values are included even if they were not changed. Deleted members’ saved sales history remains included.</p>`,`Save target`,async()=>{let startDate=$("tStart").value,endDate=$("tEnd").value,goal=Number($("tGoal").value),achieved=Number($("tAch").value);if(!startDate||!endDate||endDate<startDate||!Number.isFinite(goal)||goal<0||!Number.isFinite(achieved)||achieved<0){toast("Check target amounts and dates.");return}try{const activeMembers=memberListFor(id),archivedMembers=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{}),memberBaseline=[...activeMembers,...archivedMembers].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[m]||0),0);const updated={...(targets[m]?.[id]||{}),target:goal,achieved,adminAchievedOverride:true,adminMemberBaseline:0,adminAchievedBase:achieved,carryIn:0,startDate,endDate,updatedAt:Date.now()};await set(ref(db,ROOT+"/targets/"+m+"/"+id),updated);await writeActivityLog("Monthly target updated",tl.name||id,`${monthName(m)} · target and achieved values`,`${Number(t.target||0)} target / ${currentAchieved} achieved`,`${goal} target / ${achieved} achieved`);targets[m]={...(targets[m]||{}),[id]:updated};renderAll();closeModal();toast("Monthly target saved")}catch(e){toast(friendlyError(e,"Could not save the monthly target. Please try again."))}})};
 function memberListFor(id){const value=team[id]?.teamMembers;return Array.isArray(value)?value:Object.values(value||{})}
 function canManageTeamMembers(id){return !!currentUser&&team[id]?.type!=="solo"&&(isAdmin||currentUser.tlId===id)}
-async function saveTeamMembers(id,members){if(!canManageTeamMembers(id)){toast("Only the administrator or this Team Lead can manage team members.");return}try{await set(ref(db,ROOT+"/team/"+id+"/teamMembers"),members);team[id]={...team[id],teamMembers:members};renderAll();toast("Team members updated.")}catch(e){toast(friendlyError(e,"Could not update team members. Please check your access and try again."))}}
-window.saveAllTeamMemberAchievements=async(id,month)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),listId=`member-list-${String(id).replace(/[^a-zA-Z0-9_-]/g,"_")}-${month}`,list=$(listId);if(!list)return;const inputs=[...list.querySelectorAll("input[data-member-ach-index]")];const updated=[...members];let total=0;for(const input of inputs){const index=Number(input.dataset.memberAchIndex),raw=input.value.trim(),value=Number(raw);if(raw===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount for every team member.");input.focus();return}if(!Number.isInteger(index)||index<0||index>=updated.length)continue;const current=updated[index];updated[index]=typeof current==="string"?{id:current,name:current,achievedByMonth:{[month]:value}}:{...current,achievedByMonth:{...(current?.achievedByMonth||{}),[month]:value}};total+=value}const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});total+=archived.reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const button=list.closest(".team-members-panel")?.querySelector(".member-save-all-btn");if(button){button.disabled=true;button.textContent="Saving…"}const existingTarget=targets[month]?.[id]||{};try{await Promise.all([set(ref(db,ROOT+"/team/"+id+"/teamMembers"),updated),set(ref(db,ROOT+"/targets/"+month+"/"+id),{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0})]);team[id]={...team[id],teamMembers:updated};targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();}catch(e){if(button){button.disabled=false;button.textContent="💾 Save"}toast(friendlyError(e,"Could not save team member values. Please try again."))}};
-window.saveTeamMemberAchieved=async(id,memberId,month,inputId)=>{if(!canManageTeamMembers(id))return;const input=$(inputId);if(!input)return;const value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount.");input.focus();return}const members=memberListFor(id);const index=members.findIndex((member,i)=>String(member?.id??i)===String(memberId));if(index<0)return;const current=members[index],savedValue=typeof current==="string"?0:Number(current?.achievedByMonth?.[month]||0),btn=input.parentElement?.querySelector("button");if(value===savedValue){const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});const total=[...members,...archived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existingTarget=targets[month]?.[id]||{};try{await set(ref(db,ROOT+"/targets/"+month+"/"+id),{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0});targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();if(btn){btn.textContent="Saved";btn.disabled=true;setTimeout(()=>{btn.disabled=false;btn.textContent="💾"},900)}}catch(e){toast(friendlyError(e,"Could not update the team total. Please try again."))}return}const updated=typeof current==="string"?{id:memberId,name:current,achievedByMonth:{[month]:value}}:{...current,achievedByMonth:{...(current?.achievedByMonth||{}),[month]:value}};members[index]=updated;if(btn){btn.disabled=true;btn.textContent="Saving…"}try{const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});const total=[...members,...archived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existingTarget=targets[month]?.[id]||{},finalAchieved=total;await Promise.all([set(ref(db,ROOT+"/team/"+id+"/teamMembers"),members),set(ref(db,ROOT+"/targets/"+month+"/"+id+"/achieved"),finalAchieved)]);team[id]={...team[id],teamMembers:members};targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:finalAchieved,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();if(btn){btn.textContent="Saved"}setTimeout(()=>{if(btn){btn.disabled=false;btn.textContent="💾"}},1200)}catch(e){if(btn){btn.disabled=false;btn.textContent="💾"}toast(friendlyError(e,"Could not save this member's achievement. Please try again."))}};
-window.addTeamMember=id=>{if(!canManageTeamMembers(id))return;modal("Add team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="memberNameInput" maxlength="100" placeholder="Enter full name" autocomplete="off"></div>`,`Add member`,async()=>{const name=$("memberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}const members=memberListFor(id);members.push({id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name});await saveTeamMembers(id,members);closeModal()})};
-window.editTeamMember=(id,memberId)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),index=members.findIndex((m,i)=>String(m?.id??i)===String(memberId));if(index<0)return;const current=typeof members[index]==="string"?members[index]:(members[index]?.name||"");modal("Edit team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="memberNameInput" maxlength="100" value="${esc(current)}" autocomplete="off"></div>`,`Save`,async()=>{const name=$("memberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}members[index]=typeof members[index]==="string"?name:{...members[index],name};await saveTeamMembers(id,members);closeModal()})};
-window.deleteTeamMember=(id,memberId)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),index=members.findIndex((m,i)=>String(m?.id??i)===String(memberId));if(index<0)return;const removed=members[index],name=typeof removed==="string"?removed:(removed?.name||"this member");modal("Delete team member",`<p>Are you sure you want to permanently delete <b>${esc(name)}</b>?</p><p class="hint">This will also permanently delete this member’s achieved values from every month and recalculate the team’s monthly totals. Other members’ records will remain unchanged.</p>`,"Delete permanently",async()=>{const updatedMembers=members.filter((_,i)=>i!==index),removedId=String(removed?.id??memberId),archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{}),updatedArchived=archived.filter((member,i)=>String(member?.id??i)!==removedId);const months=Object.keys(targets||{}),changes={};changes["team/"+id+"/teamMembers"]=updatedMembers.length?updatedMembers:null;changes["team/"+id+"/deletedTeamMembers"]=updatedArchived.length?updatedArchived:null;for(const month of months){const total=[...updatedMembers,...updatedArchived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existing=targets[month]?.[id];if(existing)changes["targets/"+month+"/"+id]={...existing,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0};}const btn=$("saveModal");if(btn){btn.disabled=true;btn.textContent="Deleting…"}try{await update(ref(db,ROOT),changes);team[id]={...team[id],teamMembers:updatedMembers,deletedTeamMembers:updatedArchived};for(const month of months){if(targets[month]?.[id])targets[month][id]={...targets[month][id],achieved:[...updatedMembers,...updatedArchived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0),adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0};}renderAll();closeModal();toast("Team member and all of their monthly achieved values permanently deleted.")}catch(e){if(btn){btn.disabled=false;btn.textContent="Delete permanently"}toast(friendlyError(e,"Could not delete this team member. Please try again."))}})};
-window.updateAchieved=(id,m)=>{const isOwnSolo=!isAdmin&&currentUser?.type==="solo"&&currentUser?.tlId===id;if(!isOwnSolo){toast("Revenue update is available only for your own Solo account.");return}const currentMonth=pakistanDateKey().slice(0,7);if(m!==currentMonth){toast("You can update revenue only for the current month.");return}if(!tlCanEditTarget(id,m)){toast("The selected target due date has passed. Editing is closed.");return}let t=targets[m]?.[id]||{};modal("Update Revenue",`<p class="muted">${esc(team[id]?.name||"Solo")} · ${esc(monthName(m))}</p><div class="field"><label>MONTHLY REVENUE</label><input id="newAch" type="number" min="0" step="any" value="${Number(t.achieved||0)}"></div>`,`Save`,async()=>{const input=$("newAch"),value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative revenue amount.");return}try{const updated={...t,achieved:value,carryIn:0,updatedAt:Date.now()};await set(ref(db,ROOT+"/targets/"+m+"/"+id),updated);targets[m]={...(targets[m]||{}),[id]:updated};renderAll();closeModal();toast("Revenue updated")}catch(e){toast(friendlyError(e,"Could not update revenue. Please try again."))}})};
+async function saveTeamMembers(id,members,logAction="Team members updated",logDetails=""){if(!canManageTeamMembers(id)){toast("Only the administrator or this Team Lead can manage team members.");return}try{await set(ref(db,ROOT+"/team/"+id+"/teamMembers"),members);await writeActivityLog(logAction,team[id]?.name||id,logDetails||`Team member list: ${members.map(x=>typeof x==="string"?x:(x?.name||"")).filter(Boolean).join(", ")||"No members"}`);team[id]={...team[id],teamMembers:members};renderAll();toast("Team members updated.")}catch(e){toast(friendlyError(e,"Could not update team members. Please check your access and try again."))}}
+window.saveAllTeamMemberAchievements=async(id,month)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),listId=`member-list-${String(id).replace(/[^a-zA-Z0-9_-]/g,"_")}-${month}`,list=$(listId);if(!list)return;const inputs=[...list.querySelectorAll("input[data-member-ach-index]")];const updated=[...members],memberChanges=[];let total=0;for(const input of inputs){const index=Number(input.dataset.memberAchIndex),raw=input.value.trim(),value=Number(raw);if(raw===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount for every team member.");input.focus();return}if(!Number.isInteger(index)||index<0||index>=updated.length)continue;const current=updated[index],memberName=typeof current==="string"?current:(current?.name||"Team member"),previous=typeof current==="string"?0:Number(current?.achievedByMonth?.[month]||0);updated[index]=typeof current==="string"?{id:current,name:current,achievedByMonth:{[month]:value}}:{...current,achievedByMonth:{...(current?.achievedByMonth||{}),[month]:value}};if(previous!==value)memberChanges.push({memberName,previous,value});total+=value}const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});total+=archived.reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const button=list.closest(".team-members-panel")?.querySelector(".member-save-all-btn");if(button){button.disabled=true;button.textContent="Saving…"}const existingTarget=targets[month]?.[id]||{};try{await Promise.all([set(ref(db,ROOT+"/team/"+id+"/teamMembers"),updated),set(ref(db,ROOT+"/targets/"+month+"/"+id),{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0})]);for(const change of memberChanges){await writeActivityLog("Achievement updated",change.memberName,`${team[id]?.name||id} (${isAdmin?"Admin":"Team Lead"}) · ${monthName(month)}`,change.previous,change.value,{accountType:"team",teamName:team[id]?.name||id,employeeName:change.memberName});}team[id]={...team[id],teamMembers:updated};targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();}catch(e){if(button){button.disabled=false;button.textContent="💾 Save"}toast(friendlyError(e,"Could not save team member values. Please try again."))}};
+window.saveTeamMemberAchieved=async(id,memberId,month,inputId)=>{if(!canManageTeamMembers(id))return;const input=$(inputId);if(!input)return;const value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount.");input.focus();return}const members=memberListFor(id);const index=members.findIndex((member,i)=>String(member?.id??i)===String(memberId));if(index<0)return;const current=members[index],savedValue=typeof current==="string"?0:Number(current?.achievedByMonth?.[month]||0),btn=input.parentElement?.querySelector("button");if(value===savedValue){const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});const total=[...members,...archived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existingTarget=targets[month]?.[id]||{};try{await set(ref(db,ROOT+"/targets/"+month+"/"+id),{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0});targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();if(btn){btn.textContent="Saved";btn.disabled=true;setTimeout(()=>{btn.disabled=false;btn.textContent="💾"},900)}}catch(e){toast(friendlyError(e,"Could not update the team total. Please try again."))}return}const updated=typeof current==="string"?{id:memberId,name:current,achievedByMonth:{[month]:value}}:{...current,achievedByMonth:{...(current?.achievedByMonth||{}),[month]:value}};members[index]=updated;if(btn){btn.disabled=true;btn.textContent="Saving…"}try{const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});const total=[...members,...archived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existingTarget=targets[month]?.[id]||{},finalAchieved=total;await Promise.all([set(ref(db,ROOT+"/team/"+id+"/teamMembers"),members),set(ref(db,ROOT+"/targets/"+month+"/"+id+"/achieved"),finalAchieved)]);if(savedValue!==value){const changedEmployee=typeof current==="string"?current:(current?.name||"Team member");await writeActivityLog("Achievement updated",changedEmployee,`${team[id]?.name||id} (${isAdmin?"Admin":"Team Lead"}) · ${monthName(month)}`,savedValue,value,{accountType:"team",teamName:team[id]?.name||id,employeeName:changedEmployee});}team[id]={...team[id],teamMembers:members};targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:finalAchieved,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();if(btn){btn.textContent="Saved"}setTimeout(()=>{if(btn){btn.disabled=false;btn.textContent="💾"}},1200)}catch(e){if(btn){btn.disabled=false;btn.textContent="💾"}toast(friendlyError(e,"Could not save this member's achievement. Please try again."))}};
+window.addTeamMember=id=>{if(!canManageTeamMembers(id))return;modal("Add team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="memberNameInput" maxlength="100" placeholder="Enter full name" autocomplete="off"></div>`,`Add member`,async()=>{const name=$("memberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}const members=memberListFor(id);members.push({id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name});await saveTeamMembers(id,members,"Team member added",`Added member: ${name}`);closeModal()})};
+window.editTeamMember=(id,memberId)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),index=members.findIndex((m,i)=>String(m?.id??i)===String(memberId));if(index<0)return;const current=typeof members[index]==="string"?members[index]:(members[index]?.name||"");modal("Edit team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="memberNameInput" maxlength="100" value="${esc(current)}" autocomplete="off"></div>`,`Save`,async()=>{const name=$("memberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}members[index]=typeof members[index]==="string"?name:{...members[index],name};await saveTeamMembers(id,members,"Team member edited",`Changed member name: ${current} → ${name}`);closeModal()})};
+window.deleteTeamMember=(id,memberId)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),index=members.findIndex((m,i)=>String(m?.id??i)===String(memberId));if(index<0)return;const removed=members[index],name=typeof removed==="string"?removed:(removed?.name||"this member");modal("Delete team member",`<p>Are you sure you want to permanently delete <b>${esc(name)}</b>?</p><p class="hint">This will also permanently delete this member’s achieved values from every month and recalculate the team’s monthly totals. Other members’ records will remain unchanged.</p>`,"Delete permanently",async()=>{const updatedMembers=members.filter((_,i)=>i!==index),removedId=String(removed?.id??memberId),archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{}),updatedArchived=archived.filter((member,i)=>String(member?.id??i)!==removedId);const months=Object.keys(targets||{}),changes={};changes["team/"+id+"/teamMembers"]=updatedMembers.length?updatedMembers:null;changes["team/"+id+"/deletedTeamMembers"]=updatedArchived.length?updatedArchived:null;for(const month of months){const total=[...updatedMembers,...updatedArchived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existing=targets[month]?.[id];if(existing)changes["targets/"+month+"/"+id]={...existing,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0};}const btn=$("saveModal");if(btn){btn.disabled=true;btn.textContent="Deleting…"}try{await update(ref(db,ROOT),changes);await writeActivityLog("Team member deleted",team[id]?.name||id,`Deleted member: ${name}; all monthly achieved values removed` ,name,"Deleted");team[id]={...team[id],teamMembers:updatedMembers,deletedTeamMembers:updatedArchived};for(const month of months){if(targets[month]?.[id])targets[month][id]={...targets[month][id],achieved:[...updatedMembers,...updatedArchived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0),adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0};}renderAll();closeModal();toast("Team member and all of their monthly achieved values permanently deleted.")}catch(e){if(btn){btn.disabled=false;btn.textContent="Delete permanently"}toast(friendlyError(e,"Could not delete this team member. Please try again."))}})};
+window.updateAchieved=(id,m)=>{const isOwnSolo=!isAdmin&&currentUser?.type==="solo"&&currentUser?.tlId===id;if(!isOwnSolo){toast("Revenue update is available only for your own Solo account.");return}const currentMonth=pakistanDateKey().slice(0,7);if(m!==currentMonth){toast("You can update revenue only for the current month.");return}if(!tlCanEditTarget(id,m)){toast("The selected target due date has passed. Editing is closed.");return}let t=targets[m]?.[id]||{};modal("Update Revenue",`<p class="muted">${esc(team[id]?.name||"Solo")} · ${esc(monthName(m))}</p><div class="field"><label>MONTHLY REVENUE</label><input id="newAch" type="number" min="0" step="any" value="${Number(t.achieved||0)}"></div>`,`Save`,async()=>{const input=$("newAch"),value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative revenue amount.");return}try{const updated={...t,achieved:value,carryIn:0,updatedAt:Date.now()};await set(ref(db,ROOT+"/targets/"+m+"/"+id),updated);if(Number(t.achieved||0)!==value){await writeActivityLog("Revenue updated",team[id]?.name||id,`${team[id]?.name||"Solo"} (Solo) · ${monthName(m)}`,Number(t.achieved||0),value,{accountType:"solo",teamName:"",employeeName:team[id]?.name||id});}targets[m]={...(targets[m]||{}),[id]:updated};renderAll();closeModal();toast("Revenue updated")}catch(e){toast(friendlyError(e,"Could not update revenue. Please try again."))}})};
 </script>
 </body></html>
