@@ -457,8 +457,27 @@ textarea {
 }
 
 
-.nav-count{display:none;min-width:21px;height:21px;padding:0 6px;margin-left:auto;border-radius:999px;background:#ef3038;color:#fff;font:800 11px/21px 'Plus Jakarta Sans',sans-serif;text-align:center;box-shadow:0 2px 7px rgba(239,48,56,.25)}
-.nav-count.visible{display:inline-block}
+.nav-count{display:none;flex:0 0 auto;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 7px;margin-left:auto;border-radius:999px;background:#ef3038;color:#fff;font:800 11px/1 'Plus Jakarta Sans',sans-serif;text-align:center;box-shadow:0 2px 7px rgba(239,48,56,.3);position:relative;z-index:2;visibility:visible}
+.nav-count.visible{display:inline-flex!important;opacity:1!important;visibility:visible!important}
+.navbtn>span{flex:1 1 auto;min-width:0}
+.navbtn>.nav-count{flex:0 0 auto;margin-left:auto}
+@media(max-width:1024px){
+ /* Keep notification counters visible inside the mobile drawer. */
+ .sidebar .navbtn>.nav-count.visible{
+  display:inline-flex!important;
+  flex:0 0 23px!important;
+  width:auto!important;
+  min-width:23px!important;
+  height:23px!important;
+  opacity:1!important;
+  visibility:visible!important;
+  position:relative!important;
+  margin-left:auto!important;
+  z-index:10!important;
+ }
+ .sidebar .navbtn{overflow:visible!important;align-items:center!important}
+ .sidebar .navbtn>span{flex:1 1 auto!important;min-width:0!important}
+}
 .navbtn {
   position: relative;
   display: flex;
@@ -1515,9 +1534,9 @@ body::before{display:none!important}
   <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="20" cy="28" r="15" fill="none" stroke="white" stroke-width="3.5"/><circle cx="20" cy="28" r="7" fill="none" stroke="white" stroke-width="3.5"/><path d="M20 28 39 9m-10 0h10v10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Target Management<small class="muted" style="display:block;font:500 11px 'Plus Jakarta Sans'">TEAM PERFORMANCE PORTAL</small></div></div>
   <h1>Welcome back</h1><p class="muted">Sign in to manage monthly team targets.</p>
   <form id="loginForm">
-   <div class="field"><label>LOGIN AS</label><select id="loginRole"><option value="admin">Administrator</option><option value="tl">Team Lead</option><option value="solo">Solo</option><option value="viewer">Viewer</option></select></div>
-   <div class="field"><label id="loginIdLabel">ADMIN EMAIL</label><input id="loginId" type="email" placeholder="admin@example.com" required></div>
-   <div class="field"><label>PASSWORD</label><input id="loginPass" type="password" placeholder="Enter password" required></div>
+   <div class="field"><label>LOGIN AS</label><select id="loginRole" name="loginRole" autocomplete="off"><option value="admin">Administrator</option><option value="tl">Team Lead</option><option value="solo">Solo</option><option value="viewer">Viewer</option></select></div>
+   <div class="field"><label id="loginIdLabel">ADMIN EMAIL</label><input id="loginId" name="loginId" type="email" autocomplete="username" placeholder="admin@example.com" required></div>
+   <div class="field"><label>PASSWORD</label><input id="loginPass" name="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required></div>
    <button class="btn primary" id="loginBtn">Sign in securely</button>
   </form>
   <p class="hint" style="margin:20px 0 0;text-align:center">Pakistan Standard Time · PKT (UTC+05:00)</p>
@@ -1606,7 +1625,7 @@ body::before{display:none!important}
       <button class="btn" id="clearActivityFilter">All Logs</button>
      </div>
     </div>
-    <div class="tablewrap"><table class="bonus-log-table"><thead><tr><th>DATE &amp; TIME (PKT)</th><th>UPDATED BY</th><th>ACTIVITY</th><th>WHOSE ENTRY</th><th>MONTH</th><th>OLD VALUE</th><th>NEW VALUE</th><th>SALE</th><th>ACTION</th></tr></thead><tbody id="activityLogRows"><tr><td colspan="9" class="empty">Loading activity logs…</td></tr></tbody></table></div>
+    <div class="tablewrap"><table class="bonus-log-table"><thead><tr><th>DATE &amp; TIME (PKT)</th><th>UPDATED BY</th><th>AGENT</th><th>OLD VALUE</th><th>SALE</th><th>NEW VALUE</th><th>ACTION</th></tr></thead><tbody id="activityLogRows"><tr><td colspan="7" class="empty">Loading activity logs…</td></tr></tbody></table></div>
    </div>
   </section>
  </main>
@@ -1624,7 +1643,7 @@ const ROOT="targetManagementSystem"; // Isolated branch: existing database table
 const usernameIndexKey=username=>btoa(String(username||"").trim().toLowerCase()).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US"),monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`,monthName=k=>{let [y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});},dateFmt=v=>{if(!v)return "—";let d=new Date(v+"T00:00:00");return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;},daysRemainingLabel=v=>{if(!v)return "Days remaining: —";const today=pakistanDateKey(),a=new Date(today+"T00:00:00Z"),b=new Date(String(v).slice(0,10)+"T00:00:00Z"),days=Math.round((b-a)/86400000);return days<0?"Expired":days===0?"Ends today":`${days} days remaining`;},esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let selectedAccountTypeFilter="";
-let currentUser=null,isAdmin=false,isViewer=false,team={},targets={},bonusAnnouncements={},activeMonth=monthKey(new Date()),unsubs=[],tlTargetUnsubs=[],pendingTLProfile=null,theme=localStorage.getItem("tms-theme")||"light",lastTargetsSnapshot=null,pendingSalePulses=new Set(),unreadActivityLogIds=new Set(),activityLogsInitialized=false,teamDataLoaded=false,targetDataLoaded=false,loadedTargetMonths=new Set();
+let currentUser=null,isAdmin=false,isViewer=false,team={},targets={},bonusAnnouncements={},activeMonth=monthKey(new Date()),unsubs=[],tlTargetUnsubs=[],pendingTLProfile=null,theme=localStorage.getItem("tms-theme")||"light",lastTargetsSnapshot=null,pendingSalePulses=new Set(),unreadActivityLogIds=new Set(),activityLogsInitialized=false,adminNotificationState={lastLogsSeenAt:0,dismissedSales:{}},adminNotificationStateReady=false,teamDataLoaded=false,targetDataLoaded=false,loadedTargetMonths=new Set();
 document.documentElement.dataset.theme=theme;
 let noticeTimer=null;function toast(message){const msg=String(message||"Something went wrong."),isError=/error|failed|incorrect|denied|not found|not linked|not authorized|cannot|could not|please|enter |check |invalid|blocked|wait|network/i.test(msg),isSuccess=/updated|saved|added|deleted|completed|success/i.test(msg);const type=isError?"error":isSuccess?"success":"info",icon=isError?"!":isSuccess?"✓":"i",title=isError?"Something needs attention":isSuccess?"All done":"Notice";$("toastHost").innerHTML=`<div class="toast" role="alertdialog" aria-modal="true"><div class="toastbox ${type}"><div class="toasticon">${icon}</div><div class="toasttitle">${title}</div><div class="toastmessage">${esc(msg)}</div><button class="btn primary" id="noticeOk">Got it</button></div></div>`;$("noticeOk").onclick=()=>{$("toastHost").innerHTML="";if(noticeTimer)clearTimeout(noticeTimer)};$("toastHost").firstElementChild.onclick=e=>{if(e.target.classList.contains("toast"))$("noticeOk").click()};if(noticeTimer)clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$("toastHost").innerHTML=""},9000)}
 function tick(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));$("liveTime").textContent=d.toLocaleTimeString("en-GB",{hour12:false});$("liveDate").textContent=dateFmt(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)}tick();setInterval(tick,1000);
@@ -1638,9 +1657,34 @@ function updateAdminNavBadges(){
  if(overviewBadge){overviewBadge.textContent=String(blinkCount);overviewBadge.classList.toggle("visible",blinkCount>0)}
  if(logsBadge){logsBadge.textContent=String(logCount);logsBadge.classList.toggle("visible",logCount>0)}
 }
+function adminNotificationPath(){return ROOT+"/adminNotificationState/"+String(currentUser?.uid||"admin");}
+async function saveAdminNotificationState(){if(!isAdmin||!adminNotificationStateReady)return;try{await set(ref(db,adminNotificationPath()),adminNotificationState)}catch(e){console.error("Admin notification state could not be saved",e)}}
+function accountIdForSaleLog(entry){
+ const type=String(entry?.accountType||"").toLowerCase(),teamName=String(entry?.teamName||"").trim(),record=String(entry?.record||entry?.employeeName||"").trim();
+ if(type==="team"||teamName){const match=Object.entries(team||{}).find(([id,t])=>String(t?.name||"").trim().toLowerCase()===teamName.toLowerCase());return match?.[0]||""}
+ if(type==="solo"){const match=Object.entries(team||{}).find(([id,t])=>t?.type==="solo"&&String(t?.name||"").trim().toLowerCase()===record.toLowerCase());return match?.[0]||""}
+ return "";
+}
+function rebuildPersistentAdminNotifications(){
+ if(!isAdmin||!adminNotificationStateReady)return;
+ unreadActivityLogIds=new Set(Object.entries(activityLogs||{}).filter(([id,x])=>Number(x?.timestamp||0)>Number(adminNotificationState.lastLogsSeenAt||0)).map(([id])=>String(id)));
+ const latestByAccount={};
+ for(const entry of Object.values(activityLogs||{})){
+  const action=String(entry?.action||"").toLowerCase();
+  if(!/revenue updated|achievement updated|sale updated/.test(action))continue;
+  const ts=Number(entry?.timestamp||0),id=accountIdForSaleLog(entry);
+  if(!id||ts<=Number(adminNotificationState.dismissedSales?.[id]||0))continue;
+  if(!latestByAccount[id]||ts>latestByAccount[id])latestByAccount[id]=ts;
+ }
+ pendingSalePulses=new Set(Object.keys(latestByAccount));
+ renderAll();
+ updateAdminNavBadges();
+}
 function markActivityLogsSeen(){
  unreadActivityLogIds.clear();
+ adminNotificationState.lastLogsSeenAt=Math.max(Date.now(),...Object.values(activityLogs||{}).map(x=>Number(x?.timestamp||0)));
  updateAdminNavBadges();
+ saveAdminNotificationState();
 }
 
 function pktParts(ts){const d=new Date(Number(ts)||Date.now()),p=new Date(d.getTime()+5*60*60*1000);return {date:p.toISOString().slice(0,10),stamp:p.toISOString().slice(0,10)+" "+p.toISOString().slice(11,19)}}
@@ -1654,22 +1698,21 @@ function renderActivityLogs(){
   .sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0))
   .filter(x=>{
    const dateMatch=!selected||String(x.date||pktParts(x.timestamp).date)===selected;
-   const searchable=[x.actor,x.actorType]
+   const searchable=[x.actor,x.actorType,x.employeeName,x.subject,x.record,x.teamName]
     .map(v=>String(v??"")).join(" ").toLocaleLowerCase();
    return dateMatch&&(!query||searchable.includes(query));
   });
  if(!rows.length){
-  body.innerHTML=`<tr><td colspan="9" class="empty">${query||selected?"No matching activity found.":"No activity has been recorded yet."}</td></tr>`;
+  body.innerHTML=`<tr><td colspan="7" class="empty">${query||selected?"No matching activity found.":"No activity has been recorded yet."}</td></tr>`;
   return;
  }
  body.innerHTML=rows.map(x=>{
   const d=new Date(Number(x.timestamp)||Date.now());
-  const when=d.toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
-  const isAchievementChange=/achievement updated|revenue updated|monthly target updated/i.test(String(x.action||""));
+  const when=d.toLocaleString("en-GB",{timeZone:"Asia/Karachi",weekday:"short",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+  const isAchievementChange=/achievement updated|revenue updated|sale updated|monthly target updated/i.test(String(x.action||""));
   const numericAchieved=value=>{
    if(value===undefined||value===null||value==="")return "—";
    const raw=String(value).trim();
-   // Older Solo logs may store the full target/achieved display string.
    const achievedMatch=raw.match(/([\d,]+(?:\.\d+)?)\s*achieved\b/i);
    if(achievedMatch)return achievedMatch[1].replace(/,/g,"");
    const slashParts=raw.split("/");
@@ -1686,20 +1729,19 @@ function renderActivityLogs(){
   const newValueText=hasBeforeAfter?(isAchievementChange||isSolo?numericAchieved(x.after):String(x.after??"—")):"—";
   const numericValue=value=>{const cleaned=numericAchieved(value);const n=Number(String(cleaned).replace(/,/g,""));return Number.isFinite(n)?n:null};
   let saleText="—";
-  if(isAchievementChange&&hasBeforeAfter){const oldValue=numericValue(x.before),newValue=numericValue(x.after);if(oldValue!==null&&newValue!==null){const difference=newValue-oldValue;saleText=(difference>0?"+":"")+String(Number(difference.toFixed(2)));}}
-  const change=esc(saleText);
-  const teamName=x.teamName||((x.details||"").match(/^(.+?)\\s*\\(Team Lead\\)/i)||[])[1]||"";
-  const employeeName=x.employeeName||x.subject||x.record||"—";
-  const employee=isSolo?employeeName:(teamName?`${teamName} · ${employeeName}`:employeeName);
+  if(isAchievementChange&&hasBeforeAfter){
+   const oldValue=numericValue(x.before),newValue=numericValue(x.after);
+   if(oldValue!==null&&newValue!==null){const difference=newValue-oldValue;saleText=(difference>0?"+":"")+String(Number(difference.toFixed(2)));}
+  }
+  const agentName=x.employeeName||x.subject||x.record||"—";
+  const monthText=x.month||"—";
   return `<tr>
    <td style="white-space:nowrap">${when}</td>
    <td><b>${esc(x.actor||"User")}</b><div class="muted">${esc(x.actorType||"")}</div></td>
-   <td><b>${esc(x.action||"Activity")}</b>${x.details?`<div class="muted" style="font-size:11px;margin-top:3px">${esc(x.details)}</div>`:""}</td>
-   <td><b>${esc(employee)}</b></td>
-   <td>${esc(x.month||"—")}</td>
+   <td><b>${esc(agentName)}</b></td>
    <td style="white-space:nowrap">${esc(oldValueText)}</td>
+   <td style="white-space:nowrap">${esc(saleText)}</td>
    <td style="white-space:nowrap;font-weight:700;color:var(--green)">${esc(newValueText)}</td>
-   <td style="white-space:nowrap">${change}</td>
    <td><button class="btn small danger" onclick="window.deleteActivityLog('${esc(x.id)}')">Delete</button></td>
   </tr>`;
  }).join("");
@@ -1732,12 +1774,12 @@ $("clearActivityFilter")?.addEventListener("click",()=>{
 function stopListeners(){unsubs.forEach(u=>u());unsubs=[];tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[]}
 function welcomeName(){if(currentUser?.name)return currentUser.name;if(isAdmin){const raw=currentUser?.displayName||currentUser?.email?.split("@")[0]||"Admin";return raw.replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}return "there";}
 function setWelcome(){$("welcomeLine").textContent=`Welcome, ${welcomeName()}`;}
-function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");const overviewNav=document.querySelector('.navbtn[data-page="overview"]'),targetsNav=document.querySelector('.navbtn[data-page="targets"]');if(overviewNav&&targetsNav){if(!isAdmin&&!isViewer)overviewNav.parentNode.insertBefore(targetsNav,overviewNav);else overviewNav.parentNode.insertBefore(overviewNav,targetsNav);}document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(el=>el.classList.toggle("hidden",isViewer));document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));$("bonusAdminPanel")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="bonus"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]')?.classList.add("hidden");document.querySelector('[data-page="tlOverview"]')?.classList.toggle("hidden",isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type));$("targetTLFilter")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=(!isAdmin&&!isViewer&&(currentUser?.type==="tl"||currentUser?.type==="solo"))?"My Progress and Updates":"Overview";$("changePasswordBtn").style.display=(isAdmin||isViewer)?"none":"flex";setWelcome(); }
+function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");const overviewNav=document.querySelector('.navbtn[data-page="overview"]'),targetsNav=document.querySelector('.navbtn[data-page="targets"]');if(overviewNav&&targetsNav){if(!isAdmin&&!isViewer)overviewNav.parentNode.insertBefore(targetsNav,overviewNav);else overviewNav.parentNode.insertBefore(overviewNav,targetsNav);}updateAdminNavBadges();document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(el=>el.classList.toggle("hidden",isViewer));document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));$("bonusAdminPanel")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="bonus"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]')?.classList.add("hidden");document.querySelector('[data-page="tlOverview"]')?.classList.toggle("hidden",isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type));$("targetTLFilter")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=(!isAdmin&&!isViewer&&(currentUser?.type==="tl"||currentUser?.type==="solo"))?"My Progress and Updates":"Overview";$("changePasswordBtn").style.display=(isAdmin||isViewer)?"none":"flex";setWelcome(); }
 function showLogin(){pendingTLProfile=null;isViewer=false;isAdmin=false;stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
 function previousMonth(m){let d=new Date(m+"-01T00:00:00");d.setMonth(d.getMonth()-1);return monthKey(d)}
 function loadTLMonths(){if(isAdmin||!currentUser?.tlId)return;tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[];targetDataLoaded=false;loadedTargetMonths=new Set();const id=currentUser.tlId;const selected=[$("overviewMonthPick").value||activeMonth,$("targetMonthPick").value||activeMonth];const months=[...new Set(selected.flatMap(m=>[m,previousMonth(m)]))];months.forEach(m=>{let u=onValue(ref(db,ROOT+"/targets/"+m+"/"+id),snap=>{targets[m]={...(targets[m]||{}),[id]:snap.val()||{}};loadedTargetMonths.add(m);targetDataLoaded=months.every(x=>loadedTargetMonths.has(x));renderAll()},e=>toast(friendlyError(e,"Could not load your target details. Please refresh and try again.")));tlTargetUnsubs.push(u)})}
-function pulseSaleCards(ids){if(!isAdmin||$("overviewPage").classList.contains("hidden"))return;ids.forEach(id=>pendingSalePulses.add(String(id)));document.querySelectorAll("#overviewCards .target-card[data-tl-id]").forEach(card=>{if(pendingSalePulses.has(card.dataset.tlId))card.classList.add("sale-arrived")});const total=$("statAchieved");if(total)total.classList.add("sale-arrived");updateAdminNavBadges()}
-window.stopSalePulse=function(id){id=String(id);pendingSalePulses.delete(id);document.querySelectorAll(`#overviewCards .target-card[data-tl-id="${CSS.escape(id)}"]`).forEach(card=>card.classList.remove("sale-arrived"));if(!pendingSalePulses.size){$("statAchieved")?.classList.remove("sale-arrived")}updateAdminNavBadges()};
+function pulseSaleCards(ids){if(!isAdmin)return;ids.forEach(id=>pendingSalePulses.add(String(id)));document.querySelectorAll("#overviewCards .target-card[data-tl-id]").forEach(card=>{if(pendingSalePulses.has(card.dataset.tlId))card.classList.add("sale-arrived")});const total=$("statAchieved");if(total&&pendingSalePulses.size)total.classList.add("sale-arrived");updateAdminNavBadges()}
+window.stopSalePulse=function(id){id=String(id);pendingSalePulses.delete(id);const matching=Object.values(activityLogs||{}).filter(x=>accountIdForSaleLog(x)===id&&/revenue updated|achievement updated|sale updated/i.test(String(x?.action||"")));const latest=matching.reduce((m,x)=>Math.max(m,Number(x?.timestamp||0)),0);adminNotificationState.dismissedSales=adminNotificationState.dismissedSales||{};adminNotificationState.dismissedSales[id]=Math.max(Number(adminNotificationState.dismissedSales[id]||0),latest,Date.now());document.querySelectorAll(`#overviewCards .target-card[data-tl-id="${CSS.escape(id)}"]`).forEach(card=>card.classList.remove("sale-arrived"));if(!pendingSalePulses.size){$("statAchieved")?.classList.remove("sale-arrived")}updateAdminNavBadges();saveAdminNotificationState()};
 function loadingMarkup(label="Loading your data…"){return `<div class="data-loading"><span class="loader-ring" aria-hidden="true"></span><span>${label}</span></div>`}
 function pakistanNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}))}
 function pkDateTime(ts){if(!ts)return "—";return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(ts))}
@@ -1750,7 +1792,52 @@ window.editBonusAnnouncement=id=>bonusModal(id);
 window.deleteBonusAnnouncement=async id=>{if(!isAdmin)return;if(!confirm("Delete this bonus announcement and remove it for everyone?"))return;try{const deletedMessage=bonusAnnouncements[id]?.message||id;await remove(ref(db,ROOT+"/bonusAnnouncements/"+id));await writeActivityLog("Bonus announcement deleted","Bonus announcement",deletedMessage,deletedMessage,"Deleted");toast("Bonus announcement deleted successfully.")}catch(e){toast(friendlyError(e,"Could not delete the bonus announcement."))}};
 if($("addBonusBtn"))$("addBonusBtn").onclick=()=>bonusModal();
 setInterval(refreshBonusCountdowns,1000);
-function initData(){stopListeners();activityLogs={};activityLogsInitialized=false;unreadActivityLogIds.clear();pendingSalePulses.clear();updateAdminNavBadges();team={};targets={};lastTargetsSnapshot=null;teamDataLoaded=false;targetDataLoaded=false;loadedTargetMonths=new Set();$("overviewCards").innerHTML=loadingMarkup();$("targetCards").innerHTML=loadingMarkup();listen(ROOT+"/team",v=>{team=v;teamDataLoaded=true;renderAll()});listen(ROOT+"/targets",v=>{const month=$("overviewMonthPick")?.value||activeMonth,oldMonth=lastTargetsSnapshot?.[month]||{},newMonth=v?.[month]||{},increased=[];if(lastTargetsSnapshot&&isAdmin){for(const [id,record] of Object.entries(newMonth)){const before=Number(oldMonth[id]?.achieved||0),after=Number(record?.achieved||0);if(after>before)increased.push(id)}}targets=v;lastTargetsSnapshot=v||{};targetDataLoaded=true;renderAll();if(increased.length)pulseSaleCards(increased)});listen(ROOT+"/bonusAnnouncements",v=>{bonusAnnouncements=v||{};renderBonusAnnouncements()});if(isAdmin)listen(ROOT+"/activityLogs",v=>{const next=v||{};if(activityLogsInitialized){for(const id of Object.keys(next)){if(!Object.prototype.hasOwnProperty.call(activityLogs,id))unreadActivityLogIds.add(String(id))}for(const id of [...unreadActivityLogIds]){if(!Object.prototype.hasOwnProperty.call(next,id))unreadActivityLogIds.delete(id)}}else{activityLogsInitialized=true}activityLogs=next;renderActivityLogs();updateAdminNavBadges()})}
+function initData(){
+ stopListeners();
+ activityLogs={};activityLogsInitialized=false;unreadActivityLogIds.clear();
+ pendingSalePulses.clear();adminNotificationStateReady=false;
+ updateAdminNavBadges();team={};targets={};lastTargetsSnapshot=null;
+ teamDataLoaded=false;targetDataLoaded=false;loadedTargetMonths=new Set();
+ $("overviewCards").innerHTML=loadingMarkup();$("targetCards").innerHTML=loadingMarkup();
+
+ // Start realtime dashboard reads immediately, without waiting for the
+ // separate notification-state read to finish first.
+ listen(ROOT+"/team",v=>{
+  team=v||{};teamDataLoaded=true;renderAll();
+  if(isAdmin)rebuildPersistentAdminNotifications();
+ });
+ listen(ROOT+"/targets",v=>{
+  const month=$("overviewMonthPick")?.value||activeMonth;
+  const oldMonth=lastTargetsSnapshot?.[month]||{},newMonth=v?.[month]||{},increased=[];
+  if(lastTargetsSnapshot&&isAdmin){
+   for(const [id,record] of Object.entries(newMonth)){
+    const before=Number(oldMonth[id]?.achieved||0),after=Number(record?.achieved||0);
+    if(after>before)increased.push(id);
+   }
+  }
+  targets=v||{};lastTargetsSnapshot=targets;targetDataLoaded=true;
+  renderAll();if(increased.length)pulseSaleCards(increased);
+ });
+ listen(ROOT+"/bonusAnnouncements",v=>{bonusAnnouncements=v||{};renderBonusAnnouncements()});
+ if(isAdmin){
+  listen(ROOT+"/activityLogs",v=>{
+   activityLogs=v||{};activityLogsInitialized=true;
+   renderActivityLogs();rebuildPersistentAdminNotifications();
+  });
+  get(ref(db,adminNotificationPath())).then(async stateSnap=>{
+   adminNotificationState=stateSnap.val()||{lastLogsSeenAt:Date.now(),dismissedSales:{}};
+   if(!stateSnap.exists())await set(ref(db,adminNotificationPath()),adminNotificationState);
+   adminNotificationState.lastLogsSeenAt=Number(adminNotificationState.lastLogsSeenAt||Date.now());
+   adminNotificationState.dismissedSales=adminNotificationState.dismissedSales||{};
+   adminNotificationStateReady=true;
+   rebuildPersistentAdminNotifications();
+  }).catch(e=>{
+   console.error("Admin notification state load failed",e);
+   adminNotificationState={lastLogsSeenAt:Date.now(),dismissedSales:{}};
+   adminNotificationStateReady=true;rebuildPersistentAdminNotifications();
+  });
+ }
+}
 onAuthStateChanged(auth,async user=>{
  if(!user){currentUser=null;isAdmin=false;return}
  try{
