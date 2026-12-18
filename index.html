@@ -727,7 +727,6 @@ textarea {
   font-family: 'JetBrains Mono', monospace;
   font-size: clamp(8px, .68vw, 10.5px);
   white-space: nowrap;
-  letter-spacing: 0.06em;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--muted);
@@ -743,6 +742,200 @@ textarea {
   margin-top: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--text);
+}
+
+/* ==========================================================================
+   LIQUID WATER-FILL ANIMATION FOR COMPLETION RATE CARDS
+   ========================================================================== */
+.stat.rate-liquid-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stat.rate-liquid-card::before,
+.stat.rate-liquid-card::after {
+  z-index: 1;
+}
+
+.stat.rate-liquid-card .k,
+.stat.rate-liquid-card .v {
+  position: relative;
+  z-index: 2;
+}
+
+.liquid-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.liquid-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.34) 0%, rgba(124, 58, 237, 0.42) 55%, rgba(79, 70, 229, 0.56) 100%);
+  transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s ease;
+  will-change: height;
+}
+
+[data-theme="dark"] .liquid-fill {
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.34) 0%, rgba(99, 102, 241, 0.44) 55%, rgba(79, 70, 229, 0.58) 100%);
+}
+
+.rate-liquid-card.is-complete .liquid-fill {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.36) 0%, rgba(5, 150, 105, 0.48) 55%, rgba(4, 120, 87, 0.6) 100%);
+}
+
+[data-theme="dark"] .rate-liquid-card.is-complete .liquid-fill {
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.36) 0%, rgba(16, 185, 129, 0.46) 55%, rgba(5, 150, 105, 0.6) 100%);
+}
+
+/* Layered horizontal wave crests */
+.liquid-wave {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 200%;
+  height: 18px;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  transform: translate3d(0, 1px, 0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.liquid-wave.wave-back {
+  height: 16px;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,1 40,17 60,9 C80,1 100,17 120,9 L120,18 L0,18 Z' fill='%238b5cf6' fill-opacity='0.52'/%3E%3C/svg%3E");
+  animation: liquidWaveBack 6.5s linear infinite;
+}
+
+.liquid-wave.wave-front {
+  height: 14px;
+  opacity: 0.85;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,17 40,1 60,9 C80,17 100,1 120,9 L120,18 L0,18 Z' fill='%236366f1' fill-opacity='0.48'/%3E%3C/svg%3E");
+  animation: liquidWaveFront 4.2s linear infinite;
+}
+
+.rate-liquid-card.is-complete .liquid-wave.wave-back {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,1 40,17 60,9 C80,1 100,17 120,9 L120,18 L0,18 Z' fill='%2334d399' fill-opacity='0.56'/%3E%3C/svg%3E");
+}
+
+.rate-liquid-card.is-complete .liquid-wave.wave-front {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,17 40,1 60,9 C80,17 100,1 120,9 L120,18 L0,18 Z' fill='%2310b981' fill-opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.liquid-stage.slosh .liquid-wave.wave-front {
+  animation: liquidWaveFront 1.5s linear infinite, liquidSlosh 0.7s ease-out;
+}
+
+.liquid-stage.slosh .liquid-wave.wave-back {
+  animation: liquidWaveBack 2.2s linear infinite;
+}
+
+@keyframes liquidWaveFront {
+  0% { transform: translate3d(0, 1px, 0); }
+  100% { transform: translate3d(-50%, 1px, 0); }
+}
+
+@keyframes liquidWaveBack {
+  0% { transform: translate3d(-50%, 1px, 0); }
+  100% { transform: translate3d(0, 1px, 0); }
+}
+
+@keyframes liquidSlosh {
+  0% { height: 14px; }
+  30% { height: 22px; }
+  65% { height: 11px; }
+  100% { height: 14px; }
+}
+
+/* Rising bubbles inside the water */
+.liquid-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.liquid-bubbles span {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+  animation: liquidBubbleRise linear infinite;
+}
+
+.liquid-bubbles span:nth-child(1) { left: 16%; width: 5px; height: 5px; animation-duration: 3.4s; animation-delay: 0.2s; }
+.liquid-bubbles span:nth-child(2) { left: 38%; width: 4px; height: 4px; animation-duration: 4.1s; animation-delay: 1.1s; }
+.liquid-bubbles span:nth-child(3) { left: 62%; width: 6px; height: 6px; animation-duration: 3.8s; animation-delay: 0.6s; }
+.liquid-bubbles span:nth-child(4) { left: 82%; width: 4px; height: 4px; animation-duration: 4.6s; animation-delay: 1.8s; }
+
+@keyframes liquidBubbleRise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.5; }
+  100% { transform: translateY(-130px) scale(1.1); opacity: 0; }
+}
+
+/* Falling water droplets & surface splash ripples */
+.liquid-droplets,
+.liquid-splash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.water-drop {
+  position: absolute;
+  top: -14px;
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: linear-gradient(180deg, rgba(165, 180, 252, 0.95) 0%, rgba(79, 70, 229, 0.92) 100%);
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+  transform: translate(-50%, 0);
+  animation: waterDropFall 0.58s cubic-bezier(0.55, 0.08, 0.68, 0.53) forwards;
+}
+
+.rate-liquid-card.is-complete .water-drop {
+  background: linear-gradient(180deg, rgba(110, 231, 183, 0.95) 0%, rgba(5, 150, 105, 0.92) 100%);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+}
+
+@keyframes waterDropFall {
+  0% { top: -12px; opacity: 0; transform: translate(-50%, 0) scale(0.7, 1.15); }
+  15% { opacity: 1; }
+  85% { opacity: 1; transform: translate(-50%, 0) scale(0.9, 1.2); }
+  100% { top: var(--drop-target, 65%); opacity: 0; transform: translate(-50%, 0) scale(1.25, 0.45); }
+}
+
+.splash-ring {
+  position: absolute;
+  width: 12px;
+  height: 5px;
+  border: 2px solid rgba(99, 102, 241, 0.72);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  animation: liquidSplashRing 0.65s ease-out forwards;
+}
+
+.rate-liquid-card.is-complete .splash-ring {
+  border-color: rgba(16, 185, 129, 0.78);
+}
+
+@keyframes liquidSplashRing {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4, 2.2); }
 }
 
 /* ==========================================================================
@@ -1593,7 +1786,7 @@ body::before{display:none!important}
  <main class="main">
   <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><div class="muted" style="font-size:13px" id="welcomeLine">Your monthly performance at a glance</div></div></div><div class="top-actions"><div class="clock"><b id="liveTime">--:--:--</b><span id="liveDate">--/--/----</span></div><button class="btn" id="topTheme" title="Toggle theme">◐</button></div></header>
   <section id="overviewPage">
-   <div class="stats"><div class="stat" id="statTLCard"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat" id="statSoloCard"><div class="k">SOLO</div><div class="v" id="statSolo">0</div></div><div class="stat"><div class="k" id="statTargetLabel">MONTHLY TARGET</div><div class="v" id="statTarget">0</div><div class="stat-month" id="statTargetMonth"></div></div><div class="stat"><div class="k" id="statAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div><div class="stat-month" id="statAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="statRemaining">0</div><div class="stat-month" id="statRemainingMonth"></div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
+   <div class="stats"><div class="stat" id="statTLCard"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat" id="statSoloCard"><div class="k">SOLO</div><div class="v" id="statSolo">0</div></div><div class="stat"><div class="k" id="statTargetLabel">MONTHLY TARGET</div><div class="v" id="statTarget">0</div><div class="stat-month" id="statTargetMonth"></div></div><div class="stat"><div class="k" id="statAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div><div class="stat-month" id="statAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="statRemaining">0</div><div class="stat-month" id="statRemainingMonth"></div></div><div class="stat rate-liquid-card"><div class="liquid-stage" aria-hidden="true"><div class="liquid-fill"><div class="liquid-wave wave-back"></div><div class="liquid-wave wave-front"></div><div class="liquid-bubbles"><span></span><span></span><span></span><span></span></div></div><div class="liquid-droplets"></div><div class="liquid-splash"></div></div><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
 
    <div id="bonusAnnouncementsOverview"></div>
    <div id="overviewTopPerformer"></div>
@@ -1613,7 +1806,7 @@ body::before{display:none!important}
    <div class="panel"><div class="panelhead"><h2>Team Leads &amp; Solo</h2><button class="btn primary adminOnly" id="addTLBtn">＋ Add</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Type</th><th>Username</th><th>Target period</th><th>Team Members</th><th>Actions</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
   </section>
   <section id="targetsPage" class="hidden">
-   <div class="stats target-stats"><div class="stat" id="targetStatTLCard"><div class="k">TEAM LEADS</div><div class="v" id="targetStatTL">0</div></div><div class="stat" id="targetStatSoloCard"><div class="k">SOLO</div><div class="v" id="targetStatSolo">0</div></div><div class="stat"><div class="k" id="targetStatTargetLabel">MONTHLY TARGET</div><div class="v" id="targetStatTarget">0</div><div class="stat-month" id="targetStatTargetMonth"></div></div><div class="stat"><div class="k" id="targetStatAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="targetStatAchieved">0</div><div class="stat-month" id="targetStatAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="targetStatRemaining">0</div><div class="stat-month" id="targetStatRemainingMonth"></div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="targetStatRate">0%</div></div></div><div id="bonusAnnouncementsTargets"></div><div id="targetTopPerformer"></div><div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
+   <div class="stats target-stats"><div class="stat" id="targetStatTLCard"><div class="k">TEAM LEADS</div><div class="v" id="targetStatTL">0</div></div><div class="stat" id="targetStatSoloCard"><div class="k">SOLO</div><div class="v" id="targetStatSolo">0</div></div><div class="stat"><div class="k" id="targetStatTargetLabel">MONTHLY TARGET</div><div class="v" id="targetStatTarget">0</div><div class="stat-month" id="targetStatTargetMonth"></div></div><div class="stat"><div class="k" id="targetStatAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="targetStatAchieved">0</div><div class="stat-month" id="targetStatAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="targetStatRemaining">0</div><div class="stat-month" id="targetStatRemainingMonth"></div></div><div class="stat rate-liquid-card"><div class="liquid-stage" aria-hidden="true"><div class="liquid-fill"><div class="liquid-wave wave-back"></div><div class="liquid-wave wave-front"></div><div class="liquid-bubbles"><span></span><span></span><span></span><span></span></div></div><div class="liquid-droplets"></div><div class="liquid-splash"></div></div><div class="k">COMPLETION RATE</div><div class="v" id="targetStatRate">0%</div></div></div><div id="bonusAnnouncementsTargets"></div><div id="targetTopPerformer"></div><div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
   </section>
   <section id="logsPage" class="hidden">
    <div class="panel">
@@ -1968,6 +2161,69 @@ function monthLabel(m){const [y,mo]=m.split("-").map(Number);return new Date(y,m
 function syncMonthNav(){$("overviewMonthLabel").textContent=monthLabel($("overviewMonthPick").value||activeMonth);$("targetMonthLabel").textContent=monthLabel($("targetMonthPick").value||activeMonth)}
 function moveMonthPicker(id,step){const input=$(id);const d=new Date((input.value||activeMonth)+"-01T12:00:00");d.setMonth(d.getMonth()+Number(step));input.value=monthKey(d);renderAll()}
 document.querySelectorAll("[data-month-step]").forEach(btn=>btn.addEventListener("click",()=>moveMonthPicker(btn.dataset.monthPicker,btn.dataset.monthStep)));
+
+/**
+ * Updates the liquid water-fill level and plays falling water-drop + splash animations
+ * whenever a Completion Rate stat card's percentage updates.
+ */
+function updateLiquidRateCard(valueEl, rawPct){
+ if(!valueEl)return;
+ const card=valueEl.closest(".rate-liquid-card");
+ if(!card)return;
+ const stage=card.querySelector(".liquid-stage");
+ const fill=card.querySelector(".liquid-fill");
+ const dropletsWrap=card.querySelector(".liquid-droplets");
+ const splashWrap=card.querySelector(".liquid-splash");
+ if(!stage||!fill)return;
+
+ const num=Number.isFinite(Number(rawPct))?Number(rawPct):0;
+ const clamped=Math.min(100,Math.max(0,num));
+ const prev=valueEl.dataset.lastPct!==undefined?Number(valueEl.dataset.lastPct):null;
+
+ // Update water height and completion state color
+ fill.style.height=clamped+"%";
+ card.classList.toggle("is-complete",num>=100);
+ valueEl.dataset.lastPct=String(num);
+
+ // Skip animation on initial render if 0%, or if unchanged
+ if(prev===null&&num===0)return;
+ if(prev!==null&&Math.abs(num-prev)<0.001)return;
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+
+ // Trigger brief slosh wave boost
+ stage.classList.remove("slosh");
+ void stage.offsetWidth;
+ stage.classList.add("slosh");
+ if(stage._sloshTimer)clearTimeout(stage._sloshTimer);
+ stage._sloshTimer=setTimeout(()=>stage.classList.remove("slosh"),950);
+
+ // Spawn 3 to 5 falling water droplets from top down to the surface
+ if(dropletsWrap&&splashWrap){
+  const dropCount=3+Math.floor(Math.random()*3);
+  const surfaceTop=Math.max(8,100-clamped);
+  for(let i=0;i<dropCount;i++){
+   const xPos=18+Math.random()*64;
+   const delay=i*110+Math.random()*60;
+   setTimeout(()=>{
+    const drop=document.createElement("span");
+    drop.className="water-drop";
+    drop.style.left=xPos+"%";
+    drop.style.setProperty("--drop-target",surfaceTop+"%");
+    dropletsWrap.appendChild(drop);
+    setTimeout(()=>{
+     drop.remove();
+     const ring=document.createElement("span");
+     ring.className="splash-ring";
+     ring.style.left=xPos+"%";
+     ring.style.top=surfaceTop+"%";
+     splashWrap.appendChild(ring);
+     setTimeout(()=>ring.remove(),700);
+    },540);
+   },delay);
+  }
+ }
+}
+
 function topPerformerHTML(month){
  const eligible=Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer");
  let best=null;
@@ -2030,7 +2286,9 @@ function renderAll(){
  [$("statTLCard"),$("targetStatTLCard")].forEach(el=>{el.classList.add("account-filter");el.classList.toggle("active",selectedAccountTypeFilter==="tl");el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-pressed",String(selectedAccountTypeFilter==="tl"))});
  [$("statSoloCard"),$("targetStatSoloCard")].forEach(el=>{el.classList.add("account-filter");el.classList.toggle("active",selectedAccountTypeFilter==="solo");el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-pressed",String(selectedAccountTypeFilter==="solo"))});
  $("statTargetLabel").textContent="MONTHLY TARGET";$("statAchievedLabel").textContent="TOTAL ACHIEVED";$("statTargetMonth").textContent=monthName(m);$("statAchievedMonth").textContent=monthName(m);
+ const overviewRatePct=sumT?Number((sumA/sumT*100).toFixed(2)):0;
  $("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRemaining").textContent=fmt(Math.max(0,sumT-sumA));$("statRemainingMonth").textContent=monthName(m);$("statRate").textContent=(sumT?((sumA/sumT*100).toFixed(2)):"0.00")+"%";
+ updateLiquidRateCard($("statRate"),overviewRatePct);
  renderRankedCardList($("overviewCards"),visible,m);
  const allAccountIds=Object.keys(team).filter(id=>(team[id]?.type||"tl")==="tl"||team[id]?.type==="solo");
  $("tlOverviewMonth").textContent=monthName(m)+" · Team Leads & Solo";
@@ -2053,10 +2311,12 @@ function renderAll(){
  $("targetStatTL").textContent=targetTLCount;$("targetStatSolo").textContent=targetSoloCount;
  $("targetStatTLCard").classList.toggle("hidden",!isAdmin&&!isViewer&&currentUser.type==="solo");$("targetStatSoloCard").classList.toggle("hidden",!isAdmin&&!isViewer&&currentUser.type!=="solo");
  $("targetStatTargetLabel").textContent="MONTHLY TARGET";$("targetStatAchievedLabel").textContent="TOTAL ACHIEVED";$("targetStatTargetMonth").textContent=monthName(tm);$("targetStatAchievedMonth").textContent=monthName(tm);
+ const targetRatePct=targetGoal?Number((targetAchieved/targetGoal*100).toFixed(2)):0;
  $("targetStatTarget").textContent=fmt(targetGoal);
  $("targetStatAchieved").textContent=fmt(targetAchieved);
  $("targetStatRemaining").textContent=fmt(Math.max(0,targetGoal-targetAchieved));$("targetStatRemainingMonth").textContent=monthName(tm);
  $("targetStatRate").textContent=(targetGoal?((targetAchieved/targetGoal*100).toFixed(2)):"0.00")+"%";
+ updateLiquidRateCard($("targetStatRate"),targetRatePct);
  renderRankedCardList($("targetCards"),targetIds,tm);
 }
 function toggleAccountTypeFilter(type){if(!isAdmin)return;selectedAccountTypeFilter=selectedAccountTypeFilter===type?"":type;renderAll()}
