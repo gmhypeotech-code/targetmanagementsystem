@@ -1722,7 +1722,24 @@ body::before{display:none!important}
 
 
 /* Cross-device responsive layout overrides */
-html, body { width:100%; max-width:100%; overflow-x:hidden; }
+html, body { width:100%; max-width:100%; overflow-x:clip; }
+
+/* Desktop: keep the navigation rail anchored while the main page scrolls.
+   clip avoids creating an overflow scroll-container that can break sticky. */
+@media (min-width: 1025px) {
+  .app { align-items: start; }
+  .sidebar {
+    position: sticky !important;
+    top: 18px !important;
+    align-self: start !important;
+    height: calc(100vh - 36px) !important;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Mobile/tablet drawer behavior remains unchanged. */
 *, *::before, *::after { box-sizing:border-box; }
 .app, main, .content, .main-content { min-width:0; max-width:100%; }
 .topbar { min-width:0; flex-wrap:wrap; }
