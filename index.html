@@ -727,6 +727,7 @@ textarea {
   font-family: 'JetBrains Mono', monospace;
   font-size: clamp(8px, .68vw, 10.5px);
   white-space: nowrap;
+  letter-spacing: 0.06em;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--muted);
@@ -742,200 +743,6 @@ textarea {
   margin-top: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--text);
-}
-
-/* ==========================================================================
-   LIQUID WATER-FILL ANIMATION FOR COMPLETION RATE CARDS
-   ========================================================================== */
-.stat.rate-liquid-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.stat.rate-liquid-card::before,
-.stat.rate-liquid-card::after {
-  z-index: 1;
-}
-
-.stat.rate-liquid-card .k,
-.stat.rate-liquid-card .v {
-  position: relative;
-  z-index: 2;
-}
-
-.liquid-stage {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.liquid-fill {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 0%;
-  background: linear-gradient(180deg, rgba(99, 102, 241, 0.34) 0%, rgba(124, 58, 237, 0.42) 55%, rgba(79, 70, 229, 0.56) 100%);
-  transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s ease;
-  will-change: height;
-}
-
-[data-theme="dark"] .liquid-fill {
-  background: linear-gradient(180deg, rgba(129, 140, 248, 0.34) 0%, rgba(99, 102, 241, 0.44) 55%, rgba(79, 70, 229, 0.58) 100%);
-}
-
-.rate-liquid-card.is-complete .liquid-fill {
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.36) 0%, rgba(5, 150, 105, 0.48) 55%, rgba(4, 120, 87, 0.6) 100%);
-}
-
-[data-theme="dark"] .rate-liquid-card.is-complete .liquid-fill {
-  background: linear-gradient(180deg, rgba(52, 211, 153, 0.36) 0%, rgba(16, 185, 129, 0.46) 55%, rgba(5, 150, 105, 0.6) 100%);
-}
-
-/* Layered horizontal wave crests */
-.liquid-wave {
-  position: absolute;
-  left: 0;
-  bottom: 100%;
-  width: 200%;
-  height: 18px;
-  background-repeat: repeat-x;
-  background-size: 50% 100%;
-  transform: translate3d(0, 1px, 0);
-  will-change: transform;
-  pointer-events: none;
-}
-
-.liquid-wave.wave-back {
-  height: 16px;
-  opacity: 0.55;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,1 40,17 60,9 C80,1 100,17 120,9 L120,18 L0,18 Z' fill='%238b5cf6' fill-opacity='0.52'/%3E%3C/svg%3E");
-  animation: liquidWaveBack 6.5s linear infinite;
-}
-
-.liquid-wave.wave-front {
-  height: 14px;
-  opacity: 0.85;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,17 40,1 60,9 C80,17 100,1 120,9 L120,18 L0,18 Z' fill='%236366f1' fill-opacity='0.48'/%3E%3C/svg%3E");
-  animation: liquidWaveFront 4.2s linear infinite;
-}
-
-.rate-liquid-card.is-complete .liquid-wave.wave-back {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,1 40,17 60,9 C80,1 100,17 120,9 L120,18 L0,18 Z' fill='%2334d399' fill-opacity='0.56'/%3E%3C/svg%3E");
-}
-
-.rate-liquid-card.is-complete .liquid-wave.wave-front {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C20,17 40,1 60,9 C80,17 100,1 120,9 L120,18 L0,18 Z' fill='%2310b981' fill-opacity='0.5'/%3E%3C/svg%3E");
-}
-
-.liquid-stage.slosh .liquid-wave.wave-front {
-  animation: liquidWaveFront 1.5s linear infinite, liquidSlosh 0.7s ease-out;
-}
-
-.liquid-stage.slosh .liquid-wave.wave-back {
-  animation: liquidWaveBack 2.2s linear infinite;
-}
-
-@keyframes liquidWaveFront {
-  0% { transform: translate3d(0, 1px, 0); }
-  100% { transform: translate3d(-50%, 1px, 0); }
-}
-
-@keyframes liquidWaveBack {
-  0% { transform: translate3d(-50%, 1px, 0); }
-  100% { transform: translate3d(0, 1px, 0); }
-}
-
-@keyframes liquidSlosh {
-  0% { height: 14px; }
-  30% { height: 22px; }
-  65% { height: 11px; }
-  100% { height: 14px; }
-}
-
-/* Rising bubbles inside the water */
-.liquid-bubbles {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.liquid-bubbles span {
-  position: absolute;
-  bottom: -10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.48);
-  animation: liquidBubbleRise linear infinite;
-}
-
-.liquid-bubbles span:nth-child(1) { left: 16%; width: 5px; height: 5px; animation-duration: 3.4s; animation-delay: 0.2s; }
-.liquid-bubbles span:nth-child(2) { left: 38%; width: 4px; height: 4px; animation-duration: 4.1s; animation-delay: 1.1s; }
-.liquid-bubbles span:nth-child(3) { left: 62%; width: 6px; height: 6px; animation-duration: 3.8s; animation-delay: 0.6s; }
-.liquid-bubbles span:nth-child(4) { left: 82%; width: 4px; height: 4px; animation-duration: 4.6s; animation-delay: 1.8s; }
-
-@keyframes liquidBubbleRise {
-  0% { transform: translateY(0) scale(0.6); opacity: 0; }
-  20% { opacity: 0.75; }
-  80% { opacity: 0.5; }
-  100% { transform: translateY(-130px) scale(1.1); opacity: 0; }
-}
-
-/* Falling water droplets & surface splash ripples */
-.liquid-droplets,
-.liquid-splash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.water-drop {
-  position: absolute;
-  top: -14px;
-  width: 8px;
-  height: 11px;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: linear-gradient(180deg, rgba(165, 180, 252, 0.95) 0%, rgba(79, 70, 229, 0.92) 100%);
-  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
-  transform: translate(-50%, 0);
-  animation: waterDropFall 0.58s cubic-bezier(0.55, 0.08, 0.68, 0.53) forwards;
-}
-
-.rate-liquid-card.is-complete .water-drop {
-  background: linear-gradient(180deg, rgba(110, 231, 183, 0.95) 0%, rgba(5, 150, 105, 0.92) 100%);
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
-}
-
-@keyframes waterDropFall {
-  0% { top: -12px; opacity: 0; transform: translate(-50%, 0) scale(0.7, 1.15); }
-  15% { opacity: 1; }
-  85% { opacity: 1; transform: translate(-50%, 0) scale(0.9, 1.2); }
-  100% { top: var(--drop-target, 65%); opacity: 0; transform: translate(-50%, 0) scale(1.25, 0.45); }
-}
-
-.splash-ring {
-  position: absolute;
-  width: 12px;
-  height: 5px;
-  border: 2px solid rgba(99, 102, 241, 0.72);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0.4);
-  opacity: 0;
-  animation: liquidSplashRing 0.65s ease-out forwards;
-}
-
-.rate-liquid-card.is-complete .splash-ring {
-  border-color: rgba(16, 185, 129, 0.78);
-}
-
-@keyframes liquidSplashRing {
-  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4, 2.2); }
 }
 
 /* ==========================================================================
@@ -1673,6 +1480,123 @@ td b {
 #overviewCards>.target-card,#targetCards>.target-card{will-change:transform}
 @media(prefers-reduced-motion:reduce){#overviewCards>.target-card,#targetCards>.target-card{will-change:auto}}
 
+
+/* Completion-rate liquid tank */
+.liquid-stat{isolation:isolate;min-height:158px;display:flex;flex-direction:column;justify-content:flex-start}
+.liquid-stat::before{display:none}
+.liquid-stat::after{z-index:3}
+.liquid-stat>.k,.liquid-stat>.v{position:relative;z-index:2}
+.liquid-stat>.k{color:#687386}
+.liquid-stat>.v{font-size:clamp(29px,2.35vw,40px);letter-spacing:-.055em;color:#10131c;text-shadow:0 1px 0 rgba(255,255,255,.3);margin-top:12px}
+.liquid-fill{position:absolute;z-index:1;left:0;right:0;bottom:0;height:0%;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(139,92,246,.72),rgba(124,58,237,.94) 72%,rgba(109,40,217,.98));transition:height 1.35s cubic-bezier(.22,.8,.25,1);will-change:height}
+.liquid-fill::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.2),transparent 38%,rgba(255,255,255,.08));}
+.liquid-wave{position:absolute;left:-55%;width:210%;height:30px;top:-17px;border-radius:42%;background:rgba(255,255,255,.32);animation:liquidWave 5s linear infinite}
+.liquid-wave-back{top:-20px;opacity:.5;animation-duration:7s;animation-direction:reverse;background:rgba(255,255,255,.45)}
+.liquid-wave-front{top:-13px;opacity:.72;animation-duration:4.5s}
+.liquid-drop{position:absolute;top:-24px;left:50%;width:13px;height:18px;border-radius:70% 30% 65% 35%;background:linear-gradient(145deg,#c4b5fd,#7c3aed);opacity:0;transform:translate(-50%,-10px) rotate(45deg)}
+.liquid-stat.is-filling .liquid-drop{animation:liquidDrop .72s ease-out}
+.liquid-stat.is-filling .liquid-fill{filter:saturate(1.12)}
+@keyframes liquidWave{from{transform:translateX(0) rotate(0deg)}to{transform:translateX(45%) rotate(360deg)}}
+@keyframes liquidDrop{0%{top:-24px;opacity:0;transform:translate(-50%,-12px) scale(.65) rotate(45deg)}25%{opacity:1}75%{top:5px;opacity:1;transform:translate(-50%,0) scale(1) rotate(45deg)}100%{top:14px;opacity:0;transform:translate(-50%,5px) scale(.45) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.liquid-fill{transition:none}.liquid-wave{animation:none}.liquid-stat.is-filling .liquid-drop{animation:none}}
+
+
+
+/* ================================================================
+   Cross-device responsive layout: Android, iOS, tablets and desktop
+   ================================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;min-width:320px;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:320px;max-width:100%;margin:0;overflow-x:hidden}
+.app{width:100%;max-width:1640px;min-width:0}
+main,section,.panel,.topbar,.cards,.stats,.tablewrap{min-width:0;max-width:100%}
+img,svg,video,canvas{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;min-width:0}
+.tablewrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;max-width:100%}
+.tablewrap table{min-width:650px}
+.topbar>div:first-child{min-width:0}
+.topbar h1{overflow-wrap:anywhere}
+
+@media(max-width:1024px){
+ .app{grid-template-columns:minmax(0,1fr);width:100%;padding:14px;gap:0}
+ main{width:100%;padding-left:0;padding-right:0}
+ .sidebar{max-width:calc(100vw - 24px)}
+ .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:740px){
+ .app{padding:12px}
+ .panel{width:100%;padding:18px 15px}
+ .panelhead{align-items:flex-start}
+ .toolbar{max-width:100%}
+ .target-card,.target-card.viewer-target-card{grid-template-columns:minmax(0,1fr)}
+ .target-card .target-main,.target-card.viewer-target-card .target-main{grid-column:1;min-width:0}
+ .target-card .team-members-panel{border-left:0;border-top:1px solid var(--border);padding:14px 0 0}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .app{padding:10px}
+ main{padding:0 0 28px}
+ .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;border-radius:18px;margin-bottom:14px;width:100%}
+ .topbar>div:first-child{display:flex;align-items:center;gap:10px;flex:1 1 100%;width:100%;min-width:0}
+ .topbar>div:first-child>div{min-width:0;flex:1}
+ .topbar h1{font-size:clamp(18px,5.2vw,22px);line-height:1.15;overflow-wrap:anywhere}
+ #welcomeLine{font-size:12px!important;overflow-wrap:anywhere}
+ .top-actions{display:flex;align-items:center;gap:8px;flex:1 1 100%;width:100%;min-width:0}
+ .top-actions .clock{flex:1 1 auto;width:auto;min-width:0;padding:9px 12px 9px 29px;text-align:center}
+ .top-actions .clock b{font-size:clamp(15px,4.5vw,18px);white-space:nowrap}
+ .top-actions .clock span{font-size:9px;letter-spacing:.06em}
+ #topTheme{flex:0 0 44px;width:44px;height:44px}
+ .mobilemenu{flex:0 0 42px;width:42px;height:42px;padding:0}
+ .panel{padding:17px 13px;border-radius:19px}
+ .panelhead{gap:12px;align-items:stretch}
+ .panelhead h2{font-size:clamp(17px,5vw,21px);line-height:1.25;overflow-wrap:anywhere}
+ .panelhead>.btn,.panelhead>button{align-self:flex-start;max-width:100%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{min-width:0;padding:14px 12px}
+ .stat .k{font-size:9px;letter-spacing:.08em;overflow-wrap:anywhere}
+ .stat .v{font-size:clamp(20px,6vw,25px);overflow-wrap:anywhere}
+ .bonus-admin-panel .panelhead{display:flex;flex-direction:column;align-items:stretch}
+ .bonus-admin-panel .panelhead h2{width:100%}
+ #addBonusBtn{width:100%;min-height:46px;justify-content:center}
+ .bonus-admin-panel .tablewrap{overflow:visible;border:0;background:transparent;box-shadow:none}
+ .bonus-log-table{width:100%;min-width:0!important;border-collapse:separate;border-spacing:0 10px;table-layout:fixed}
+ .bonus-log-table thead{display:none}
+ .bonus-log-table tbody{display:block;width:100%}
+ .bonus-log-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface-elevated);box-shadow:var(--shadow-sm)}
+ .bonus-log-table tbody tr td{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:9px 2px;border:0;font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+ .bonus-log-table tbody tr td::before{content:'';display:block;margin-bottom:5px;color:var(--muted);font:700 9px/1.3 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+ .bonus-log-table tbody tr td:nth-child(1){grid-column:1/-1}
+ .bonus-log-table tbody tr td:nth-child(1)::before{content:'ANNOUNCEMENT'}
+ .bonus-log-table tbody tr td:nth-child(2)::before{content:'ANNOUNCED ON'}
+ .bonus-log-table tbody tr td:nth-child(3)::before{content:'END DATE'}
+ .bonus-log-table tbody tr td:nth-child(4)::before{content:'END TIME'}
+ .bonus-log-table tbody tr td:nth-child(5)::before{content:'STATUS'}
+ .bonus-log-table tbody tr td:nth-child(6){grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--border);margin-top:5px}
+ .bonus-log-table tbody tr td:nth-child(6)::before{content:'ACTIONS';margin:0 auto 0 0}
+ .bonus-log-table tbody tr td:nth-child(6) button{min-width:76px;flex:0 1 auto}
+ .bonus-log-table tbody tr td[colspan]{grid-column:1/-1;display:block;text-align:center;padding:22px 8px}
+ .bonus-log-table tbody tr td[colspan]::before{display:none}
+ .tablewrap:not(.bonus-admin-panel .tablewrap){max-width:100%;overflow-x:auto}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .formgrid>*{min-width:0}
+ .toolbar input,.toolbar select{width:100%;min-width:0}
+ .toolbar{width:100%}
+ .month-nav{max-width:100%}
+ .month-nav .month-label{min-width:0;flex:1}
+}
+@media(max-width:360px){
+ .app{padding:8px}
+ .topbar{padding:12px}
+ .panel{padding:15px 11px}
+ .bonus-log-table tbody tr{padding:8px 10px;gap:0 8px}
+ .bonus-log-table tbody tr td:nth-child(6){flex-wrap:wrap}
+ .bonus-log-table tbody tr td:nth-child(6)::before{flex-basis:100%}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+ .sidebar{overflow-y:auto}
+ .topbar{margin-bottom:12px}
+}
+
 </style>
 <style>
 /* Hide number-field spinner controls in the Initial Monthly Target field only. */
@@ -1786,7 +1710,7 @@ body::before{display:none!important}
  <main class="main">
   <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><div class="muted" style="font-size:13px" id="welcomeLine">Your monthly performance at a glance</div></div></div><div class="top-actions"><div class="clock"><b id="liveTime">--:--:--</b><span id="liveDate">--/--/----</span></div><button class="btn" id="topTheme" title="Toggle theme">◐</button></div></header>
   <section id="overviewPage">
-   <div class="stats"><div class="stat" id="statTLCard"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat" id="statSoloCard"><div class="k">SOLO</div><div class="v" id="statSolo">0</div></div><div class="stat"><div class="k" id="statTargetLabel">MONTHLY TARGET</div><div class="v" id="statTarget">0</div><div class="stat-month" id="statTargetMonth"></div></div><div class="stat"><div class="k" id="statAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div><div class="stat-month" id="statAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="statRemaining">0</div><div class="stat-month" id="statRemainingMonth"></div></div><div class="stat rate-liquid-card"><div class="liquid-stage" aria-hidden="true"><div class="liquid-fill"><div class="liquid-wave wave-back"></div><div class="liquid-wave wave-front"></div><div class="liquid-bubbles"><span></span><span></span><span></span><span></span></div></div><div class="liquid-droplets"></div><div class="liquid-splash"></div></div><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
+   <div class="stats"><div class="stat" id="statTLCard"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat" id="statSoloCard"><div class="k">SOLO</div><div class="v" id="statSolo">0</div></div><div class="stat"><div class="k" id="statTargetLabel">MONTHLY TARGET</div><div class="v" id="statTarget">0</div><div class="stat-month" id="statTargetMonth"></div></div><div class="stat"><div class="k" id="statAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div><div class="stat-month" id="statAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="statRemaining">0</div><div class="stat-month" id="statRemainingMonth"></div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
 
    <div id="bonusAnnouncementsOverview"></div>
    <div id="overviewTopPerformer"></div>
@@ -1806,7 +1730,9 @@ body::before{display:none!important}
    <div class="panel"><div class="panelhead"><h2>Team Leads &amp; Solo</h2><button class="btn primary adminOnly" id="addTLBtn">＋ Add</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Type</th><th>Username</th><th>Target period</th><th>Team Members</th><th>Actions</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
   </section>
   <section id="targetsPage" class="hidden">
-   <div class="stats target-stats"><div class="stat" id="targetStatTLCard"><div class="k">TEAM LEADS</div><div class="v" id="targetStatTL">0</div></div><div class="stat" id="targetStatSoloCard"><div class="k">SOLO</div><div class="v" id="targetStatSolo">0</div></div><div class="stat"><div class="k" id="targetStatTargetLabel">MONTHLY TARGET</div><div class="v" id="targetStatTarget">0</div><div class="stat-month" id="targetStatTargetMonth"></div></div><div class="stat"><div class="k" id="targetStatAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="targetStatAchieved">0</div><div class="stat-month" id="targetStatAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="targetStatRemaining">0</div><div class="stat-month" id="targetStatRemainingMonth"></div></div><div class="stat rate-liquid-card"><div class="liquid-stage" aria-hidden="true"><div class="liquid-fill"><div class="liquid-wave wave-back"></div><div class="liquid-wave wave-front"></div><div class="liquid-bubbles"><span></span><span></span><span></span><span></span></div></div><div class="liquid-droplets"></div><div class="liquid-splash"></div></div><div class="k">COMPLETION RATE</div><div class="v" id="targetStatRate">0%</div></div></div><div id="bonusAnnouncementsTargets"></div><div id="targetTopPerformer"></div><div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
+   <div class="stats target-stats"><div class="stat" id="targetStatTLCard"><div class="k">TEAM LEADS</div><div class="v" id="targetStatTL">0</div></div><div class="stat" id="targetStatSoloCard"><div class="k">SOLO</div><div class="v" id="targetStatSolo">0</div></div><div class="stat"><div class="k" id="targetStatTargetLabel">MONTHLY TARGET</div><div class="v" id="targetStatTarget">0</div><div class="stat-month" id="targetStatTargetMonth"></div></div><div class="stat"><div class="k" id="targetStatAchievedLabel">TOTAL ACHIEVED</div><div class="v" id="targetStatAchieved">0</div><div class="stat-month" id="targetStatAchievedMonth"></div></div><div class="stat"><div class="k">REMAINING</div><div class="v" id="targetStatRemaining">0</div><div class="stat-month" id="targetStatRemainingMonth"></div></div><div class="stat liquid-stat" id="targetStatRateCard">
+<div class="liquid-fill" id="targetRateFill"><span class="liquid-wave liquid-wave-back"></span><span class="liquid-wave liquid-wave-front"></span><span class="liquid-drop"></span></div>
+<div class="k">COMPLETION RATE</div><div class="v" id="targetStatRate">0%</div></div></div><div id="bonusAnnouncementsTargets"></div><div id="targetTopPerformer"></div><div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
   </section>
   <section id="logsPage" class="hidden">
    <div class="panel">
@@ -1845,7 +1771,7 @@ let noticeTimer=null;function toast(message){const msg=String(message||"Somethin
 function tick(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));$("liveTime").textContent=d.toLocaleTimeString("en-GB",{hour12:false});$("liveDate").textContent=dateFmt(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)}tick();setInterval(tick,1000);
 function friendlyError(e,fallback="Something went wrong. Please try again."){const code=String(e?.code||"");if(code.includes("permission-denied")||code==="PERMISSION_DENIED")return "You do not have permission to complete this action. Please contact the administrator.";if(code.includes("network"))return "Connection problem. Check your internet and try again.";if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Login details are incorrect. Check your username/email and password.";if(code.includes("too-many-requests"))return "Too many attempts. Please wait a few minutes and try again.";if(code.includes("email-already-in-use"))return "This login is already in use. Please choose another username.";if(code.includes("weak-password"))return "Choose a stronger password (at least 6 characters).";return fallback}
 function listen(path,cb){const r=ref(db,path);const u=onValue(r,s=>cb(s.val()||{}),e=>toast(friendlyError(e,"Could not load the latest information. Please refresh and try again.")));unsubs.push(u);return u}
-let activityLogs={};let activityDateDefaultApplied=false;
+let activityLogs={};
 function updateAdminNavBadges(){
  if(!isAdmin)return;
  const overviewBadge=$("overviewBlinkCount"),logsBadge=$("activityUnreadCount");
@@ -1908,12 +1834,7 @@ function activityLogSaleAmount(x){
 function renderActivityLogs(){
  if(!isAdmin)return;
  const body=$("activityLogRows");if(!body)return;
- const dateFilter=$("activityDateFilter");
- if(dateFilter&&!activityDateDefaultApplied&&!dateFilter.value){
-  dateFilter.value=pktParts(Date.now()).date;
-  activityDateDefaultApplied=true;
- }
- const selected=dateFilter?.value||"";
+ const selected=$("activityDateFilter")?.value||"";
  const query=String($("activitySearchFilter")?.value||"").trim().toLocaleLowerCase();
  const rows=Object.entries(activityLogs||{}).map(([id,x])=>({id,...x}))
   .sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0))
@@ -2161,69 +2082,6 @@ function monthLabel(m){const [y,mo]=m.split("-").map(Number);return new Date(y,m
 function syncMonthNav(){$("overviewMonthLabel").textContent=monthLabel($("overviewMonthPick").value||activeMonth);$("targetMonthLabel").textContent=monthLabel($("targetMonthPick").value||activeMonth)}
 function moveMonthPicker(id,step){const input=$(id);const d=new Date((input.value||activeMonth)+"-01T12:00:00");d.setMonth(d.getMonth()+Number(step));input.value=monthKey(d);renderAll()}
 document.querySelectorAll("[data-month-step]").forEach(btn=>btn.addEventListener("click",()=>moveMonthPicker(btn.dataset.monthPicker,btn.dataset.monthStep)));
-
-/**
- * Updates the liquid water-fill level and plays falling water-drop + splash animations
- * whenever a Completion Rate stat card's percentage updates.
- */
-function updateLiquidRateCard(valueEl, rawPct){
- if(!valueEl)return;
- const card=valueEl.closest(".rate-liquid-card");
- if(!card)return;
- const stage=card.querySelector(".liquid-stage");
- const fill=card.querySelector(".liquid-fill");
- const dropletsWrap=card.querySelector(".liquid-droplets");
- const splashWrap=card.querySelector(".liquid-splash");
- if(!stage||!fill)return;
-
- const num=Number.isFinite(Number(rawPct))?Number(rawPct):0;
- const clamped=Math.min(100,Math.max(0,num));
- const prev=valueEl.dataset.lastPct!==undefined?Number(valueEl.dataset.lastPct):null;
-
- // Update water height and completion state color
- fill.style.height=clamped+"%";
- card.classList.toggle("is-complete",num>=100);
- valueEl.dataset.lastPct=String(num);
-
- // Skip animation on initial render if 0%, or if unchanged
- if(prev===null&&num===0)return;
- if(prev!==null&&Math.abs(num-prev)<0.001)return;
- if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
-
- // Trigger brief slosh wave boost
- stage.classList.remove("slosh");
- void stage.offsetWidth;
- stage.classList.add("slosh");
- if(stage._sloshTimer)clearTimeout(stage._sloshTimer);
- stage._sloshTimer=setTimeout(()=>stage.classList.remove("slosh"),950);
-
- // Spawn 3 to 5 falling water droplets from top down to the surface
- if(dropletsWrap&&splashWrap){
-  const dropCount=3+Math.floor(Math.random()*3);
-  const surfaceTop=Math.max(8,100-clamped);
-  for(let i=0;i<dropCount;i++){
-   const xPos=18+Math.random()*64;
-   const delay=i*110+Math.random()*60;
-   setTimeout(()=>{
-    const drop=document.createElement("span");
-    drop.className="water-drop";
-    drop.style.left=xPos+"%";
-    drop.style.setProperty("--drop-target",surfaceTop+"%");
-    dropletsWrap.appendChild(drop);
-    setTimeout(()=>{
-     drop.remove();
-     const ring=document.createElement("span");
-     ring.className="splash-ring";
-     ring.style.left=xPos+"%";
-     ring.style.top=surfaceTop+"%";
-     splashWrap.appendChild(ring);
-     setTimeout(()=>ring.remove(),700);
-    },540);
-   },delay);
-  }
- }
-}
-
 function topPerformerHTML(month){
  const eligible=Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer");
  let best=null;
@@ -2286,9 +2144,7 @@ function renderAll(){
  [$("statTLCard"),$("targetStatTLCard")].forEach(el=>{el.classList.add("account-filter");el.classList.toggle("active",selectedAccountTypeFilter==="tl");el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-pressed",String(selectedAccountTypeFilter==="tl"))});
  [$("statSoloCard"),$("targetStatSoloCard")].forEach(el=>{el.classList.add("account-filter");el.classList.toggle("active",selectedAccountTypeFilter==="solo");el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-pressed",String(selectedAccountTypeFilter==="solo"))});
  $("statTargetLabel").textContent="MONTHLY TARGET";$("statAchievedLabel").textContent="TOTAL ACHIEVED";$("statTargetMonth").textContent=monthName(m);$("statAchievedMonth").textContent=monthName(m);
- const overviewRatePct=sumT?Number((sumA/sumT*100).toFixed(2)):0;
  $("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRemaining").textContent=fmt(Math.max(0,sumT-sumA));$("statRemainingMonth").textContent=monthName(m);$("statRate").textContent=(sumT?((sumA/sumT*100).toFixed(2)):"0.00")+"%";
- updateLiquidRateCard($("statRate"),overviewRatePct);
  renderRankedCardList($("overviewCards"),visible,m);
  const allAccountIds=Object.keys(team).filter(id=>(team[id]?.type||"tl")==="tl"||team[id]?.type==="solo");
  $("tlOverviewMonth").textContent=monthName(m)+" · Team Leads & Solo";
@@ -2311,12 +2167,22 @@ function renderAll(){
  $("targetStatTL").textContent=targetTLCount;$("targetStatSolo").textContent=targetSoloCount;
  $("targetStatTLCard").classList.toggle("hidden",!isAdmin&&!isViewer&&currentUser.type==="solo");$("targetStatSoloCard").classList.toggle("hidden",!isAdmin&&!isViewer&&currentUser.type!=="solo");
  $("targetStatTargetLabel").textContent="MONTHLY TARGET";$("targetStatAchievedLabel").textContent="TOTAL ACHIEVED";$("targetStatTargetMonth").textContent=monthName(tm);$("targetStatAchievedMonth").textContent=monthName(tm);
- const targetRatePct=targetGoal?Number((targetAchieved/targetGoal*100).toFixed(2)):0;
  $("targetStatTarget").textContent=fmt(targetGoal);
  $("targetStatAchieved").textContent=fmt(targetAchieved);
  $("targetStatRemaining").textContent=fmt(Math.max(0,targetGoal-targetAchieved));$("targetStatRemainingMonth").textContent=monthName(tm);
- $("targetStatRate").textContent=(targetGoal?((targetAchieved/targetGoal*100).toFixed(2)):"0.00")+"%";
- updateLiquidRateCard($("targetStatRate"),targetRatePct);
+ const completionRate=targetGoal?((targetAchieved/targetGoal*100)):0;
+  $("targetStatRate").textContent=completionRate.toFixed(2)+"%";
+  const rateCard=$("targetStatRateCard"),rateFill=$("targetRateFill");
+  if(rateCard&&rateFill){
+   const boundedRate=Math.max(0,Math.min(100,completionRate));
+   const previousRate=Number(rateCard.dataset.previousRate||0);
+   rateFill.style.height=boundedRate+"%";
+   if(rateCard.dataset.previousRate!==undefined&&boundedRate>previousRate){
+    rateCard.classList.remove("is-filling");void rateCard.offsetWidth;rateCard.classList.add("is-filling");
+    setTimeout(()=>rateCard.classList.remove("is-filling"),800);
+   }
+   rateCard.dataset.previousRate=String(boundedRate);
+  }
  renderRankedCardList($("targetCards"),targetIds,tm);
 }
 function toggleAccountTypeFilter(type){if(!isAdmin)return;selectedAccountTypeFilter=selectedAccountTypeFilter===type?"":type;renderAll()}
