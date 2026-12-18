@@ -1662,10 +1662,251 @@ td b {
 .stats .stat.account-filter.active{border-color:var(--accent,#7c3aed);box-shadow:0 0 0 2px rgba(124,58,237,.16)}
 .stats .stat.account-filter:focus-visible{outline:2px solid var(--accent,#7c3aed);outline-offset:3px}
 
-/* Premium general announcements */
-.general-announcement{position:relative;isolation:isolate;overflow:hidden;margin:0 0 20px;padding:clamp(22px,3vw,34px);border:1px solid rgba(129,104,255,.28);border-radius:22px;background:radial-gradient(ellipse at 92% 0%,rgba(151,125,255,.25),transparent 42%),linear-gradient(120deg,#171b35 0%,#25234a 52%,#30265b 100%);color:#fff;box-shadow:0 16px 38px rgba(35,27,85,.18),inset 0 1px 0 rgba(255,255,255,.16)}
-.general-announcement:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-70px;bottom:-135px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
-.general-announcement-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.general-announcement-kicker{display:flex;align-items:center;gap:9px;color:#d9d0ff;font-size:11px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}.general-announcement-title{font-size:clamp(22px,3.1vw,34px);font-weight:950;line-height:1.15;letter-spacing:-.035em;margin-top:9px;color:#fff}.general-announcement-message{font-size:clamp(17px,2vw,23px);font-weight:700;line-height:1.55;margin-top:14px;color:#f4f1ff;white-space:pre-wrap;overflow-wrap:anywhere}.general-announcement-meta{font-size:12px;font-weight:700;color:#c9c1f2;margin-top:15px}.general-announcement-countdown{font-size:12px;font-weight:900;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:10px 14px;white-space:nowrap;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px)}
+/* ==========================================================================
+   PREMIUM GENERAL ANNOUNCEMENTS (ANIMATED LUXURY SHOWCASE)
+   ========================================================================== */
+.general-announcement {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0 20px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(151, 125, 255, 0.36);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(151, 125, 255, 0.30), transparent 44%),
+    radial-gradient(ellipse at 8% 100%, rgba(56, 189, 248, 0.14), transparent 46%),
+    linear-gradient(120deg, #151933 0%, #24214b 52%, #312562 100%);
+  color: #fff;
+  box-shadow:
+    0 16px 38px rgba(35, 27, 85, 0.24),
+    0 0 0 1px rgba(167, 139, 250, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  /* 1. Entrance reveal + 3. Breathing ambient aurora glow */
+  animation:
+    announcementReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both,
+    announcementGlow 4.2s ease-in-out 0.85s infinite;
+  will-change: transform, opacity, box-shadow;
+}
+
+/* 2. Diagonal shimmer / light-sweep sheen gliding across the card every ~4.5s */
+.general-announcement::before {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.04) 44%,
+    rgba(255, 255, 255, 0.20) 50%,
+    rgba(196, 181, 253, 0.14) 54%,
+    transparent 65%
+  );
+  transform: translateX(-100%) rotate(8deg);
+  animation: announcementSweep 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* 5. Decorative radial rings with subtle floating / breathing motion */
+.general-announcement::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  bottom: -135px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px rgba(255, 255, 255, 0.04),
+    0 0 0 48px rgba(255, 255, 255, 0.025);
+  animation: announcementRingFloat 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Keep card content stacked cleanly above the shimmer layer */
+.general-announcement > * {
+  position: relative;
+  z-index: 1;
+}
+
+.general-announcement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* 4. Animated sparkle/star pulse on the kicker badge */
+.general-announcement-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #e4dcff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(196, 181, 253, 0.55);
+  animation: announcementKickerPulse 2.4s ease-in-out infinite;
+}
+
+.general-announcement-title {
+  font-size: clamp(22px, 3.1vw, 34px);
+  font-weight: 950;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-top: 9px;
+  color: #fff;
+}
+
+.general-announcement-message {
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 700;
+  line-height: 1.55;
+  margin-top: 14px;
+  color: #f4f1ff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.general-announcement-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c9c1f2;
+  margin-top: 15px;
+}
+
+/* 6. Subtle animated live pulse on the countdown pill */
+.general-announcement-countdown {
+  font-size: 12px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.45);
+  animation: announcementCountdownPulse 2.6s ease-in-out infinite;
+}
+
+/* Keyframes for .general-announcement */
+@keyframes announcementReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    box-shadow: 0 0 0 rgba(124, 58, 237, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.006);
+    box-shadow:
+      0 22px 48px rgba(79, 70, 229, 0.34),
+      0 0 36px rgba(167, 139, 250, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow:
+      0 16px 38px rgba(35, 27, 85, 0.24),
+      0 0 0 1px rgba(167, 139, 250, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  }
+}
+
+@keyframes announcementSweep {
+  0% {
+    transform: translateX(-100%) rotate(8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  42% {
+    transform: translateX(100%) rotate(8deg);
+    opacity: 1;
+  }
+  43%, 100% {
+    transform: translateX(100%) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes announcementGlow {
+  0%, 100% {
+    border-color: rgba(151, 125, 255, 0.34);
+    box-shadow:
+      0 16px 38px rgba(35, 27, 85, 0.24),
+      0 0 0 1px rgba(167, 139, 250, 0.18),
+      0 0 22px rgba(124, 58, 237, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  }
+  50% {
+    border-color: rgba(196, 181, 253, 0.62);
+    box-shadow:
+      0 20px 44px rgba(55, 48, 163, 0.34),
+      0 0 0 1px rgba(196, 181, 253, 0.35),
+      0 0 38px rgba(139, 92, 246, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+}
+
+@keyframes announcementKickerPulse {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+    text-shadow: 0 0 10px rgba(196, 181, 253, 0.42);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+    text-shadow: 0 0 18px rgba(221, 214, 254, 0.88);
+  }
+}
+
+@keyframes announcementRingFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-10px, -12px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes announcementCountdownPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.40);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(167, 139, 250, 0), 0 0 16px rgba(196, 181, 253, 0.32);
+    border-color: rgba(221, 214, 254, 0.50);
+  }
+}
+
+/* 7. Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .general-announcement,
+  .general-announcement::before,
+  .general-announcement::after,
+  .general-announcement-kicker,
+  .general-announcement-countdown {
+    animation: none !important;
+  }
+  .general-announcement::before {
+    display: none;
+  }
+}
+
 /* Announcement navigation uses the same neutral navbtn styling as the other sidebar items. */
 @media(max-width:600px){.general-announcement{padding:19px}.general-announcement-countdown{white-space:normal}}
 /* Bonus announcements */
