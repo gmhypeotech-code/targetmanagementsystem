@@ -1652,7 +1652,7 @@ let noticeTimer=null;function toast(message){const msg=String(message||"Somethin
 function tick(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));$("liveTime").textContent=d.toLocaleTimeString("en-GB",{hour12:false});$("liveDate").textContent=dateFmt(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)}tick();setInterval(tick,1000);
 function friendlyError(e,fallback="Something went wrong. Please try again."){const code=String(e?.code||"");if(code.includes("permission-denied")||code==="PERMISSION_DENIED")return "You do not have permission to complete this action. Please contact the administrator.";if(code.includes("network"))return "Connection problem. Check your internet and try again.";if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Login details are incorrect. Check your username/email and password.";if(code.includes("too-many-requests"))return "Too many attempts. Please wait a few minutes and try again.";if(code.includes("email-already-in-use"))return "This login is already in use. Please choose another username.";if(code.includes("weak-password"))return "Choose a stronger password (at least 6 characters).";return fallback}
 function listen(path,cb){const r=ref(db,path);const u=onValue(r,s=>cb(s.val()||{}),e=>toast(friendlyError(e,"Could not load the latest information. Please refresh and try again.")));unsubs.push(u);return u}
-let activityLogs={};
+let activityLogs={};let activityDateDefaultApplied=false;
 function updateAdminNavBadges(){
  if(!isAdmin)return;
  const overviewBadge=$("overviewBlinkCount"),logsBadge=$("activityUnreadCount");
@@ -1715,7 +1715,12 @@ function activityLogSaleAmount(x){
 function renderActivityLogs(){
  if(!isAdmin)return;
  const body=$("activityLogRows");if(!body)return;
- const selected=$("activityDateFilter")?.value||"";
+ const dateFilter=$("activityDateFilter");
+ if(dateFilter&&!activityDateDefaultApplied&&!dateFilter.value){
+  dateFilter.value=pktParts(Date.now()).date;
+  activityDateDefaultApplied=true;
+ }
+ const selected=dateFilter?.value||"";
  const query=String($("activitySearchFilter")?.value||"").trim().toLocaleLowerCase();
  const rows=Object.entries(activityLogs||{}).map(([id,x])=>({id,...x}))
   .sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0))
