@@ -1625,6 +1625,9 @@ body::before{display:none!important}
       <button class="btn" id="clearActivityFilter">All Logs</button>
      </div>
     </div>
+    <div class="stats" style="margin:0 0 16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+     <div class="stat"><div class="k">TOTAL SALES</div><div class="v" id="activitySalesTotal">0</div><div class="muted" style="font-size:11px;margin-top:4px">Sum of Sale column below</div></div>
+    </div>
     <div class="tablewrap"><table class="bonus-log-table"><thead><tr><th>DATE &amp; TIME (PKT)</th><th>UPDATED BY</th><th>AGENT</th><th>OLD VALUE</th><th>SALE</th><th>NEW VALUE</th><th>ACTION</th></tr></thead><tbody id="activityLogRows"><tr><td colspan="7" class="empty">Loading activity logs…</td></tr></tbody></table></div>
    </div>
   </section>
@@ -1689,6 +1692,26 @@ function markActivityLogsSeen(){
 
 function pktParts(ts){const d=new Date(Number(ts)||Date.now()),p=new Date(d.getTime()+5*60*60*1000);return {date:p.toISOString().slice(0,10),stamp:p.toISOString().slice(0,10)+" "+p.toISOString().slice(11,19)}}
 async function writeActivityLog(action,record,details,before="",after="",context={}){try{if(!currentUser)return;const now=Date.now(),entry={timestamp:now,date:pktParts(now).date,actor:String(currentUser.name||currentUser.displayName||currentUser.email||"User"),actorType:isAdmin?"Admin":(currentUser.type==="solo"?"Solo":currentUser.type==="viewer"?"Viewer":"Team Lead"),action:String(action||"Updated"),record:String(record||"—"),subject:String(record||"—"),details:String(details||""),month:(String(details||"").match(/(January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}/)||[])[0]||"",before:String(before??""),after:String(after??""),valueChange:(before!==""||after!=="")?`${String(before??"—")} → ${String(after??"—")}`:"",accountType:String(context.accountType||""),teamName:String(context.teamName||""),employeeName:String(context.employeeName||record||"")};await set(push(ref(db,ROOT+"/activityLogs")),entry)}catch(err){console.error("Activity log could not be saved",err);toast(friendlyError(err,"Activity log could not be saved. Check Firebase database rules for activityLogs write access."))}}
+function activityLogSaleAmount(x){
+ const isAchievementChange=/achievement updated|revenue updated|sale updated|monthly target updated/i.test(String(x.action||""));
+ const hasBeforeAfter=(x.before!==undefined&&x.before!==null&&x.before!=="")||(x.after!==undefined&&x.after!==null&&x.after!=="");
+ if(!isAchievementChange||!hasBeforeAfter)return 0;
+ const numericAchieved=value=>{
+  if(value===undefined||value===null||value==="")return null;
+  const raw=String(value).trim();
+  const achievedMatch=raw.match(/([\d,]+(?:\.\d+)?)\s*achieved\b/i);
+  if(achievedMatch)return Number(achievedMatch[1].replace(/,/g,""));
+  const slashParts=raw.split("/");
+  if(slashParts.length>1){
+   const lastNumber=slashParts[slashParts.length-1].match(/-?\d[\d,]*(?:\.\d+)?/);
+   if(lastNumber)return Number(lastNumber[0].replace(/,/g,""));
+  }
+  const n=Number(raw.replace(/,/g,""));
+  return Number.isFinite(n)?n:null;
+ };
+ const before=numericAchieved(x.before),after=numericAchieved(x.after);
+ return before===null||after===null?0:Number((after-before).toFixed(2));
+}
 function renderActivityLogs(){
  if(!isAdmin)return;
  const body=$("activityLogRows");if(!body)return;
@@ -1702,6 +1725,9 @@ function renderActivityLogs(){
     .map(v=>String(v??"")).join(" ").toLocaleLowerCase();
    return dateMatch&&(!query||searchable.includes(query));
   });
+ const totalSales=rows.reduce((sum,x)=>sum+activityLogSaleAmount(x),0);
+ const totalEl=$("activitySalesTotal");
+ if(totalEl)totalEl.textContent=fmt(Number(totalSales.toFixed(2)));
  if(!rows.length){
   body.innerHTML=`<tr><td colspan="7" class="empty">${query||selected?"No matching activity found.":"No activity has been recorded yet."}</td></tr>`;
   return;
@@ -1727,14 +1753,9 @@ function renderActivityLogs(){
   const isSolo=x.accountType==="solo"||String(x.actorType||"").toLowerCase()==="solo";
   const oldValueText=hasBeforeAfter?(isAchievementChange||isSolo?numericAchieved(x.before):String(x.before??"—")):"—";
   const newValueText=hasBeforeAfter?(isAchievementChange||isSolo?numericAchieved(x.after):String(x.after??"—")):"—";
-  const numericValue=value=>{const cleaned=numericAchieved(value);const n=Number(String(cleaned).replace(/,/g,""));return Number.isFinite(n)?n:null};
-  let saleText="—";
-  if(isAchievementChange&&hasBeforeAfter){
-   const oldValue=numericValue(x.before),newValue=numericValue(x.after);
-   if(oldValue!==null&&newValue!==null){const difference=newValue-oldValue;saleText=(difference>0?"+":"")+String(Number(difference.toFixed(2)));}
-  }
+  const saleAmount=activityLogSaleAmount(x);
+  const saleText=isAchievementChange&&hasBeforeAfter?(saleAmount>0?"+":"")+String(saleAmount):"—";
   const agentName=x.employeeName||x.subject||x.record||"—";
-  const monthText=x.month||"—";
   return `<tr>
    <td style="white-space:nowrap">${when}</td>
    <td><b>${esc(x.actor||"User")}</b><div class="muted">${esc(x.actorType||"")}</div></td>
