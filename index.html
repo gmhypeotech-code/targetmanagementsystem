@@ -409,6 +409,8 @@ textarea {
   border-radius: 14px;
 }
 
+.auth-restore-loading{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;margin:22px 0 8px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.01em}.auth-restore-loading.hidden{display:none!important}.auth-restore-loading .loader-ring{width:34px;height:34px;border-width:3px}
+
 /* ==========================================================================
    FLOATING GLASSMORPHIC WORKSPACE SHELL & NAVIGATION RAIL
    ========================================================================== */
@@ -2086,13 +2088,88 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
   .topbar, .panel, .bonus-log-table tbody tr { scroll-behavior:auto; }
 }
 
+/* Refined session-restore state: subtle violet glow, crisp type and a calm
+   animated progress accent without changing the normal sign-in screen. */
+.login.is-restoring {
+  border-color: rgba(129, 115, 255, 0.28);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.105), transparent 48%),
+    var(--surface-elevated);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.28),
+    0 0 34px rgba(99, 102, 241, 0.09),
+    inset 0 1px 0 var(--rim-light);
+}
+.login.is-restoring h1 {
+  font-size: clamp(29px, 4vw, 32px);
+  letter-spacing: -0.045em;
+  margin-top: 32px;
+}
+.login.is-restoring > p.muted {
+  margin-bottom: 20px;
+  line-height: 1.65;
+}
+.login.is-restoring .auth-restore-loading {
+  position: relative;
+  min-height: 126px;
+  gap: 17px;
+  margin: 24px 0 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+.login.is-restoring .auth-restore-loading .loader-ring {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(129, 115, 255, 0.17);
+  border-top-color: #8b83ff;
+  border-right-color: #a78bfa;
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(129, 115, 255, 0.16);
+  animation: restoreSpin .85s linear infinite;
+}
+.login.is-restoring .auth-restore-loading::after {
+  content: "";
+  display: block;
+  width: min(190px, 70%);
+  height: 3px;
+  position: absolute;
+  bottom: 5px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(129,115,255,.12), rgba(129,115,255,.32), rgba(129,115,255,.12));
+}
+.login.is-restoring .auth-restore-loading::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: 5px;
+  width: 54px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #7770f5, #c4b5fd);
+  box-shadow: 0 0 12px rgba(139, 131, 255, .45);
+  animation: restoreProgress 1.5s ease-in-out infinite;
+}
+@keyframes restoreSpin { to { transform: rotate(360deg); } }
+@keyframes restoreProgress {
+  0% { transform: translateX(-72px); opacity: .45; }
+  50% { opacity: 1; }
+  100% { transform: translateX(72px); opacity: .45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login.is-restoring .auth-restore-loading .loader-ring,
+  .login.is-restoring .auth-restore-loading::before { animation: none; }
+}
 </style>
 </head>
 <body>
 <div id="loginScreen" class="login-wrap">
  <div class="login">
   <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="20" cy="28" r="15" fill="none" stroke="white" stroke-width="3.5"/><circle cx="20" cy="28" r="7" fill="none" stroke="white" stroke-width="3.5"/><path d="M20 28 39 9m-10 0h10v10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Target Management<small class="muted" style="display:block;font:500 11px 'Plus Jakarta Sans'">TEAM PERFORMANCE PORTAL</small></div></div>
-  <h1>Welcome back</h1><p class="muted">Sign in to manage monthly team targets.</p>
+  <h1 id="loginHeading">Welcome back</h1><p class="muted" id="loginDescription">Sign in to manage monthly team targets.</p>
+  <div id="loginWait" class="auth-restore-loading hidden" role="status" aria-live="polite"><span class="loader-ring" aria-hidden="true"></span><span>Logging you in, please wait…</span></div>
   <form id="loginForm">
    <div class="field"><label>LOGIN AS</label><select id="loginRole" name="loginRole" autocomplete="off"><option value="admin">Administrator</option><option value="tl">Team Lead</option><option value="solo">Solo</option><option value="viewer">Viewer</option></select></div>
    <div class="field"><label id="loginIdLabel">ADMIN EMAIL</label><input id="loginId" name="loginId" type="email" autocomplete="username" placeholder="admin@example.com" required></div>
@@ -2382,7 +2459,8 @@ function stopListeners(){unsubs.forEach(u=>u());unsubs=[];tlTargetUnsubs.forEach
 function welcomeName(){if(currentUser?.name)return currentUser.name;if(isAdmin){const raw=currentUser?.displayName||currentUser?.email?.split("@")[0]||"Admin";return raw.replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}return "there";}
 function setWelcome(){$("welcomeLine").textContent=`Welcome, ${welcomeName()}`;}
 function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");const overviewNav=document.querySelector('.navbtn[data-page="overview"]'),targetsNav=document.querySelector('.navbtn[data-page="targets"]');if(overviewNav&&targetsNav){if(!isAdmin&&!isViewer)overviewNav.parentNode.insertBefore(targetsNav,overviewNav);else overviewNav.parentNode.insertBefore(overviewNav,targetsNav);}updateAdminNavBadges();document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(el=>el.classList.toggle("hidden",isViewer));document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));$("bonusAdminPanel")?.classList.toggle("hidden",!isAdmin);$("announcementAdminPanel")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="announcements"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="bonus"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]')?.classList.add("hidden");document.querySelector('[data-page="tlOverview"]')?.classList.toggle("hidden",isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type));$("targetTLFilter")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=(!isAdmin&&!isViewer&&(currentUser?.type==="tl"||currentUser?.type==="solo"))?"My Progress and Updates":"Overview";$("changePasswordBtn").style.display=(isAdmin||isViewer)?"none":"flex";setWelcome(); }
-function showLogin(){pendingTLProfile=null;isViewer=false;isAdmin=false;stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
+function showAutoLoginLoading(){const card=document.querySelector("#loginScreen .login");card?.classList.add("is-restoring");const heading=$("loginHeading"),description=$("loginDescription"),form=$("loginForm"),wait=$("loginWait");if(heading)heading.textContent="Welcome back";if(description)description.textContent="Your session is active. Restoring your workspace…";if(form)form.classList.add("hidden");if(wait)wait.classList.remove("hidden");$("loginScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");}
+function showLogin(){document.querySelector("#loginScreen .login")?.classList.remove("is-restoring");pendingTLProfile=null;isViewer=false;isAdmin=false;stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");const heading=$("loginHeading"),description=$("loginDescription"),form=$("loginForm"),wait=$("loginWait");if(heading)heading.textContent="Welcome back";if(description)description.textContent="Sign in to manage monthly team targets.";if(form)form.classList.remove("hidden");if(wait)wait.classList.add("hidden");$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely";}
 function previousMonth(m){let d=new Date(m+"-01T00:00:00");d.setMonth(d.getMonth()-1);return monthKey(d)}
 function loadTLMonths(){if(isAdmin||!currentUser?.tlId)return;tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[];targetDataLoaded=false;loadedTargetMonths=new Set();const id=currentUser.tlId;const selected=[$("overviewMonthPick").value||activeMonth,$("targetMonthPick").value||activeMonth];const months=[...new Set(selected.flatMap(m=>[m,previousMonth(m)]))];months.forEach(m=>{let u=onValue(ref(db,ROOT+"/targets/"+m+"/"+id),snap=>{targets[m]={...(targets[m]||{}),[id]:snap.val()||{}};loadedTargetMonths.add(m);targetDataLoaded=months.every(x=>loadedTargetMonths.has(x));renderAll()},e=>toast(friendlyError(e,"Could not load your target details. Please refresh and try again.")));tlTargetUnsubs.push(u)})}
 function pulseSaleCards(ids){if(!isAdmin)return;ids.forEach(id=>pendingSalePulses.add(String(id)));document.querySelectorAll("#overviewCards .target-card[data-tl-id]").forEach(card=>{if(pendingSalePulses.has(card.dataset.tlId))card.classList.add("sale-arrived")});const total=$("statAchieved");if(total&&pendingSalePulses.size)total.classList.add("sale-arrived");updateAdminNavBadges()}
@@ -2454,8 +2532,14 @@ function initData(){
   });
  }
 }
+// Start with the restore-session screen immediately. Firebase will either
+// restore the saved signed-in session automatically or return to the login form.
+showAutoLoginLoading();
 onAuthStateChanged(auth,async user=>{
- if(!user){currentUser=null;isAdmin=false;return}
+ if(!user){currentUser=null;isAdmin=false;showLogin();return}
+ // Firebase restores an existing signed-in session after refresh. Keep the
+ // login screen in its wait state while the saved session and profile are verified.
+ showAutoLoginLoading();
  try{
   if((user.email||"").toLowerCase()==="hypeotech@gmail.com"){
    currentUser={uid:user.uid,email:user.email,displayName:user.displayName||"",name:user.displayName||user.email?.split("@")[0]||"Admin",role:"admin"};isAdmin=true;isViewer=false;
