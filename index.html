@@ -1933,6 +1933,23 @@ td b {
 .data-loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:150px;width:100%;color:var(--text-secondary);font-size:13px;font-weight:700;grid-column:1/-1}
 .data-loading .loader-ring{width:25px;height:25px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:dataSpin .75s linear infinite;flex:0 0 auto}
 @keyframes dataSpin{to{transform:rotate(360deg)}}
+/* Show an individual centered spinner in every dashboard stat card until
+   both Firebase team and target snapshots have arrived. */
+.stats.stats-loading .stat{position:relative;overflow:hidden}
+.stats.stats-loading .stat > :not(.stat-load-spinner){visibility:hidden}
+.stats.stats-loading .stat .stat-load-spinner{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:5;
+}
+.stats.stats-loading .stat .stat-load-spinner::before{
+  content:"";width:27px;height:27px;border-radius:50%;
+  border:3px solid rgba(139,131,255,.18);
+  border-top-color:#8b83ff;border-right-color:#a78bfa;
+  box-shadow:0 0 18px rgba(139,131,255,.16);
+  animation:statLoadSpin .8s linear infinite;
+}
+@keyframes statLoadSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.stats.stats-loading .stat .stat-load-spinner::before{animation:none}}
+
 /* Lightweight rendering: keep the layout intact while reducing repaint-heavy effects. */
 
 /* Clear, high-visibility target timeline */
@@ -2491,6 +2508,14 @@ function initData(){
  pendingSalePulses.clear();adminNotificationStateReady=false;
  updateAdminNavBadges();team={};targets={};lastTargetsSnapshot=null;
  teamDataLoaded=false;targetDataLoaded=false;loadedTargetMonths=new Set();
+ document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(stats=>{
+  stats.classList.add("stats-loading");
+  stats.querySelectorAll(".stat").forEach(card=>{
+   if(!card.querySelector(".stat-load-spinner")){
+    const spinner=document.createElement("span");spinner.className="stat-load-spinner";spinner.setAttribute("aria-label","Loading data");card.appendChild(spinner);
+   }
+  });
+ });
  $("overviewCards").innerHTML=loadingMarkup();$("targetCards").innerHTML=loadingMarkup();
 
  // Start realtime dashboard reads immediately, without waiting for the
@@ -2754,6 +2779,10 @@ function renderRankedCardList(container,ids,month){
 function renderAll(){
  if(!currentUser)return;
  if(!teamDataLoaded||!targetDataLoaded){const loading=loadingMarkup();$("overviewCards").innerHTML=loading;$("targetCards").innerHTML=loading;if(isAdmin)$("teamRows").innerHTML=`<tr><td colspan="6">${loadingMarkup("Loading Team Leads & Solo…")}</td></tr>`;return;}
+ document.querySelectorAll(".stats.stats-loading").forEach(stats=>{
+  stats.classList.remove("stats-loading");
+  stats.querySelectorAll(".stat-load-spinner").forEach(spinner=>spinner.remove());
+ });
  let m=$("overviewMonthPick").value||activeMonth,tm=$("targetMonthPick").value||activeMonth;
  $("overviewTopPerformer").innerHTML=topPerformerHTML(m);$("targetTopPerformer").innerHTML=topPerformerHTML(tm);
  syncMonthNav();$("overviewMonth").textContent=monthName(m)+" performance";
