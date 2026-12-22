@@ -1971,6 +1971,95 @@ td b {
 }
 .overview-month-nav.viewer-month-nav{width:auto;max-width:100%;flex:0 0 auto;}
 
+
+
+/* Phone layout: keep the search field clear of the shift and month controls.
+   Desktop retains its original single-row toolbar; phones get a clean two-row
+   control layout so nothing overlaps or gets squeezed over another control. */
+@media (max-width: 760px) {
+  .overview-panelhead {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    flex-wrap:nowrap;
+    gap:12px;
+  }
+  #overviewMonthNav.overview-month-nav:not(.viewer-month-nav) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 34px minmax(96px,1fr) 34px;
+    grid-template-areas:
+      "search search search search"
+      "shift prev label next";
+    align-items:center;
+    gap:7px;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    flex:none;
+    padding:7px;
+    border-radius:20px;
+  }
+  #overviewMonthNav .overview-search {
+    grid-area:search;
+    display:block;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    flex:none;
+  }
+  #overviewMonthNav .overview-search input {
+    display:block;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    height:44px;
+    padding:10px 13px;
+    font-size:13px;
+  }
+  #overviewMonthNav .shift-filter {
+    grid-area:shift;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    height:40px;
+    padding:8px 10px;
+    flex:none;
+  }
+  #overviewMonthNav .month-arrow[data-month-step="-1"] {
+    grid-area:prev;
+    width:34px;
+    height:34px;
+    flex:none;
+  }
+  #overviewMonthNav .month-label {
+    grid-area:label;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+    width:100%;
+    padding:0 2px;
+    font-size:12px;
+    white-space:nowrap;
+  }
+  #overviewMonthNav .month-arrow[data-month-step="1"] {
+    grid-area:next;
+    width:34px;
+    height:34px;
+    flex:none;
+  }
+}
+@media (max-width: 360px) {
+  #overviewMonthNav.overview-month-nav:not(.viewer-month-nav) {
+    grid-template-columns:minmax(0,1fr) 32px minmax(88px,1fr) 32px;
+    gap:5px;
+    padding:6px;
+  }
+  #overviewMonthNav .month-arrow[data-month-step="-1"],
+  #overviewMonthNav .month-arrow[data-month-step="1"] { width:32px; height:32px; }
+  #overviewMonthNav .month-label { font-size:11px; }
+}
+
 </style>
 <style>
 /* Hide number-field spinner controls in the Initial Monthly Target field only. */
