@@ -2077,6 +2077,59 @@ td b {
 .comparison-value{font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.comparison-row{grid-template-columns:minmax(82px,110px) minmax(50px,1fr) auto;gap:8px}.analytics-chart{padding:12px}.analytics-toolbar{width:100%}.analytics-toolbar select{width:100%}}
 
+
+@media(max-width:620px){
+ #salesTrendPage .panelhead,#teamComparisonPage .panelhead{align-items:stretch;gap:12px;flex-direction:column}
+ #salesTrendPage .analytics-toolbar,#teamComparisonPage .panelhead > .toolbar.month-nav{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;grid-template-rows:40px;gap:7px;width:100%;align-items:center}
+ #salesTrendPage .analytics-toolbar{grid-template-rows:40px 42px}
+ #salesTrendPage .analytics-toolbar .month-arrow,#teamComparisonPage .panelhead > .toolbar.month-nav .month-arrow{width:36px;height:36px;min-width:36px;padding:0}
+ #salesTrendPage .analytics-toolbar .month-label,#teamComparisonPage .panelhead > .toolbar.month-nav .month-label{grid-row:1;grid-column:2;min-width:0;width:100%;font-size:14px;text-align:center;white-space:nowrap}
+ #salesTrendPage .analytics-toolbar .month-arrow[data-month-step="-1"],#teamComparisonPage .panelhead > .toolbar.month-nav .month-arrow[data-month-step="-1"]{grid-row:1;grid-column:1}
+ #salesTrendPage .analytics-toolbar .month-arrow[data-month-step="1"],#teamComparisonPage .panelhead > .toolbar.month-nav .month-arrow[data-month-step="1"]{grid-row:1;grid-column:3}
+ #salesTrendPage .analytics-toolbar select{grid-row:2;grid-column:1 / -1;width:100%;min-width:0;height:42px;padding:9px 12px}
+ #salesTrendChart .trend-plot-wrap{width:100%}
+ #salesTrendChart svg{width:100%;height:270px;min-height:270px;max-height:270px;touch-action:pan-y}
+}
+/* Final mobile month-selector layout: stable columns and full-width filters. */
+@media (max-width: 620px) {
+  #overviewPage .overview-panelhead { display:flex; flex-direction:column; align-items:stretch; gap:12px; }
+  #overviewMonthNav.overview-month-nav:not(.viewer-month-nav) {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 36px minmax(112px,1.15fr) 36px !important;
+    grid-template-areas:"search search search search" "shift prev label next" !important;
+    gap:8px !important; width:100% !important; max-width:100% !important;
+    min-width:0 !important; padding:9px !important; box-sizing:border-box;
+  }
+  #overviewMonthNav .overview-search { grid-area:search; width:100%; min-width:0; }
+  #overviewMonthNav .overview-search input { width:100%; max-width:none; min-width:0; height:43px; box-sizing:border-box; }
+  #overviewMonthNav .shift-filter { grid-area:shift; width:100%; min-width:0; height:40px; box-sizing:border-box; }
+  #overviewMonthNav .month-arrow[data-month-step="-1"] { grid-area:prev; width:36px; min-width:36px; height:36px; }
+  #overviewMonthNav .month-label { grid-area:label; display:flex; justify-content:center; align-items:center; width:100%; min-width:0; padding:0 2px; font-size:13px; white-space:nowrap; }
+  #overviewMonthNav .month-arrow[data-month-step="1"] { grid-area:next; width:36px; min-width:36px; height:36px; }
+
+  #salesTrendPage .panelhead, #teamComparisonPage .panelhead { display:flex; flex-direction:column; align-items:stretch; gap:12px; }
+  #salesTrendPage .analytics-toolbar, #teamComparisonPage .panelhead > .toolbar.month-nav {
+    display:grid !important; grid-template-columns:40px minmax(0,1fr) 40px !important;
+    grid-template-rows:44px auto !important; grid-template-areas:"prev month next" "filter filter filter" !important;
+    align-items:center; gap:9px !important; width:100% !important; min-width:0;
+    box-sizing:border-box; padding:9px !important; border-radius:16px;
+  }
+  #salesTrendPage .analytics-toolbar .month-arrow[data-month-step="-1"],
+  #teamComparisonPage .panelhead > .toolbar.month-nav .month-arrow[data-month-step="-1"] { grid-area:prev; width:40px; min-width:40px; height:40px; }
+  #salesTrendPage .analytics-toolbar .month-label,
+  #teamComparisonPage .panelhead > .toolbar.month-nav .month-label { grid-area:month; display:flex; justify-content:center; align-items:center; width:100%; min-width:0; font-size:14px; white-space:nowrap; text-align:center; }
+  #salesTrendPage .analytics-toolbar .month-arrow[data-month-step="1"],
+  #teamComparisonPage .panelhead > .toolbar.month-nav .month-arrow[data-month-step="1"] { grid-area:next; width:40px; min-width:40px; height:40px; }
+  #salesTrendPage .analytics-toolbar select { grid-area:filter; width:100% !important; min-width:0 !important; max-width:100%; height:44px; box-sizing:border-box; }
+  #teamComparisonPage .panelhead > .toolbar.month-nav { grid-template-rows:44px !important; }
+}
+@media (max-width: 380px) {
+  #overviewMonthNav.overview-month-nav:not(.viewer-month-nav) { grid-template-columns:minmax(0,1fr) 32px minmax(100px,1.1fr) 32px !important; gap:6px !important; padding:7px !important; }
+  #overviewMonthNav .month-arrow[data-month-step="-1"], #overviewMonthNav .month-arrow[data-month-step="1"] { width:32px; min-width:32px; height:32px; }
+  #salesTrendPage .analytics-toolbar, #teamComparisonPage .panelhead > .toolbar.month-nav { grid-template-columns:36px minmax(0,1fr) 36px !important; gap:7px !important; padding:7px !important; }
+  #salesTrendPage .analytics-toolbar .month-arrow, #teamComparisonPage .panelhead > .toolbar.month-nav .month-arrow { width:36px; min-width:36px; height:36px; }
+  #salesTrendPage .analytics-toolbar .month-label, #teamComparisonPage .panelhead > .toolbar.month-nav .month-label { font-size:13px; }
+}
 </style>
 <style>
 /* Hide number-field spinner controls in the Initial Monthly Target field only. */
@@ -3117,10 +3170,12 @@ function renderSalesTrend(){
  const labels=values.map((v,i)=>`<text x="${x(i)}" y="${h-8}" text-anchor="middle" fill="var(--text-secondary)" font-size="${days>27?8:9}">${i+1}</text>`).join("");
  const circles=values.map((v,i)=>v>0?`<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="#6d5dfc"/>`:"").join("");
  $("salesTrendMonthLabel").textContent=monthName(month)+" · "+(shift==="all"?"All Shifts":shift[0].toUpperCase()+shift.slice(1));
- $("salesTrendChart").innerHTML=`<div class="trend-plot-wrap" style="position:relative"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Daily sales trend including Team Lead and Solo sales for ${esc(monthName(month))}">${grid}<polyline points="${makePoints(values)}" fill="none" stroke="#6d5dfc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${circles}<line class="trend-hover-guide" x1="${left}" y1="${top}" x2="${left}" y2="${top+plotH}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="4 4" opacity="0" pointer-events="none"/>${labels}</svg><div class="trend-hover-tip" style="display:none;position:absolute;z-index:5;pointer-events:none;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);box-shadow:0 5px 18px rgba(0,0,0,.14);font-size:11px;font-weight:700;white-space:nowrap"></div></div><div style="margin-top:8px"><span class="muted" style="font-size:12px">Total Sale: <b style="color:var(--text)">${fmt(values.reduce((a,b)=>a+b,0))}</b></span></div>`;
+ $("salesTrendChart").innerHTML=`<div class="trend-plot-wrap" style="position:relative"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Daily sales trend including Team Lead and Solo sales for ${esc(monthName(month))}">${grid}<polyline points="${makePoints(values)}" fill="none" stroke="#6d5dfc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${circles}<line class="trend-hover-guide" x1="${left}" y1="${top}" x2="${left}" y2="${top+plotH}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="4 4" opacity="0" pointer-events="none"/>${labels}</svg><div class="trend-hover-tip" style="display:none;position:absolute;z-index:5;pointer-events:none;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);box-shadow:0 5px 18px rgba(0,0,0,.14);font-size:11px;font-weight:700;white-space:nowrap"></div></div><div style="margin-top:8px"><span class="muted" style="font-size:12px">Total Sale: <b style="color:var(--text)">${fmt(values.reduce((a,b)=>a+b,0))}</b></span></div>`;
  const plot=$("salesTrendChart").querySelector(".trend-plot-wrap"),svg=plot.querySelector("svg"),tip=plot.querySelector(".trend-hover-tip"),guide=svg.querySelector(".trend-hover-guide");
- svg.addEventListener("pointermove",ev=>{const rect=svg.getBoundingClientRect(),viewX=(ev.clientX-rect.left)/Math.max(1,rect.width)*w;const clamped=Math.max(left,Math.min(w-right,viewX));const index=Math.max(0,Math.min(days-1,Math.round((clamped-left)/(plotW/Math.max(1,days-1)))));const px=x(index);tip.textContent=`Day ${index+1} · Sale: ${fmt(values[index])}`;tip.style.display="block";guide.setAttribute("x1",px);guide.setAttribute("x2",px);guide.setAttribute("opacity","0.55");const parent=plot.getBoundingClientRect(),svgRect=svg.getBoundingClientRect(),screenX=svgRect.left-parent.left+(px/w)*svgRect.width;tip.style.left=`${Math.max(0,Math.min(parent.width-tip.offsetWidth,screenX-tip.offsetWidth/2))}px`;tip.style.top=`${Math.max(0,svgRect.top-parent.top+top/h*svgRect.height-tip.offsetHeight-8)}px`;});
- svg.addEventListener("pointerleave",()=>{tip.style.display="none";guide.setAttribute("opacity","0");});
+ const showTrendPoint=ev=>{const rect=svg.getBoundingClientRect(),viewX=(ev.clientX-rect.left)/Math.max(1,rect.width)*w;const clamped=Math.max(left,Math.min(w-right,viewX));const index=Math.max(0,Math.min(days-1,Math.round((clamped-left)/(plotW/Math.max(1,days-1)))));const px=x(index);tip.textContent=`Day ${index+1} · Sale: ${fmt(values[index])}`;tip.style.display="block";guide.setAttribute("x1",px);guide.setAttribute("x2",px);guide.setAttribute("opacity","0.55");const parent=plot.getBoundingClientRect(),svgRect=svg.getBoundingClientRect(),screenX=svgRect.left-parent.left+(px/w)*svgRect.width;tip.style.left=`${Math.max(0,Math.min(parent.width-tip.offsetWidth,screenX-tip.offsetWidth/2))}px`;tip.style.top=`${Math.max(0,svgRect.top-parent.top+top/h*svgRect.height-tip.offsetHeight-8)}px`;};
+ svg.addEventListener("pointermove",showTrendPoint);
+ svg.addEventListener("pointerdown",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")showTrendPoint(ev);});
+ svg.addEventListener("pointerleave",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")return;tip.style.display="none";guide.setAttribute("opacity","0");});
 }
 function renderTeamComparison(){
  if(!isAdmin)return;
