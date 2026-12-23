@@ -2190,6 +2190,36 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
   .bonus-log-table tbody td::before { content:none !important; display:none !important; }
   .bonus-log-table tbody td:last-child { display:table-cell; }
 }
+
+/* Sale Log toolbar: one aligned row on desktop, responsive grid on phones. */
+#logsPage .sale-log-head { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:18px; flex-wrap:nowrap; }
+#logsPage .sale-log-heading { flex:0 0 auto; min-width:175px; }
+#logsPage .sale-log-controls { display:grid; grid-template-columns:minmax(190px,1.55fr) minmax(125px,.85fr) minmax(145px,.95fr) auto auto; align-items:center; gap:8px; flex:1 1 auto; min-width:0; }
+#logsPage .sale-log-controls > input,
+#logsPage .sale-log-controls > select { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+#logsPage .sale-log-controls > button { white-space:nowrap; }
+@media (max-width:1100px) and (min-width:761px) {
+  #logsPage .sale-log-head { align-items:flex-start; }
+  #logsPage .sale-log-controls { grid-template-columns:minmax(160px,1.4fr) minmax(115px,.8fr) minmax(135px,.9fr) auto auto; }
+  #logsPage .sale-log-heading { min-width:145px; }
+}
+@media (max-width:760px) {
+  #logsPage .sale-log-head { display:flex; flex-direction:column; align-items:stretch; gap:12px; }
+  #logsPage .sale-log-heading { min-width:0; }
+  #logsPage .sale-log-controls { width:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+  #logsPage .sale-log-controls #activitySearchFilter { grid-column:1 / -1; }
+  #logsPage .sale-log-controls #activityShiftFilter { grid-column:1; min-width:0; }
+  #logsPage .sale-log-controls #activityDateFilter { grid-column:2; min-width:0; width:100%; }
+  #logsPage .sale-log-controls > button { width:100%; min-width:0; }
+}
+@media (max-width:380px) {
+  #logsPage .sale-log-controls { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:7px; }
+  #logsPage .sale-log-controls > input,
+  #logsPage .sale-log-controls > select { font-size:13px; }
+  #logsPage .sale-log-controls #activityShiftFilter,
+  #logsPage .sale-log-controls #activityDateFilter { min-width:0; width:100%; }
+}
+
 /* Activity log: give Date & Time and Updated By distinct, readable columns. */
 #logsPage .bonus-log-table { table-layout: auto; border-collapse: separate; border-spacing: 0; }
 #logsPage .bonus-log-table th:nth-child(1),
@@ -2211,12 +2241,12 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
 #logsPage .bonus-log-table td:nth-child(2) { white-space: normal; }
 #logsPage .bonus-log-table td:nth-child(2) .muted { display: block; margin-top: 4px; line-height: 1.35; }
 @media (min-width: 761px) {
-  #logsPage .bonus-log-table { min-width: 900px; }
+  #logsPage .bonus-log-table { min-width: 1000px; }
   #logsPage .bonus-log-table th,
   #logsPage .bonus-log-table td { padding-top: 15px; padding-bottom: 15px; }
 }
 @media (max-width: 760px) {
-  #logsPage .bonus-log-table { min-width: 850px; }
+  #logsPage .bonus-log-table { min-width: 950px; }
   #logsPage .bonus-log-table th:nth-child(1),
   #logsPage .bonus-log-table td:nth-child(1) { min-width: 270px; width: 270px; }
   #logsPage .bonus-log-table th:nth-child(2),
@@ -2395,7 +2425,7 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
 
    <div id="bonusAnnouncementsOverview"></div>
    <div id="overviewTopPerformer"></div>
-   <div class="panel"><div class="panelhead overview-panelhead"><h2 id="overviewMonth">This month's performance</h2><div class="toolbar month-nav overview-month-nav" id="overviewMonthNav"><div class="overview-search adminOnly"><input id="overviewTLSearch" type="search" autocomplete="off" placeholder="Search Team Lead by name…" aria-label="Search Team Leads"></div><select id="overviewShiftFilter" aria-label="Filter by shift" class="shift-filter adminOnly"><option value="all">All Shifts</option><option value="morning">Morning</option><option value="evening">Evening</option><option value="night">Night</option></select><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="overviewMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="overviewMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="overviewMonthPick" aria-label="Next month">›</button><input type="month" id="overviewMonthPick" hidden></div></div><div id="overviewCards" class="cards"></div></div>
+   <div class="panel"><div class="panelhead overview-panelhead"><h2 id="overviewMonth">This month's performance</h2><div class="toolbar month-nav overview-month-nav" id="overviewMonthNav"><div class="overview-search adminOnly"><input id="overviewTLSearch" type="search" autocomplete="off" placeholder="Search Team Lead or employee by name…" aria-label="Search Team Leads or employees"></div><select id="overviewShiftFilter" aria-label="Filter by shift" class="shift-filter adminOnly"><option value="all">All Shifts</option><option value="morning">Morning</option><option value="evening">Evening</option><option value="night">Night</option></select><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="overviewMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="overviewMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="overviewMonthPick" aria-label="Next month">›</button><input type="month" id="overviewMonthPick" hidden></div></div><div id="overviewCards" class="cards"></div></div>
   </section>
   <section id="tlOverviewPage" class="hidden">
    <div id="generalAnnouncementsTL"></div>
@@ -2419,11 +2449,12 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
   </section>
   <section id="logsPage" class="hidden">
    <div class="panel">
-    <div class="panelhead" style="gap:12px;flex-wrap:wrap">
-     <div><h2>Sale Log</h2><p class="muted" style="margin:5px 0 0;font-size:12px">Only sales and achieved value updates</p></div>
-     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <input id="activitySearchFilter" type="search" aria-label="Search activity by employee, Team Lead, Solo or Admin" placeholder="Search Updated By…" style="min-width:245px">
-      <input id="activityDateFilter" type="date" aria-label="Filter logs by date" style="min-width:160px">
+    <div class="panelhead sale-log-head">
+     <div class="sale-log-heading"><h2>Sale Log</h2><p class="muted" style="margin:5px 0 0;font-size:12px">Only sales and achieved value updates</p></div>
+     <div class="sale-log-controls">
+      <input id="activitySearchFilter" type="search" aria-label="Search activity by employee, Team Lead, Solo or Admin" placeholder="Search Updated By…">
+      <select id="activityShiftFilter" aria-label="Filter sale logs by shift"><option value="all">All Shifts</option><option value="morning">Morning</option><option value="evening">Evening</option><option value="night">Night</option></select>
+      <input id="activityDateFilter" type="date" aria-label="Filter logs by date">
       <button class="btn" id="todayActivityFilter">Today</button>
       <button class="btn" id="clearActivityFilter">All Logs</button>
      </div>
@@ -2431,7 +2462,7 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
     <div class="stats" style="margin:0 0 16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
      <div class="stat"><div class="k">TOTAL SALES</div><div class="v" id="activitySalesTotal">0</div><div class="muted" style="font-size:11px;margin-top:4px">Sum of Sale column below</div></div>
     </div>
-    <div class="tablewrap"><table class="bonus-log-table"><thead><tr><th>DATE &amp; TIME (PKT)</th><th>UPDATED BY</th><th>AGENT</th><th>OLD VALUE</th><th>SALE</th><th>NEW VALUE</th><th>ACTION</th></tr></thead><tbody id="activityLogRows"><tr><td colspan="7" class="empty">Loading activity logs…</td></tr></tbody></table></div>
+    <div class="tablewrap"><table class="bonus-log-table"><thead><tr><th>DATE &amp; TIME (PKT)</th><th>UPDATED BY</th><th>SHIFT</th><th>AGENT</th><th>OLD VALUE</th><th>SALE</th><th>NEW VALUE</th><th>ACTION</th></tr></thead><tbody id="activityLogRows"><tr><td colspan="8" class="empty">Loading activity logs…</td></tr></tbody></table></div>
    </div>
   </section>
  </main>
@@ -2494,7 +2525,7 @@ function markActivityLogsSeen(){
 }
 
 function pktParts(ts){const d=new Date(Number(ts)||Date.now()),p=new Date(d.getTime()+5*60*60*1000);return {date:p.toISOString().slice(0,10),stamp:p.toISOString().slice(0,10)+" "+p.toISOString().slice(11,19)}}
-async function writeActivityLog(action,record,details,before="",after="",context={}){try{if(!currentUser||!(/^(achievement updated|revenue updated|sale updated)$/i.test(String(action||"").trim())))return;const now=Date.now(),entry={timestamp:now,date:pktParts(now).date,actor:String(currentUser.name||currentUser.displayName||currentUser.email||"User"),actorType:isAdmin?"Admin":(currentUser.type==="solo"?"Solo":currentUser.type==="viewer"?"Viewer":"Team Lead"),action:String(action||"Updated"),record:String(record||"—"),subject:String(record||"—"),details:String(details||""),month:(String(details||"").match(/(January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}/)||[])[0]||"",before:String(before??""),after:String(after??""),valueChange:(before!==""||after!=="")?`${String(before??"—")} → ${String(after??"—")}`:"",accountType:String(context.accountType||""),teamName:String(context.teamName||""),employeeName:String(context.employeeName||record||"")};await set(push(ref(db,ROOT+"/activityLogs")),entry)}catch(err){console.error("Activity log could not be saved",err);toast(friendlyError(err,"Activity log could not be saved. Check Firebase database rules for activityLogs write access."))}}
+async function writeActivityLog(action,record,details,before="",after="",context={}){try{if(!currentUser||!(/^(achievement updated|revenue updated|sale updated)$/i.test(String(action||"").trim())))return;const now=Date.now(),entry={timestamp:now,date:pktParts(now).date,actor:String(currentUser.name||currentUser.displayName||currentUser.email||"User"),actorType:isAdmin?"Admin":(currentUser.type==="solo"?"Solo":currentUser.type==="viewer"?"Viewer":"Team Lead"),action:String(action||"Updated"),record:String(record||"—"),subject:String(record||"—"),details:String(details||""),month:(String(details||"").match(/(January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}/)||[])[0]||"",before:String(before??""),after:String(after??""),valueChange:(before!==""||after!=="")?`${String(before??"—")} → ${String(after??"—")}`:"",accountType:String(context.accountType||""),teamName:String(context.teamName||""),employeeName:String(context.employeeName||record||""),shift:String(context.shift||(()=>{const tn=String(context.teamName||"").trim().toLowerCase(),rn=String(record||"").trim().toLowerCase();const found=Object.entries(team||{}).find(([id,t])=>(tn&&String(t?.name||"").trim().toLowerCase()===tn)||(String(context.accountType||"").toLowerCase()==="solo"&&t?.type==="solo"&&String(t?.name||"").trim().toLowerCase()===rn));return found?.[1]?.shift||""})())};await set(push(ref(db,ROOT+"/activityLogs")),entry)}catch(err){console.error("Activity log could not be saved",err);toast(friendlyError(err,"Activity log could not be saved. Check Firebase database rules for activityLogs write access."))}}
 function activityLogSaleAmount(x){
  const isAchievementChange=/achievement updated|revenue updated|sale updated|monthly target updated/i.test(String(x.action||""));
  const hasBeforeAfter=(x.before!==undefined&&x.before!==null&&x.before!=="")||(x.after!==undefined&&x.after!==null&&x.after!=="");
@@ -2525,19 +2556,22 @@ function renderActivityLogs(){
  }
  const selected=dateFilter?.value||"";
  const query=String($("activitySearchFilter")?.value||"").trim().toLocaleLowerCase();
+ const selectedShift=String($("activityShiftFilter")?.value||"all").toLowerCase();
  const rows=Object.entries(activityLogs||{}).map(([id,x])=>({id,...x}))
   .sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0))
   .filter(x=>{
    const dateMatch=!selected||String(x.date||pktParts(x.timestamp).date)===selected;
    const searchable=[x.actor,x.actorType,x.employeeName,x.subject,x.record,x.teamName]
     .map(v=>String(v??"")).join(" ").toLocaleLowerCase();
-   return dateMatch&&(!query||searchable.includes(query));
+   const shift=String(x.shift||(()=>{const id=accountIdForSaleLog(x);return id?team[id]?.shift||"":""})()).toLowerCase();
+   const shiftMatch=selectedShift==="all"||shift===selectedShift;
+   return dateMatch&&shiftMatch&&(!query||searchable.includes(query));
   });
  const totalSales=rows.reduce((sum,x)=>sum+activityLogSaleAmount(x),0);
  const totalEl=$("activitySalesTotal");
  if(totalEl)totalEl.textContent=fmt(Number(totalSales.toFixed(2)));
  if(!rows.length){
-  body.innerHTML=`<tr><td colspan="7" class="empty">${query||selected?"No matching activity found.":"No activity has been recorded yet."}</td></tr>`;
+  body.innerHTML=`<tr><td colspan="8" class="empty">${query||selected||selectedShift!=="all"?"No matching activity found.":"No activity has been recorded yet."}</td></tr>`;
   return;
  }
  body.innerHTML=rows.map(x=>{
@@ -2569,6 +2603,7 @@ function renderActivityLogs(){
   return `<tr>
    <td style="white-space:nowrap">${when}</td>
    <td><b>${esc(x.actor||"User")}</b><div class="muted">${esc(actorRole)}</div></td>
+   <td>${esc(String(x.shift||(()=>{const id=accountIdForSaleLog(x);return id?team[id]?.shift||"":""})()).replace(/^./,c=>c.toUpperCase())||"—")}</td>
    <td><b>${esc(agentName)}</b></td>
    <td style="white-space:nowrap">${esc(oldValueText)}</td>
    <td style="white-space:nowrap">${esc(saleText)}</td>
@@ -2595,6 +2630,7 @@ window.deleteActivityLog=async id=>{
 };
 $("activityDateFilter")?.addEventListener("change",renderActivityLogs);
 $("activitySearchFilter")?.addEventListener("input",renderActivityLogs);
+$("activityShiftFilter")?.addEventListener("change",renderActivityLogs);
 $("todayActivityFilter")?.addEventListener("click",()=>{
  const dateFilter=$("activityDateFilter");
  if(dateFilter)dateFilter.value=pktParts(Date.now()).date;
@@ -2604,6 +2640,7 @@ $("todayActivityFilter")?.addEventListener("click",()=>{
 $("clearActivityFilter")?.addEventListener("click",()=>{
  $("activityDateFilter").value="";
  $("activitySearchFilter").value="";
+ if($("activityShiftFilter"))$("activityShiftFilter").value="all";
  activityDateDefaultApplied=true;
  renderActivityLogs();
 });
@@ -2993,7 +3030,7 @@ function renderAll(){
  let visible=isAdmin||isViewer?Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer"):(currentUser?.tlId&&team[currentUser.tlId]&&(team[currentUser.tlId]?.type||"tl")!=="viewer"?[currentUser.tlId]:[]);
  if(isAdmin&&selectedAccountTypeFilter)visible=visible.filter(id=>(team[id]?.type||"tl")===selectedAccountTypeFilter);
  if(isAdmin){const shift=$("overviewShiftFilter")?.value||"all";if(shift!=="all")visible=visible.filter(id=>(team[id]?.shift||"morning")===shift);}
- if(isAdmin){const q=($("overviewTLSearch")?.value||"").trim().toLocaleLowerCase();if(q)visible=visible.filter(id=>String(team[id]?.name||"").toLocaleLowerCase().includes(q));}
+ if(isAdmin){const q=($("overviewTLSearch")?.value||"").trim().toLocaleLowerCase();if(q)visible=visible.filter(id=>{const account=team[id]||{};const accountName=String(account.name||"").toLocaleLowerCase();if(accountName.includes(q))return true;const active=Array.isArray(account.teamMembers)?account.teamMembers:Object.values(account.teamMembers||{});const archived=Array.isArray(account.deletedTeamMembers)?account.deletedTeamMembers:Object.values(account.deletedTeamMembers||{});return [...active,...archived].some(member=>String(typeof member==="string"?member:(member?.name||"")).toLocaleLowerCase().includes(q));});}
  let list=visible.map(id=>targets[m]?.[id]||{}),sumT=list.reduce((a,t)=>a+Number(t.target||0),0),sumA=visible.reduce((a,id)=>a+achievedFor(id,m),0);
  const visibleTL=visible.filter(id=>(team[id]?.type||"tl")!=="solo").length,visibleSolo=visible.filter(id=>team[id]?.type==="solo").length;
  $("statTL").textContent=visibleTL;$("statSolo").textContent=visibleSolo;
@@ -3052,8 +3089,8 @@ function canManageTeamMembers(id){return !!currentUser&&team[id]?.type!=="solo"&
 async function saveTeamMembers(id,members,logAction="Team members updated",logDetails=""){if(!canManageTeamMembers(id)){toast("Only the administrator or this Team Lead can manage team members.");return}try{await set(ref(db,ROOT+"/team/"+id+"/teamMembers"),members);await writeActivityLog(logAction,team[id]?.name||id,logDetails||`Team member list: ${members.map(x=>typeof x==="string"?x:(x?.name||"")).filter(Boolean).join(", ")||"No members"}`);team[id]={...team[id],teamMembers:members};renderAll();toast("Team members updated.")}catch(e){toast(friendlyError(e,"Could not update team members. Please check your access and try again."))}}
 window.saveAllTeamMemberAchievements=async(id,month)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),listId=`member-list-${String(id).replace(/[^a-zA-Z0-9_-]/g,"_")}-${month}`,list=$(listId);if(!list)return;const inputs=[...list.querySelectorAll("input[data-member-ach-index]")];const updated=[...members],memberChanges=[];let total=0;for(const input of inputs){const index=Number(input.dataset.memberAchIndex),raw=input.value.trim(),value=Number(raw);if(raw===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount for every team member.");input.focus();return}if(!Number.isInteger(index)||index<0||index>=updated.length)continue;const current=updated[index],memberName=typeof current==="string"?current:(current?.name||"Team member"),previous=typeof current==="string"?0:Number(current?.achievedByMonth?.[month]||0);updated[index]=typeof current==="string"?{id:current,name:current,achievedByMonth:{[month]:value}}:{...current,achievedByMonth:{...(current?.achievedByMonth||{}),[month]:value}};if(previous!==value)memberChanges.push({memberName,previous,value});total+=value}const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});total+=archived.reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const button=list.closest(".team-members-panel")?.querySelector(".member-save-all-btn");if(button){button.disabled=true;button.textContent="Saving…"}const existingTarget=targets[month]?.[id]||{};try{await Promise.all([set(ref(db,ROOT+"/team/"+id+"/teamMembers"),updated),set(ref(db,ROOT+"/targets/"+month+"/"+id),{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0})]);for(const change of memberChanges){await writeActivityLog("Achievement updated",change.memberName,`${team[id]?.name||id} (${isAdmin?"Admin":"Team Lead"}) · ${monthName(month)}`,change.previous,change.value,{accountType:"team",teamName:team[id]?.name||id,employeeName:change.memberName});}team[id]={...team[id],teamMembers:updated};targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();}catch(e){if(button){button.disabled=false;button.textContent="💾 Save"}toast(friendlyError(e,"Could not save team member values. Please try again."))}};
 window.saveTeamMemberAchieved=async(id,memberId,month,inputId)=>{if(!canManageTeamMembers(id))return;const input=$(inputId);if(!input)return;const value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount.");input.focus();return}const members=memberListFor(id);const index=members.findIndex((member,i)=>String(member?.id??i)===String(memberId));if(index<0)return;const current=members[index],savedValue=typeof current==="string"?0:Number(current?.achievedByMonth?.[month]||0),btn=input.parentElement?.querySelector("button");if(value===savedValue){const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});const total=[...members,...archived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existingTarget=targets[month]?.[id]||{};try{await set(ref(db,ROOT+"/targets/"+month+"/"+id),{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0});targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();if(btn){btn.textContent="Saved";btn.disabled=true;setTimeout(()=>{btn.disabled=false;btn.textContent="💾"},900)}}catch(e){toast(friendlyError(e,"Could not update the team total. Please try again."))}return}const updated=typeof current==="string"?{id:memberId,name:current,achievedByMonth:{[month]:value}}:{...current,achievedByMonth:{...(current?.achievedByMonth||{}),[month]:value}};members[index]=updated;if(btn){btn.disabled=true;btn.textContent="Saving…"}try{const archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{});const total=[...members,...archived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existingTarget=targets[month]?.[id]||{},finalAchieved=total;await Promise.all([set(ref(db,ROOT+"/team/"+id+"/teamMembers"),members),set(ref(db,ROOT+"/targets/"+month+"/"+id+"/achieved"),finalAchieved)]);if(savedValue!==value){const changedEmployee=typeof current==="string"?current:(current?.name||"Team member");await writeActivityLog("Achievement updated",changedEmployee,`${team[id]?.name||id} (${isAdmin?"Admin":"Team Lead"}) · ${monthName(month)}`,savedValue,value,{accountType:"team",teamName:team[id]?.name||id,employeeName:changedEmployee});}team[id]={...team[id],teamMembers:members};targets[month]={...(targets[month]||{}),[id]:{...existingTarget,achieved:finalAchieved,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0}};renderAll();if(btn){btn.textContent="Saved"}setTimeout(()=>{if(btn){btn.disabled=false;btn.textContent="💾"}},1200)}catch(e){if(btn){btn.disabled=false;btn.textContent="💾"}toast(friendlyError(e,"Could not save this member's achievement. Please try again."))}};
-window.addTeamMember=id=>{if(!canManageTeamMembers(id))return;modal("Add team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="memberNameInput" maxlength="100" placeholder="Enter full name" autocomplete="off"></div>`,`Add member`,async()=>{const name=$("memberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}const members=memberListFor(id);members.push({id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name});await saveTeamMembers(id,members,"Team member added",`Added member: ${name}`);closeModal()})};
-window.editTeamMember=(id,memberId)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),index=members.findIndex((m,i)=>String(m?.id??i)===String(memberId));if(index<0)return;const current=typeof members[index]==="string"?members[index]:(members[index]?.name||"");modal("Edit team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="memberNameInput" maxlength="100" value="${esc(current)}" autocomplete="off"></div>`,`Save`,async()=>{const name=$("memberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}members[index]=typeof members[index]==="string"?name:{...members[index],name};await saveTeamMembers(id,members,"Team member edited",`Changed member name: ${current} → ${name}`);closeModal()})};
+window.addTeamMember=id=>{if(!canManageTeamMembers(id))return;modal("Add team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="addMemberNameInput" maxlength="100" placeholder="Enter full name" autocomplete="off"></div>`,`Add member`,async()=>{const name=$("addMemberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}const members=memberListFor(id);members.push({id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name});await saveTeamMembers(id,members,"Team member added",`Added member: ${name}`);closeModal()})};
+window.editTeamMember=(id,memberId)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),index=members.findIndex((m,i)=>String(m?.id??i)===String(memberId));if(index<0)return;const current=typeof members[index]==="string"?members[index]:(members[index]?.name||"");modal("Edit team member",`<div class="field"><label>TEAM MEMBER NAME</label><input id="editMemberNameInput" maxlength="100" value="${esc(current)}" autocomplete="off"></div>`,`Save`,async()=>{const name=$("editMemberNameInput").value.trim();if(!name){toast("Enter the team member name.");return}members[index]=typeof members[index]==="string"?name:{...members[index],name};await saveTeamMembers(id,members,"Team member edited",`Changed member name: ${current} → ${name}`);closeModal()})};
 window.deleteTeamMember=(id,memberId)=>{if(!canManageTeamMembers(id))return;const members=memberListFor(id),index=members.findIndex((m,i)=>String(m?.id??i)===String(memberId));if(index<0)return;const removed=members[index],name=typeof removed==="string"?removed:(removed?.name||"this member");modal("Delete team member",`<p>Are you sure you want to permanently delete <b>${esc(name)}</b>?</p><p class="hint">This will also permanently delete this member’s achieved values from every month and recalculate the team’s monthly totals. Other members’ records will remain unchanged.</p>`,"Delete permanently",async()=>{const updatedMembers=members.filter((_,i)=>i!==index),removedId=String(removed?.id??memberId),archived=Array.isArray(team[id]?.deletedTeamMembers)?team[id].deletedTeamMembers:Object.values(team[id]?.deletedTeamMembers||{}),updatedArchived=archived.filter((member,i)=>String(member?.id??i)!==removedId);const months=Object.keys(targets||{}),changes={};changes["team/"+id+"/teamMembers"]=updatedMembers.length?updatedMembers:null;changes["team/"+id+"/deletedTeamMembers"]=updatedArchived.length?updatedArchived:null;for(const month of months){const total=[...updatedMembers,...updatedArchived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0);const existing=targets[month]?.[id];if(existing)changes["targets/"+month+"/"+id]={...existing,achieved:total,adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0};}const btn=$("saveModal");if(btn){btn.disabled=true;btn.textContent="Deleting…"}try{await update(ref(db,ROOT),changes);await writeActivityLog("Team member deleted",team[id]?.name||id,`Deleted member: ${name}; all monthly achieved values removed` ,name,"Deleted");team[id]={...team[id],teamMembers:updatedMembers,deletedTeamMembers:updatedArchived};for(const month of months){if(targets[month]?.[id])targets[month][id]={...targets[month][id],achieved:[...updatedMembers,...updatedArchived].reduce((sum,member)=>sum+Number(member?.achievedByMonth?.[month]||0),0),adminAchievedOverride:false,adminMemberBaseline:0,adminAchievedBase:0};}renderAll();closeModal();toast("Team member and all of their monthly achieved values permanently deleted.")}catch(e){if(btn){btn.disabled=false;btn.textContent="Delete permanently"}toast(friendlyError(e,"Could not delete this team member. Please try again."))}})};
 window.updateAchieved=(id,m)=>{const isOwnSolo=!isAdmin&&currentUser?.type==="solo"&&currentUser?.tlId===id;if(!isOwnSolo){toast("Revenue update is available only for your own Solo account.");return}const currentMonth=pakistanDateKey().slice(0,7);if(m!==currentMonth){toast("You can update revenue only for the current month.");return}if(!tlCanEditTarget(id,m)){toast("The selected target due date has passed. Editing is closed.");return}let t=targets[m]?.[id]||{};modal("Update Revenue",`<p class="muted">${esc(team[id]?.name||"Solo")} · ${esc(monthName(m))}</p><div class="field"><label>MONTHLY REVENUE</label><input id="newAch" type="number" min="0" step="any" value="${Number(t.achieved||0)}"></div>`,`Save`,async()=>{const input=$("newAch"),value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0){toast("Enter a valid non-negative revenue amount.");return}try{const updated={...t,achieved:value,carryIn:0,updatedAt:Date.now()};await set(ref(db,ROOT+"/targets/"+m+"/"+id),updated);if(Number(t.achieved||0)!==value){await writeActivityLog("Revenue updated",team[id]?.name||id,`${team[id]?.name||"Solo"} (Solo) · ${monthName(m)}`,Number(t.achieved||0),value,{accountType:"solo",teamName:"",employeeName:team[id]?.name||id});}targets[m]={...(targets[m]||{}),[id]:updated};renderAll();closeModal();toast("Revenue updated")}catch(e){toast(friendlyError(e,"Could not update revenue. Please try again."))}})};
 </script>
