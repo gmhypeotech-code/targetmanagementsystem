@@ -2565,11 +2565,11 @@ input[type="date"]:hover, input[type="month"]:hover, input[type="datetime-local"
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4l-8 9-8-9Z"/><path d="M8 9h.01M12 9h.01M16 9h.01"/><path d="M4 11h16"/></svg>
     <span>Announcement</span>
    </button>
-   <button class="navbtn adminOnly" data-page="salesTrend">
+   <button class="navbtn tlAnalyticsNav" data-page="salesTrend">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-7"/></svg>
     <span>Sales Trend Graph</span>
    </button>
-   <button class="navbtn adminOnly" data-page="teamComparison">
+   <button class="navbtn tlAnalyticsNav" data-page="teamComparison">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="M8 15V9m5 6V5m5 10v-4"/></svg>
     <span>Team Comparison</span>
    </button>
@@ -2851,7 +2851,7 @@ $("clearActivityFilter")?.addEventListener("click",()=>{
 function stopListeners(){unsubs.forEach(u=>u());unsubs=[];tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[]}
 function welcomeName(){if(currentUser?.name)return currentUser.name;if(isAdmin){const raw=currentUser?.displayName||currentUser?.email?.split("@")[0]||"Admin";return raw.replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}return "there";}
 function setWelcome(){$("welcomeLine").textContent=`Welcome, ${welcomeName()}`;}
-function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("overviewMonthNav")?.classList.toggle("viewer-month-nav",!isAdmin);const overviewNav=document.querySelector('.navbtn[data-page="overview"]'),targetsNav=document.querySelector('.navbtn[data-page="targets"]');if(overviewNav&&targetsNav){if(!isAdmin&&!isViewer)overviewNav.parentNode.insertBefore(targetsNav,overviewNav);else overviewNav.parentNode.insertBefore(overviewNav,targetsNav);}updateAdminNavBadges();document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(el=>el.classList.toggle("hidden",isViewer));document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));$("bonusAdminPanel")?.classList.toggle("hidden",!isAdmin);$("announcementAdminPanel")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="announcements"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="bonus"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]')?.classList.add("hidden");document.querySelector('[data-page="tlOverview"]')?.classList.toggle("hidden",isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type)||team[currentUser?.tlId]?.overallProgressAccess!=="overallProgress");$("targetTLFilter")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=isAdmin?"Sales Overview":(!isAdmin&&!isViewer&&(currentUser?.type==="tl"||currentUser?.type==="solo"))?"My Progress and Updates":"Overview";$("changePasswordBtn").style.display=(isAdmin||isViewer)?"none":"flex";setWelcome(); }
+function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("overviewMonthNav")?.classList.toggle("viewer-month-nav",!isAdmin);const overviewNav=document.querySelector('.navbtn[data-page="overview"]'),targetsNav=document.querySelector('.navbtn[data-page="targets"]');if(overviewNav&&targetsNav){if(!isAdmin&&!isViewer)overviewNav.parentNode.insertBefore(targetsNav,overviewNav);else overviewNav.parentNode.insertBefore(overviewNav,targetsNav);}updateAdminNavBadges();document.querySelectorAll("#overviewPage > .stats, #targetsPage > .stats").forEach(el=>el.classList.toggle("hidden",isViewer));document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));document.querySelectorAll(".tlAnalyticsNav").forEach(el=>el.classList.toggle("hidden",!(isAdmin||currentUser?.type==="tl")));$("bonusAdminPanel")?.classList.toggle("hidden",!isAdmin);$("announcementAdminPanel")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="announcements"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="bonus"]')?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]')?.classList.add("hidden");document.querySelector('[data-page="tlOverview"]')?.classList.toggle("hidden",isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type)||team[currentUser?.tlId]?.overallProgressAccess!=="overallProgress");$("targetTLFilter")?.classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=isAdmin?"Sales Overview":(!isAdmin&&!isViewer&&(currentUser?.type==="tl"||currentUser?.type==="solo"))?"My Progress and Updates":"Overview";$("changePasswordBtn").style.display=(isAdmin||isViewer)?"none":"flex";setWelcome(); }
 function showAutoLoginLoading(){const card=document.querySelector("#loginScreen .login");card?.classList.add("is-restoring");const heading=$("loginHeading"),description=$("loginDescription"),form=$("loginForm"),wait=$("loginWait");if(heading)heading.textContent="Welcome back";if(description)description.textContent="Your session is active. Restoring your workspace…";if(form)form.classList.add("hidden");if(wait)wait.classList.remove("hidden");$("loginScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");}
 function showLogin(){document.querySelector("#loginScreen .login")?.classList.remove("is-restoring");pendingTLProfile=null;isViewer=false;isAdmin=false;stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");const heading=$("loginHeading"),description=$("loginDescription"),form=$("loginForm"),wait=$("loginWait");if(heading)heading.textContent="Welcome back";if(description)description.textContent="Sign in to manage monthly team targets.";if(form)form.classList.remove("hidden");if(wait)wait.classList.add("hidden");$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely";}
 function previousMonth(m){let d=new Date(m+"-01T00:00:00");d.setMonth(d.getMonth()-1);return monthKey(d)}
@@ -2993,11 +2993,14 @@ function initData(){
    announcementViews=next;renderGeneralAnnouncements();renderBonusAnnouncements();
   });
  }
- if(isAdmin){
+ if(isAdmin||currentUser?.type==="tl"){
   listen(ROOT+"/activityLogs",v=>{
    activityLogs=v||{};activityLogsInitialized=true;
-   renderActivityLogs();renderSalesTrend();rebuildPersistentAdminNotifications();
+   if(isAdmin){renderActivityLogs();rebuildPersistentAdminNotifications();}
+   renderSalesTrend();
   });
+ }
+ if(isAdmin){
   get(ref(db,adminNotificationPath())).then(async stateSnap=>{
    adminNotificationState=stateSnap.val()||{lastLogsSeenAt:Date.now(),dismissedSales:{},seenSaleLogIds:[]};
    if(!stateSnap.exists())await set(ref(db,adminNotificationPath()),adminNotificationState);
@@ -3103,7 +3106,7 @@ $("loginForm").addEventListener("submit",async e=>{
   toast("Login failed: "+message);
  }finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely"}
 });
-function navigate(page){const adminPages=["team","bonus","announcements","logs","salesTrend","teamComparison"];if(!isAdmin&&!isViewer&&!( ["overview","targets","tlOverview"].includes(page)))page="overview";if(page==="targets"&&!isAdmin&&!isViewer&&currentUser?.type!=="tl")page="overview";if(page==="tlOverview"&&(isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type)||team[currentUser?.tlId]?.overallProgressAccess!=="overallProgress"))page="overview";if(!isAdmin&&adminPages.includes(page))page="overview";if((isAdmin||isViewer)&&page==="targets")page="overview";["overview","team","targets","tlOverview","announcements","bonus","logs","salesTrend","teamComparison"].forEach(p=>$(p+"Page")?.classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={team:"Add Member",targets:"My Target",tlOverview:"Overall Progress",bonus:"Bonus Announcements",announcements:"Announcements",logs:"Sale Log",salesTrend:"Sales Trend Graph",teamComparison:"Team Comparison"};$("pageTitle").textContent=titles[page]||(isAdmin?"Sales Overview":(!isAdmin&&!isViewer&&(currentUser?.type==="tl"||currentUser?.type==="solo"))?"My Progress and Updates":"Overview");if(page==="logs")markActivityLogsSeen();if(page==="salesTrend")renderSalesTrend();if(page==="teamComparison")renderTeamComparison();renderActivityLogs();setWelcome();$("sidebar").classList.remove("open")}
+function navigate(page){const adminPages=["team","bonus","announcements","logs"];const analyticsPages=["salesTrend","teamComparison"];if(!isAdmin&&!isViewer&&!( ["overview","targets","tlOverview"].includes(page))&&!(currentUser?.type==="tl"&&analyticsPages.includes(page)))page="overview";if(page==="targets"&&!isAdmin&&!isViewer&&currentUser?.type!=="tl")page="overview";if(page==="tlOverview"&&(isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type)||team[currentUser?.tlId]?.overallProgressAccess!=="overallProgress"))page="overview";if(!isAdmin&&adminPages.includes(page))page="overview";if(!isAdmin&&currentUser?.type!=="tl"&&analyticsPages.includes(page))page="overview";if((isAdmin||isViewer)&&page==="targets")page="overview";["overview","team","targets","tlOverview","announcements","bonus","logs","salesTrend","teamComparison"].forEach(p=>$(p+"Page")?.classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const titles={team:"Add Member",targets:"My Target",tlOverview:"Overall Progress",bonus:"Bonus Announcements",announcements:"Announcements",logs:"Sale Log",salesTrend:"Sales Trend Graph",teamComparison:"Team Comparison"};$("pageTitle").textContent=titles[page]||(isAdmin?"Sales Overview":(!isAdmin&&!isViewer&&(currentUser?.type==="tl"||currentUser?.type==="solo"))?"My Progress and Updates":"Overview");if(page==="logs")markActivityLogsSeen();if(page==="salesTrend")renderSalesTrend();if(page==="teamComparison")renderTeamComparison();renderActivityLogs();setWelcome();$("sidebar").classList.remove("open")}
 document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 $("sidebarBackdrop").onclick=()=>$("sidebar").classList.remove("open");
@@ -3262,7 +3265,7 @@ function renderRankedCardList(container,ids,month){
  });
 }
 function renderSalesTrend(){
- if(!isAdmin)return;
+ if(!isAdmin&&currentUser?.type!=="tl")return;
  const month=$("salesTrendMonthPick")?.value||activeMonth,shift=$("salesTrendShift")?.value||"all";syncMonthNav();
  const [year,monthNo]=month.split("-").map(Number),days=new Date(year,monthNo,0).getDate();
  const teamDaily=Array(days).fill(0),soloDaily=Array(days).fill(0);
@@ -3293,7 +3296,7 @@ function renderSalesTrend(){
  svg.addEventListener("pointerleave",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")return;tip.style.display="none";guide.setAttribute("opacity","0");});
 }
 function renderTeamComparison(){
- if(!isAdmin)return;
+ if(!isAdmin&&currentUser?.type!=="tl")return;
  const month=$("teamComparisonMonthPick")?.value||activeMonth;syncMonthNav();
  const host=$("teamComparisonContent");const previous=new Map([...host.querySelectorAll(".comparison-row[data-account-id]")].map(el=>[el.dataset.accountId,el.getBoundingClientRect()]));
  const rows=Object.entries(team||{}).filter(([id,t])=>t?.type!=="viewer").map(([id,t])=>({id,name:t?.name||"Unnamed",type:t?.type||"tl",shift:t?.shift||"morning",achieved:achievedFor(id,month),target:Number(targets[month]?.[id]?.target||0)})).sort((a,b)=>b.achieved-a.achieved);
@@ -3354,7 +3357,7 @@ function renderAll(){
  $("targetStatRate").textContent=(targetGoal?((targetAchieved/targetGoal*100).toFixed(2)):"0.00")+"%";
  updateLiquidRateCard($("targetStatRate"),targetRatePct);
  renderRankedCardList($("targetCards"),targetIds,tm);
- if(isAdmin){renderSalesTrend();renderTeamComparison();}
+ if(isAdmin||currentUser?.type==="tl"){renderSalesTrend();renderTeamComparison();}
 }
 function toggleAccountTypeFilter(type){if(!isAdmin)return;selectedAccountTypeFilter=selectedAccountTypeFilter===type?"":type;renderAll()}
 [ ["statTLCard","tl"],["targetStatTLCard","tl"],["statSoloCard","solo"],["targetStatSoloCard","solo"] ].forEach(([id,type])=>{const el=$(id);el.addEventListener("click",()=>toggleAccountTypeFilter(type));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleAccountTypeFilter(type)}})});
