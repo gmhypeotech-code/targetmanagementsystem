@@ -3331,7 +3331,7 @@ function renderAll(){
  $("tlOverviewMonthLabel").textContent=monthLabel(m);
  const tlOverviewCards=$("tlOverviewCards");
  const tlOverviewOrdered=rankedCardIds(allAccountIds,m);
- tlOverviewCards.innerHTML=tlOverviewOrdered.length?tlOverviewOrdered.map(id=>cardHTML(id,m,false,false,true,currentUser?.type==="solo",true)).join(""):'<div class="empty">No Team Leads or Solo accounts added yet.</div>';
+ tlOverviewCards.innerHTML=tlOverviewOrdered.length?tlOverviewOrdered.map(id=>cardHTML(id,m,false,false,true,currentUser?.type==="solo",(isViewer||currentUser?.type==="solo"))).join(""):'<div class="empty">No Team Leads or Solo accounts added yet.</div>';
  if(isAdmin){
   const filterEl=$("targetTLFilter"),previousFilter=filterEl.value;
   const options='<option value="">All Team Leads</option>'+Object.entries(team).filter(([id,t])=>t?.type!=="viewer").map(([id,t])=>`<option value="${esc(id)}">${esc(t.name)}</option>`).join("");
