@@ -2136,6 +2136,18 @@ td b {
   #salesTrendPage .analytics-toolbar .month-arrow, #teamComparisonPage .panelhead > .toolbar.month-nav .month-arrow { width:36px; min-width:36px; height:36px; }
   #salesTrendPage .analytics-toolbar .month-label, #teamComparisonPage .panelhead > .toolbar.month-nav .month-label { font-size:13px; }
 }
+
+/* Top Performer View Control toggle switches */
+.tp-access-list .tp-access-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--border);border-radius:13px;background:var(--surface-elevated);cursor:pointer;font-weight:750;transition:border-color .2s,background .2s}
+.tp-access-list .tp-access-row:has(.tp-toggle input:checked){border-color:#16a34a;background:color-mix(in srgb,#16a34a 8%,var(--surface-elevated))}
+.tp-access-name{color:var(--text)}
+.tp-toggle{position:relative;display:inline-flex;flex:0 0 48px;width:48px;height:28px}
+.tp-toggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.tp-toggle-track{position:absolute;inset:0;border-radius:999px;background:#dc2626 !important;box-shadow:0 0 0 3px color-mix(in srgb,#dc2626 18%,transparent);transition:background .22s,box-shadow .22s}
+.tp-toggle-track:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0003;transition:transform .22s}
+.tp-toggle input:checked+.tp-toggle-track{background:#16a34a !important;box-shadow:0 0 0 3px color-mix(in srgb,#16a34a 22%,transparent)}
+.tp-toggle input:checked+.tp-toggle-track:after{transform:translateX(20px)}
+.tp-toggle input:focus-visible+.tp-toggle-track{outline:3px solid #16a34a;outline-offset:3px}
 </style>
 <style>
 /* Hide number-field spinner controls in the Initial Monthly Target field only. */
@@ -2455,9 +2467,9 @@ input[type="date"]:hover, input[type="month"]:hover, input[type="datetime-local"
 
 
 .top-performer-gate{position:relative;overflow:hidden;border-radius:16px;margin:12px 0}
-.top-performer-gate .top-performer-panel{filter:blur(7px);opacity:.58;user-select:none;pointer-events:none;transition:filter .35s ease,opacity .35s ease}
+.top-performer-gate .top-performer-panel{filter:blur(9px);opacity:.42;user-select:none;pointer-events:none;transition:filter .35s ease,opacity .35s ease}
 .top-performer-gate.is-unlocked .top-performer-panel{filter:none;opacity:1}
-.top-performer-gate-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;background:rgba(12,18,32,.12)}
+.top-performer-gate-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;background:rgba(12,18,32,.22);backdrop-filter:blur(1px)}
 .top-performer-gate.is-unlocked .top-performer-gate-overlay{display:none}
 .top-performer-hide{display:none;position:absolute;right:12px;top:12px;z-index:3;align-items:center;gap:7px;border:1px solid var(--border-strong);border-radius:999px;padding:8px 13px;background:var(--surface-elevated);color:var(--text);font-size:12px;font-weight:800;box-shadow:0 5px 18px rgba(0,0,0,.14);cursor:pointer}
 .top-performer-gate.is-unlocked .top-performer-hide{display:inline-flex}
@@ -2467,6 +2479,9 @@ input[type="date"]:hover, input[type="month"]:hover, input[type="datetime-local"
 .top-performer-view:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
 @keyframes tpGateIn{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .top-performer-view{animation:tpGateIn .35s ease both}
+.tp-locked-notice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px 18px;min-height:150px}
+.tp-locked-notice-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(124,58,237,.16));border:1px solid var(--border);font-size:25px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.tp-locked-notice-text{max-width:420px;color:var(--text);font-size:clamp(15px,2.2vw,18px);font-weight:850;line-height:1.6}
 
 
 /* Announcement / Bonus history: fit the complete table and its three actions
@@ -2966,6 +2981,7 @@ function initData(){
 
  // Start realtime dashboard reads immediately, without waiting for the
  // separate notification-state read to finish first.
+ listen(ROOT+"/topPerformerVisibility",v=>{topPerformerVisibility=normalizeTopPerformerVisibility(v);if(currentUser)renderAll()});
  listen(ROOT+"/team",v=>{
   team=v||{};teamDataLoaded=true;if(targetDataLoaded)renderAll();
   if(isAdmin)rebuildPersistentAdminNotifications();
@@ -3192,31 +3208,59 @@ function updateLiquidRateCard(valueEl, rawPct){
 }
 
 
-const topPerformerUnlocked=new Set();
-function topPerformerGateHTML(month,slot){
- const key=String(slot);
- return `<div class="top-performer-gate ${topPerformerUnlocked.has(key)?"is-unlocked":""}" id="tpGate-${key}">${topPerformerHTML(month)}<button type="button" class="top-performer-hide" onclick="window.hideTopPerformer('${key}')">🙈 HIDE TOP PERFORMER</button><div class="top-performer-gate-overlay"><button type="button" class="top-performer-view" onclick="window.unlockTopPerformer('${key}')">👁 VIEW TOP PERFORMER</button></div></div>`;
+let topPerformerVisibility={teamLead:false,viewers:false,solo:false,admin:false};
+function normalizeTopPerformerVisibility(v){
+ if(typeof v==="string"){
+  const legacy={teamLead:"teamLead",viewers:"viewers",solo:"solo",admin:"admin"};
+  return {teamLead:v==="teamLead",viewers:v==="viewers",solo:v==="solo",admin:v==="admin"};
+ }
+ return {teamLead:v?.teamLead===true,viewers:v?.viewers===true,solo:v?.solo===true,admin:v?.admin===true};
 }
-window.hideTopPerformer=key=>{topPerformerUnlocked.delete(String(key));document.getElementById("tpGate-"+key)?.classList.remove("is-unlocked");};
-window.unlockTopPerformer=key=>{
- if(!auth.currentUser?.email){toast("Your secure login session is unavailable. Please sign in again.");return}
- const body=`<div class="field full"><label>CONFIRM YOUR PASSWORD</label><input id="tpConfirmPassword" type="password" autocomplete="current-password" placeholder="Enter your ${isAdmin?"admin":"Team Lead"} password" style="width:100%"></div><p class="hint">Top Performer will be revealed only after verifying your own account password.</p>`;
- modal("Verify Password",body,"Unlock",async()=>{
-  const password=$("tpConfirmPassword").value;
-  if(!password){toast("Please enter your password.");return}
-  const btn=$("saveModal");btn.disabled=true;btn.textContent="Verifying…";
-  try{
-   const credential=EmailAuthProvider.credential(auth.currentUser.email,password);
-   await reauthenticateWithCredential(auth.currentUser,credential);
-   topPerformerUnlocked.add(String(key));closeModal();
-   const el=$("tpGate-"+key);el?.classList.add("is-unlocked");
-  }catch(e){
-   btn.disabled=false;btn.textContent="Unlock";
-   if(["auth/wrong-password","auth/invalid-credential"].includes(e?.code))toast("Incorrect password. Please enter your own account password.");
-   else toast(friendlyError(e,"Password verification failed. Please try again."));
-  }
+function topPerformerCanView(){
+ if(!currentUser)return false;
+ if(isAdmin)return topPerformerVisibility.admin;
+ if(isViewer)return topPerformerVisibility.viewers;
+ if(currentUser.type==="solo")return topPerformerVisibility.solo;
+ if(currentUser.type==="tl")return topPerformerVisibility.teamLead;
+ return false;
+}
+function topPerformerGateHTML(month,slot){
+ const canView=topPerformerCanView();
+ return `<div class="top-performer-gate ${canView?"is-unlocked":""}" id="tpGate-${slot}">${topPerformerHTML(month)}${isAdmin?`<div style="position:absolute;right:12px;top:12px;z-index:4"><button type="button" class="top-performer-view" onclick="window.openTopPerformerViewControl()">⚙ VIEW CONTROL</button></div>`:""}${canView?"":`<div class="top-performer-gate-overlay"><button type="button" class="top-performer-view" onclick="${isAdmin?'window.openTopPerformerViewControl()':'window.showTopPerformerLockedNotice()'}">👁️ VIEW TOP PERFORMER</button></div>`}</div>`;
+}
+window.showTopPerformerLockedNotice=()=>{
+ const body=`<div class="tp-locked-notice"><div class="tp-locked-notice-icon">👁️</div><div class="tp-locked-notice-text">Dekhna hai? 5th ko dekhna filhal sale marlo beta 😄</div></div>`;
+ modal("Top Performer",body,"Okay",()=>closeModal(),true);
+};
+window.openTopPerformerViewControl=()=>{
+ if(!isAdmin){toast("Only Admin can change Top Performer visibility.");return}
+ const v=topPerformerVisibility;
+ const body=`<div class="field full"><label>WHO CAN VIEW TOP PERFORMER?</label><div class="tp-access-list" style="display:grid;gap:11px;margin-top:12px">
+ ${[["teamLead","Team Lead"],["viewers","Viewer"],["solo","Solo"],["admin","Admin"]].map(([key,label])=>`<label class="tp-access-row"><span class="tp-access-name">${label}</span><span class="tp-toggle"><input type="checkbox" role="switch" aria-label="Allow ${label} to view Top Performer" id="tpAllow_${key}" ${v[key]?"checked":""}><span class="tp-toggle-track"></span></span></label>`).join("")}
+ </div><p class="hint" style="margin-top:12px">Turn on access for each account type that should see Top Performer. Turned-off account types will see a strongly blurred panel.</p></div>`;
+ modal("Top Performer · View Control",body,"Save",async()=>{
+  const next={teamLead:$("tpAllow_teamLead").checked,viewers:$("tpAllow_viewers").checked,solo:$("tpAllow_solo").checked,admin:$("tpAllow_admin").checked};
+  const passwordBody=`<div class="field full"><label>ADMIN PASSWORD</label><div style="display:flex;gap:9px;align-items:center"><input id="tpAdminConfirmPass" type="password" autocomplete="current-password" placeholder="Enter your Admin password" style="flex:1;min-width:0"><button class="btn" type="button" id="toggleTPAdminPass" aria-label="Show password">Show</button></div><p class="hint" style="margin-top:10px">Confirm your Admin password to securely save these visibility settings.</p></div>`;
+  modal("Confirm Admin Password",passwordBody,"Verify & Save",async()=>{
+   const password=$("tpAdminConfirmPass").value;
+   if(!password){toast("Admin password is required.");return}
+   const btn=$("saveModal");if(btn){btn.disabled=true;btn.textContent="Verifying…"}
+   try{
+    const user=auth.currentUser;
+    if(!user?.email)throw new Error("Admin login session is unavailable. Please sign in again.");
+    const credential=EmailAuthProvider.credential(user.email,password);
+    await reauthenticateWithCredential(user,credential);
+    await set(ref(db,ROOT+"/topPerformerVisibility"),next);
+    topPerformerVisibility=next;closeModal();renderAll();toast("Top Performer view control saved.");
+   }catch(e){
+    if(btn){btn.disabled=false;btn.textContent="Verify & Save"}
+    if(e?.code==="auth/wrong-password"||e?.code==="auth/invalid-credential")toast("Incorrect Admin password.");
+    else toast(friendlyError(e,"Could not save Top Performer visibility."));
+   }
+  });
+  $("toggleTPAdminPass").onclick=()=>{const f=$("tpAdminConfirmPass"),show=f.type==="password";f.type=show?"text":"password";$("toggleTPAdminPass").textContent=show?"Hide":"Show"};
+
  });
- setTimeout(()=>$("tpConfirmPassword")?.focus(),80);
 };
 function topPerformerHTML(month){
  const eligible=Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer");
@@ -3312,7 +3356,7 @@ function renderAll(){
   stats.querySelectorAll(".stat-load-spinner").forEach(spinner=>spinner.remove());
  });
  let m=$("overviewMonthPick").value||activeMonth,tm=$("targetMonthPick").value||activeMonth;
- const canViewTopPerformer=isAdmin||(currentUser?.type==="tl"&&team[currentUser?.tlId]?.showTopPerformer===true);$("overviewTopPerformer").innerHTML=canViewTopPerformer?topPerformerGateHTML(m,"overview"):"";$("targetTopPerformer").innerHTML=canViewTopPerformer?topPerformerGateHTML(tm,"targets"):"";
+ $("overviewTopPerformer").innerHTML=topPerformerGateHTML(m,"overview");$("targetTopPerformer").innerHTML=topPerformerGateHTML(tm,"targets");
  syncMonthNav();$("overviewMonth").textContent=monthName(m)+" performance";
  let visible=isAdmin||isViewer?Object.keys(team).filter(id=>(team[id]?.type||"tl")!=="viewer"):(currentUser?.tlId&&team[currentUser.tlId]&&(team[currentUser.tlId]?.type||"tl")!=="viewer"?[currentUser.tlId]:[]);
  if(isAdmin&&selectedAccountTypeFilter)visible=visible.filter(id=>(team[id]?.type||"tl")===selectedAccountTypeFilter);
@@ -3365,7 +3409,7 @@ $("targetTLFilter").addEventListener("change",renderAll);
 $("overviewTLSearch").addEventListener("input",renderAll);
 $("overviewShiftFilter").value="all";$("overviewShiftFilter").addEventListener("change",renderAll);
 $("overviewMonthPick").value=activeMonth;$("targetMonthPick").value=activeMonth;$("salesTrendMonthPick").value=activeMonth;$("teamComparisonMonthPick").value=activeMonth;syncMonthNav();
-function modal(title,body,saveText,onSave){$("modalHost").innerHTML=`<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="btn small" id="closeModal">✕</button></div>${body}<div class="modalfoot"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="saveModal">${saveText}</button></div></div></div>`;$("closeModal").onclick=$("cancelModal").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target.id==="modalBack")closeModal()};$("saveModal").onclick=onSave}
+function modal(title,body,saveText,onSave,hideCancel=false){$("modalHost").innerHTML=`<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="btn small" id="closeModal">✕</button></div>${body}<div class="modalfoot">${hideCancel?"":`<button class="btn" id="cancelModal">Cancel</button>`}<button class="btn primary" id="saveModal">${saveText}</button></div></div></div>`;$("closeModal").onclick=closeModal;if(!hideCancel&&$("cancelModal"))$("cancelModal").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target.id==="modalBack")closeModal()};$("saveModal").onclick=onSave}
 function closeModal(){$("modalHost").innerHTML=""}
 function monthRange(m){let [y,mo]=m.split("-").map(Number),last=new Date(y,mo,0).getDate();return {start:`${m}-01`,end:`${m}-${String(last).padStart(2,"0")}`}}
 $("addTLBtn").onclick=()=>window.editTL("");
