@@ -3683,7 +3683,10 @@ async function exportSalesOverviewPDF(){
    if(first){
     doc.setFillColor(15,19,38);doc.rect(0,0,pageW,43,"F");
     doc.setFillColor(111,91,230);doc.rect(0,0,4,43,"F");
-    text("SALES OVERVIEW REPORT",13,18,18,true,[255,255,255]);
+    const reportRange=monthRange(month);
+    const longDateFmt=v=>{const d=new Date(`${v}T00:00:00`);return `${String(d.getDate()).padStart(2,"0")}/${d.toLocaleDateString("en-US",{month:"long"})}/${d.getFullYear()}`;};
+    const reportPeriodLabel=`${longDateFmt(reportRange.start)} - ${longDateFmt(reportRange.end)}`;
+    fitText(`SALES OVERVIEW REPORT (${reportPeriodLabel})`,13,18,300,18,true,[255,255,255]);
     text(`${monthName(month)}  |  Shift: ${shiftLabel}  |  Filter: ${query||"All matching accounts"}`,13,30,9.2,false,[205,211,230]);
     text(`Generated ${new Date().toLocaleString("en-GB",{timeZone:"Asia/Karachi"})} PKT`,13,38,8,false,[165,174,199]);
     text("PERFORMANCE & SALES REPORT",right,18,9.2,true,[185,191,215],{align:"right"});
@@ -3714,7 +3717,7 @@ async function exportSalesOverviewPDF(){
      const name=typeof member==="string"?member:(member?.name||"Unnamed member");
      const value=typeof member==="string"?0:Number(member?.achievedByMonth?.[month]||0);
      doc.setFillColor(mi%2===0?251:255,mi%2===0?251:255,mi%2===0?253:255);doc.rect(left+2,y,right-left-2,rowH,"F");
-     fitText(`↳ ${name}`,left+8,y+5.8,140,8.2,false,[55,60,76]);
+     fitText(`• ${name}`,left+8,y+5.8,140,8.2,false,[55,60,76]);
      text("—",170,y+5.8,8.2,false,[125,129,145]);
      text(money(value),230,y+5.8,8.2,true,[48,53,76]);
      text("—",305,y+5.8,8.2,false,[125,129,145]);
@@ -3724,8 +3727,29 @@ async function exportSalesOverviewPDF(){
    }
   });
   drawFooter();
-  doc.save(`Sales_Overview_${month}_${shift}_Filtered_Report.pdf`);
-  toast("Scrollable multi-page filtered Sales Overview PDF exported successfully.");
+  // Ask where to save the PDF when the browser supports the native file picker.
+  // A single-account filter gets a personal report name; otherwise use the month name.
+  const [yearPart,monthPart]=String(month).split("-");
+  const monthTitle=new Date(Number(yearPart),Number(monthPart)-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  const safeFilePart=value=>String(value||"").replace(/[\\/:*?"<>|]/g,"-").replace(/\s+/g," ").trim();
+  const singleAccount=query&&records.length===1?String(records[0].account.name||"Account"):"";
+  const fileName=singleAccount
+    ? `${safeFilePart(singleAccount)} - ${monthTitle} Sales Report.pdf`
+    : `${monthTitle} Sales Record.pdf`;
+  if(typeof window.showSaveFilePicker==="function"){
+   const handle=await window.showSaveFilePicker({suggestedName:fileName,types:[{description:"PDF document",accept:{"application/pdf":[".pdf"]}}]});
+   const writable=await handle.createWritable();
+   await writable.write(doc.output("blob"));
+   await writable.close();
+   // Also register the completed PDF as a normal browser download so it appears
+   // in the browser's Downloads list after the user confirms the save location.
+   // The Save As copy remains in the folder selected by the user.
+   doc.save(fileName);
+  }else{
+   // Browsers without the Save As picker use their normal download behaviour.
+   doc.save(fileName);
+  }
+  // No success popup after export.
  }catch(error){console.error("Sales Overview PDF export failed",error);toast("Could not create the PDF. Please check your internet connection and try again.");}
  finally{if(button){button.disabled=false;button.textContent="⇩ Export PDF";}}
 }
