@@ -2597,9 +2597,13 @@ input[type="date"]:hover, input[type="month"]:hover, input[type="datetime-local"
     touch-action: pan-x pan-y;
   }
   #salesTrendChart .trend-hover-tip {
-    position: sticky;
-    left: 8px;
-    max-width: calc(100vw - 70px);
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    max-width: min(220px, calc(100vw - 48px));
+    white-space: nowrap;
+    transform: none;
   }
   #salesTrendPage .analytics-chart > div:last-child {
     font-size: 13px;
@@ -3519,8 +3523,45 @@ function renderSalesTrend(){
  $("salesTrendMonthLabel").textContent=rangeLabel+" · "+(shift==="all"?"All Shifts":shift[0].toUpperCase()+shift.slice(1));
  $("salesTrendChart").innerHTML=`<div class="trend-plot-wrap" style="position:relative"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Daily sales trend from ${esc(range.start)} to ${esc(range.end)}">${grid}<polyline points="${makePoints(values)}" fill="none" stroke="#6d5dfc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${circles}<line class="trend-hover-guide" x1="${left}" y1="${top}" x2="${left}" y2="${top+plotH}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="4 4" opacity="0" pointer-events="none"/>${labels}</svg><div class="trend-hover-tip" style="display:none;position:absolute;z-index:5;pointer-events:none;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);box-shadow:0 5px 18px rgba(0,0,0,.14);font-size:11px;font-weight:700;white-space:nowrap"></div></div><div style="margin-top:8px"><span class="muted" style="font-size:12px">Total Sale: <b style="color:var(--text)">${fmt(values.reduce((a,b)=>a+b,0))}</b></span></div>`;
  const plot=$("salesTrendChart").querySelector(".trend-plot-wrap"),svg=plot.querySelector("svg"),tip=plot.querySelector(".trend-hover-tip"),guide=svg.querySelector(".trend-hover-guide");
- const showTrendPoint=ev=>{const rect=svg.getBoundingClientRect(),viewX=(ev.clientX-rect.left)/Math.max(1,rect.width)*w,clamped=Math.max(left,Math.min(w-right,viewX)),index=Math.max(0,Math.min(days-1,Math.round((clamped-left)/(plotW/Math.max(1,days-1))))),px=x(index);tip.textContent=`${dateFmt(dates[index])} · Sale: ${fmt(values[index])}`;tip.style.display="block";guide.setAttribute("x1",px);guide.setAttribute("x2",px);guide.setAttribute("opacity","0.55");const parent=plot.getBoundingClientRect(),svgRect=svg.getBoundingClientRect(),screenX=svgRect.left-parent.left+(px/w)*svgRect.width;tip.style.left=`${Math.max(0,Math.min(parent.width-tip.offsetWidth,screenX-tip.offsetWidth/2))}px`;tip.style.top=`${Math.max(0,svgRect.top-parent.top+top/h*svgRect.height-tip.offsetHeight-8)}px`;};
- svg.addEventListener("pointermove",showTrendPoint);svg.addEventListener("pointerdown",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")showTrendPoint(ev);});
+ const showTrendPoint=ev=>{
+  // Convert the real screen position into SVG viewBox coordinates. This remains
+  // accurate when the chart is horizontally scrolled on mobile.
+  const rect=svg.getBoundingClientRect();
+  let clientX=ev.clientX;
+  if(!Number.isFinite(clientX)&&ev.changedTouches?.length)clientX=ev.changedTouches[0].clientX;
+  if(!Number.isFinite(clientX))return;
+  let viewX;
+  try{
+   const point=svg.createSVGPoint();point.x=clientX;point.y=ev.clientY||rect.top;
+   viewX=point.matrixTransform(svg.getScreenCTM().inverse()).x;
+  }catch(_){
+   viewX=(clientX-rect.left)/Math.max(1,rect.width)*w;
+  }
+  const clamped=Math.max(left,Math.min(w-right,viewX));
+  const index=days<=1?0:Math.max(0,Math.min(days-1,Math.round((clamped-left)/(plotW/(days-1)))));
+  const px=x(index);
+  tip.textContent=`${dateFmt(dates[index])} · Sale: ${fmt(values[index])}`;
+  tip.style.display="block";
+  guide.setAttribute("x1",px);guide.setAttribute("x2",px);guide.setAttribute("opacity","0.55");
+  const parent=plot.getBoundingClientRect(),svgRect=svg.getBoundingClientRect();
+  // The plot is horizontally scrollable on phones. Convert the selected SVG
+  // point to the plot's scroll-content coordinates so the tooltip stays above
+  // that exact node instead of sticking to the left edge of the viewport.
+  const pointScreenX=svgRect.left+(px/w)*svgRect.width;
+  const pointContentX=pointScreenX-parent.left+plot.scrollLeft;
+  const pointContentY=svgRect.top-parent.top+plot.scrollTop+(top/h)*svgRect.height;
+  const tipWidth=tip.offsetWidth,tipHeight=tip.offsetHeight;
+  const minLeft=plot.scrollLeft+4;
+  const maxLeft=plot.scrollLeft+plot.clientWidth-tipWidth-4;
+  let tipLeft=pointContentX-tipWidth/2;
+  tipLeft=Math.max(minLeft,Math.min(maxLeft,tipLeft));
+  tip.style.left=`${tipLeft}px`;
+  tip.style.top=`${Math.max(plot.scrollTop+4,pointContentY-tipHeight-10)}px`;
+ };
+ svg.addEventListener("pointermove",ev=>{if(ev.pointerType!=="touch"&&ev.pointerType!=="pen")showTrendPoint(ev);});
+ svg.addEventListener("pointerdown",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")showTrendPoint(ev);});
+ svg.addEventListener("pointerup",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")showTrendPoint(ev);});
+ svg.addEventListener("touchend",ev=>showTrendPoint(ev),{passive:true});
  svg.addEventListener("pointerleave",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")return;tip.style.display="none";guide.setAttribute("opacity","0");});
 }
 function renderTeamComparison(){
