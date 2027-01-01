@@ -2623,7 +2623,7 @@ input[type="date"]:hover, input[type="month"]:hover, input[type="datetime-local"
 
    <div id="bonusAnnouncementsOverview"></div>
    <div id="overviewTopPerformer"></div>
-   <div class="panel"><div class="panelhead overview-panelhead"><h2 id="overviewMonth">This month's performance</h2><div class="toolbar month-nav overview-month-nav" id="overviewMonthNav"><div class="overview-search adminOnly"><input id="overviewTLSearch" type="search" autocomplete="off" placeholder="Search Team Lead or employee by name…" aria-label="Search Team Leads or employees"></div><select id="overviewShiftFilter" aria-label="Filter by shift" class="shift-filter adminOnly"><option value="all">All Shifts</option><option value="morning">Morning</option><option value="evening">Evening</option><option value="night">Night</option></select><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="overviewMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="overviewMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="overviewMonthPick" aria-label="Next month">›</button><input type="month" id="overviewMonthPick" hidden></div></div><div id="overviewCards" class="cards"></div></div>
+   <div class="panel"><div class="panelhead overview-panelhead"><h2 id="overviewMonth">This month's performance</h2><div class="toolbar month-nav overview-month-nav" id="overviewMonthNav"><div class="overview-search adminOnly"><input id="overviewTLSearch" type="search" autocomplete="off" placeholder="Search Team Lead or employee by name…" aria-label="Search Team Leads or employees"></div><button class="btn primary adminOnly" id="exportSalesOverviewPdf" type="button" title="Export the currently filtered Sales Overview to PDF">⇩ Export PDF</button><select id="overviewShiftFilter" aria-label="Filter by shift" class="shift-filter adminOnly"><option value="all">All Shifts</option><option value="morning">Morning</option><option value="evening">Evening</option><option value="night">Night</option></select><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="overviewMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="overviewMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="overviewMonthPick" aria-label="Next month">›</button><input type="month" id="overviewMonthPick" hidden></div></div><div id="overviewCards" class="cards"></div></div>
   </section>
   <section id="tlOverviewPage" class="hidden">
    <div id="generalAnnouncementsTL"></div>
@@ -3147,6 +3147,7 @@ $("sidebarBackdrop").onclick=()=>$("sidebar").classList.remove("open");
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sidebar").classList.remove("open")});
 function toggleTheme(){theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("tms-theme",theme)}
 $("salesTrendShift")?.addEventListener("change",renderSalesTrend);
+$("exportSalesOverviewPdf")?.addEventListener("click",exportSalesOverviewPDF);
 $("overviewMonthPick")?.addEventListener("change",renderAll);$("salesTrendMonthPick")?.addEventListener("change",()=>{syncMonthNav();renderSalesTrend()});$("teamComparisonMonthPick")?.addEventListener("change",()=>{syncMonthNav();renderTeamComparison()});
 $("periodSettingsBtn").onclick=()=>{
  if(!isAdmin)return;
@@ -3372,6 +3373,115 @@ function renderTeamComparison(){
  host.innerHTML=rows.length?rows.map(r=>{const pct=r.target>0?(r.achieved/r.target*100):0;const barWidth=Math.max(0,Math.min(100,pct));return `<div class="comparison-row" data-account-id="${esc(r.id)}"><div class="comparison-name">${esc(r.name)}<div class="muted" style="font-size:10px;font-weight:500">${r.type==="solo"?"Solo":"Team Lead"} · ${esc(r.shift[0].toUpperCase()+r.shift.slice(1))}</div></div><div class="comparison-track" title="${fmt(r.achieved)} achieved of ${fmt(r.target)} target · ${pct.toFixed(1)}%"><div class="comparison-fill" style="width:${barWidth.toFixed(2)}%"></div></div><div class="comparison-value">${fmt(r.achieved)} <span class="muted" style="font-weight:500">/ ${fmt(r.target)}</span> <span class="muted" style="font-size:10px;font-weight:500">(${pct.toFixed(1)}%)</span></div></div>`}).join(""):'<div class="empty">No teams or Solo accounts available for comparison.</div>';
  if(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches){host.querySelectorAll(".comparison-row[data-account-id]").forEach(el=>{const old=previous.get(el.dataset.accountId);if(old){const now=el.getBoundingClientRect(),dy=old.top-now.top;if(Math.abs(dy)>2)el.animate([{transform:`translateY(${dy}px)`},{transform:"translateY(0)"}],{duration:650,easing:"cubic-bezier(.2,.75,.25,1)"});}});}
 }
+async function exportSalesOverviewPDF(){
+ if(!isAdmin){toast("Only Admin can export Sales Overview.");return;}
+ const month=$("overviewMonthPick")?.value||activeMonth;
+ const query=String($("overviewTLSearch")?.value||"").trim().toLocaleLowerCase();
+ const shift=String($("overviewShiftFilter")?.value||"all").toLowerCase();
+ let ids=Object.keys(team||{}).filter(id=>(team[id]?.type||"tl")!=="viewer");
+ if(selectedAccountTypeFilter)ids=ids.filter(id=>(team[id]?.type||"tl")===selectedAccountTypeFilter);
+ if(shift!=="all")ids=ids.filter(id=>String(team[id]?.shift||"morning").toLowerCase()===shift);
+ if(query)ids=ids.filter(id=>{const account=team[id]||{},members=[...(Array.isArray(account.teamMembers)?account.teamMembers:Object.values(account.teamMembers||{})),...(Array.isArray(account.deletedTeamMembers)?account.deletedTeamMembers:Object.values(account.deletedTeamMembers||{}))];return String(account.name||"").toLocaleLowerCase().includes(query)||members.some(m=>String(typeof m==="string"?m:(m?.name||"")).toLocaleLowerCase().includes(query));});
+ if(!ids.length){toast("No records match the current Sales Overview filters.");return;}
+ // When a TL/employee is searched, show that account's configured shift.
+ // Only an unfiltered export of everyone should say "All Shifts".
+ const shiftNames=[...new Set(ids.map(id=>String(team[id]?.shift||"morning").trim().toLowerCase()).filter(Boolean))];
+ const shiftLabel=shift!=="all"
+   ? (shift==="morning"?"Morning":shift==="evening"?"Evening":shift.charAt(0).toUpperCase()+shift.slice(1))
+   : (!query?"All Shifts":shiftNames.length===1
+       ? (shiftNames[0].charAt(0).toUpperCase()+shiftNames[0].slice(1))
+       : shiftNames.map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(" / "));
+ const button=$("exportSalesOverviewPdf");if(button){button.disabled=true;button.textContent="Preparing PDF…";}
+ try{
+  const {jsPDF}=await import("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/+esm");
+  // Multi-page A3 report: the PDF viewer can scroll through every row without clipping.
+  const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a3"});
+  const pageW=420,pageH=297,left=12,right=408,top=14,bottom=283;
+  const money=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+  const FONT_SCALE=1.25;
+  const text=(str,x,yy,size=7,bold=false,color=[35,40,55],opts={})=>{doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size*FONT_SCALE);doc.setTextColor(...color);doc.text(String(str),x,yy,opts);};
+  const fitText=(str,x,yy,maxWidth,size=7,bold=false,color=[35,40,55])=>{doc.setFont("helvetica",bold?"bold":"normal");let fs=size*FONT_SCALE;doc.setFontSize(fs);while(doc.getTextWidth(String(str))>maxWidth&&fs>6){fs-=.25;doc.setFontSize(fs);}doc.setTextColor(...color);doc.text(String(str),x,yy,{maxWidth});};
+  const ordered=rankedCardIds(ids,month);
+  const records=ordered.map(id=>{
+   const account=team[id]||{},isSolo=account.type==="solo";
+   const members=isSolo?[]:[...(Array.isArray(account.teamMembers)?account.teamMembers:Object.values(account.teamMembers||{})),...(Array.isArray(account.deletedTeamMembers)?account.deletedTeamMembers:Object.values(account.deletedTeamMembers||{}))];
+   return {id,account,isSolo,members,target:Number(targets[month]?.[id]?.target||0),ach:Number(achievedFor(id,month)||0)};
+  });
+  const memberCount=records.reduce((n,r)=>n+r.members.length,0);
+  const grandTarget=records.reduce((a,r)=>a+r.target,0),grandAch=records.reduce((a,r)=>a+r.ach,0);
+  const summary=[["ACCOUNTS",String(records.length)],["TEAM MEMBERS",String(memberCount)],["TOTAL TARGET",money(grandTarget)],["TOTAL ACHIEVED",money(grandAch)],["REMAINING",money(Math.max(0,grandTarget-grandAch))],["COMPLETION",`${grandTarget?(grandAch/grandTarget*100).toFixed(1):"0.0"}%`]];
+  const rowH=8.2;
+  let pageNo=1,y=0;
+  function drawTableHeader(){
+   doc.setFillColor(231,233,243);doc.rect(left,y,right-left,11,"F");
+   text("ACCOUNT / TEAM MEMBER",left+3,y+7.5,9.2,true,[70,76,98]);
+   text("TARGET",170,y+7.5,9.2,true,[70,76,98]);
+   text("ACHIEVED / SALE",230,y+7.5,9.2,true,[70,76,98]);
+   text("REMAINING",305,y+7.5,9.2,true,[70,76,98]);
+   text("COMPLETION",right-3,y+7.5,9.2,true,[70,76,98],{align:"right"});
+   doc.setDrawColor(211,215,226);doc.setLineWidth(.22);
+   [158,218,290,355].forEach(x=>doc.line(x,y,x,bottom));
+   y+=11;
+  }
+  function drawFooter(){
+   doc.setDrawColor(220,223,230);doc.setLineWidth(.25);doc.line(left,pageH-10,right,pageH-10);
+   text("Target Management System · Confidential",left,pageH-5,7.2,false,[115,120,132]);
+   text(`${month} · Page ${pageNo}`,right,pageH-5,7.2,false,[115,120,132],{align:"right"});
+  }
+  function newPage(first=false){
+   if(!first){drawFooter();doc.addPage("a3","landscape");pageNo++;}
+   y=top;
+   if(first){
+    doc.setFillColor(15,19,38);doc.rect(0,0,pageW,43,"F");
+    doc.setFillColor(111,91,230);doc.rect(0,0,4,43,"F");
+    text("SALES OVERVIEW REPORT",13,18,18,true,[255,255,255]);
+    text(`${monthName(month)}  |  Shift: ${shiftLabel}  |  Filter: ${query||"All matching accounts"}`,13,30,9.2,false,[205,211,230]);
+    text(`Generated ${new Date().toLocaleString("en-GB",{timeZone:"Asia/Karachi"})} PKT`,13,38,8,false,[165,174,199]);
+    text("PERFORMANCE & SALES REPORT",right,18,9.2,true,[185,191,215],{align:"right"});
+    const gap=4,cardW=(right-left-gap*5)/6;
+    summary.forEach((item,i)=>{const x=left+i*(cardW+gap);doc.setFillColor(244,245,250);doc.roundedRect(x,47,cardW,18,2,2,"F");text(item[0],x+4,54,6.6,true,[105,111,130]);fitText(item[1],x+4,62,cardW-8,10,true,[38,43,75]);});
+    y=72;
+   }
+   drawTableHeader();
+  }
+  newPage(true);
+  function ensureRoom(extra=0){
+   if(y+rowH+extra>bottom){newPage(false);}
+  }
+  records.forEach(r=>{
+   const pct=r.target>0?r.ach/r.target*100:0,remaining=Math.max(0,r.target-r.ach);
+   ensureRoom(r.isSolo?2.5:0);
+   doc.setFillColor(237,238,248);doc.rect(left,y,right-left,rowH,"F");
+   doc.setFillColor(104,87,220);doc.rect(left,y,1.5,rowH,"F");
+   fitText(`${r.account.name||"Unnamed"}  ·  ${r.isSolo?"SOLO ACCOUNT":"TEAM LEAD"}`,left+4,y+5.8,140,8.6,true,[42,39,91]);
+   text(money(r.target),170,y+5.8,8.6,true,[48,53,76]);
+   text(money(r.ach),230,y+5.8,8.6,true,[35,125,91]);
+   text(money(remaining),305,y+5.8,8.6,true,[48,53,76]);
+   text(`${pct.toFixed(1)}%`,right-3,y+5.8,8.6,true,[48,53,76],{align:"right"});
+   y+=rowH+(r.isSolo?2.5:0);
+   if(!r.isSolo&&r.members.length){
+    r.members.forEach((member,mi)=>{
+     ensureRoom();
+     const name=typeof member==="string"?member:(member?.name||"Unnamed member");
+     const value=typeof member==="string"?0:Number(member?.achievedByMonth?.[month]||0);
+     doc.setFillColor(mi%2===0?251:255,mi%2===0?251:255,mi%2===0?253:255);doc.rect(left+2,y,right-left-2,rowH,"F");
+     fitText(`↳ ${name}`,left+8,y+5.8,140,8.2,false,[55,60,76]);
+     text("—",170,y+5.8,8.2,false,[125,129,145]);
+     text(money(value),230,y+5.8,8.2,true,[48,53,76]);
+     text("—",305,y+5.8,8.2,false,[125,129,145]);
+     text("—",right-3,y+5.8,8.2,false,[125,129,145],{align:"right"});
+     y+=rowH;
+    });
+   }
+  });
+  drawFooter();
+  doc.save(`Sales_Overview_${month}_${shift}_Filtered_Report.pdf`);
+  toast("Scrollable multi-page filtered Sales Overview PDF exported successfully.");
+ }catch(error){console.error("Sales Overview PDF export failed",error);toast("Could not create the PDF. Please check your internet connection and try again.");}
+ finally{if(button){button.disabled=false;button.textContent="⇩ Export PDF";}}
+}
+window.exportSalesOverviewPDF=exportSalesOverviewPDF;
+
 function renderAll(){
  if(!currentUser)return;
  document.querySelector('[data-page="tlOverview"]')?.classList.toggle("hidden",isAdmin||isViewer||!["tl","solo"].includes(currentUser?.type)||team[currentUser?.tlId]?.overallProgressAccess!=="overallProgress");
