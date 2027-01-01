@@ -3337,32 +3337,33 @@ function renderRankedCardList(container,ids,month){
 function renderSalesTrend(){
  if(!isAdmin&&currentUser?.type!=="tl")return;
  const month=$("salesTrendMonthPick")?.value||activeMonth,shift=$("salesTrendShift")?.value||"all";syncMonthNav();
- const [year,monthNo]=month.split("-").map(Number),days=new Date(year,monthNo,0).getDate();
- const teamDaily=Array(days).fill(0),soloDaily=Array(days).fill(0);
+ // Follow the administrator's working-period boundaries (e.g. 4th–3rd), not calendar months.
+ const range=monthRange(month),parseKey=k=>{const [yy,mm,dd]=k.split("-").map(Number);return new Date(Date.UTC(yy,mm-1,dd));};
+ const start=parseKey(range.start),end=parseKey(range.end),dates=[];
+ for(let d=new Date(start);d<=end;d.setUTCDate(d.getUTCDate()+1))dates.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`);
+ const daily=new Map(dates.map(d=>[d,0]));
  for(const entry of Object.values(activityLogs||{})){
   const ts=Number(entry?.timestamp||0);if(!ts)continue;
-  const date=pktParts(ts).date;if(!date.startsWith(month+"-"))continue;
-  const accountId=accountIdForSaleLog(entry);
-  let entryShift=String(entry?.shift||"").toLowerCase();
+  const date=pktParts(ts).date;if(!daily.has(date))continue;
+  const accountId=accountIdForSaleLog(entry);let entryShift=String(entry?.shift||"").toLowerCase();
   if(!entryShift&&accountId)entryShift=String(team[accountId]?.shift||"").toLowerCase();
   if(shift!=="all"&&entryShift!==shift)continue;
-  const day=Number(date.slice(8,10));if(day<1||day>days)continue;
   const amount=activityLogSaleAmount(entry);if(!Number.isFinite(amount))continue;
-  const type=String(entry?.accountType||"").toLowerCase()==="solo"||team[accountId]?.type==="solo"?"solo":"team";
-  (type==="solo"?soloDaily:teamDaily)[day-1]+=amount;
+  daily.set(date,Number((daily.get(date)+amount).toFixed(2)));
  }
- const teamValues=teamDaily.map(v=>Number(v.toFixed(2))),soloValues=soloDaily.map(v=>Number(v.toFixed(2))),values=teamValues.map((v,i)=>Number((v+soloValues[i]).toFixed(2))),max=Math.max(0,...values),w=900,h=260,left=42,right=16,top=18,bottom=34,plotW=w-left-right,plotH=h-top-bottom;
+ const values=dates.map(d=>daily.get(d)||0),days=dates.length,max=Math.max(0,...values),w=900,h=260,left=42,right=16,top=18,bottom=34,plotW=w-left-right,plotH=h-top-bottom;
  const x=i=>left+(days<=1?0:i*plotW/(days-1)),y=v=>top+plotH-(max>0?v/max*plotH:0);
  const makePoints=arr=>arr.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
  const grid=[0,.25,.5,.75,1].map(f=>{const yy=top+plotH*(1-f),val=max*f;return `<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3 5"/><text x="${left-8}" y="${yy+4}" text-anchor="end" fill="var(--text-secondary)" font-size="10">${fmt(val)}</text>`}).join("");
- const labels=values.map((v,i)=>`<text x="${x(i)}" y="${h-8}" text-anchor="middle" fill="var(--text-secondary)" font-size="${days>27?8:9}">${i+1}</text>`).join("");
+ // Show every date on the X axis; display only the day number (no month suffix).
+ const labels=values.map((v,i)=>{const d=parseKey(dates[i]);return `<text x="${x(i)}" y="${h-8}" text-anchor="middle" fill="var(--text-secondary)" font-size="${days>27?8:9}">${d.getUTCDate()}</text>`}).join("");
  const circles=values.map((v,i)=>v>0?`<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="#6d5dfc"/>`:"").join("");
- $("salesTrendMonthLabel").textContent=monthName(month)+" · "+(shift==="all"?"All Shifts":shift[0].toUpperCase()+shift.slice(1));
- $("salesTrendChart").innerHTML=`<div class="trend-plot-wrap" style="position:relative"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Daily sales trend including Team Lead and Solo sales for ${esc(monthName(month))}">${grid}<polyline points="${makePoints(values)}" fill="none" stroke="#6d5dfc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${circles}<line class="trend-hover-guide" x1="${left}" y1="${top}" x2="${left}" y2="${top+plotH}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="4 4" opacity="0" pointer-events="none"/>${labels}</svg><div class="trend-hover-tip" style="display:none;position:absolute;z-index:5;pointer-events:none;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);box-shadow:0 5px 18px rgba(0,0,0,.14);font-size:11px;font-weight:700;white-space:nowrap"></div></div><div style="margin-top:8px"><span class="muted" style="font-size:12px">Total Sale: <b style="color:var(--text)">${fmt(values.reduce((a,b)=>a+b,0))}</b></span></div>`;
+ const rangeLabel=`${dateFmt(range.start)} – ${dateFmt(range.end)}`;
+ $("salesTrendMonthLabel").textContent=rangeLabel+" · "+(shift==="all"?"All Shifts":shift[0].toUpperCase()+shift.slice(1));
+ $("salesTrendChart").innerHTML=`<div class="trend-plot-wrap" style="position:relative"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Daily sales trend from ${esc(range.start)} to ${esc(range.end)}">${grid}<polyline points="${makePoints(values)}" fill="none" stroke="#6d5dfc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${circles}<line class="trend-hover-guide" x1="${left}" y1="${top}" x2="${left}" y2="${top+plotH}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="4 4" opacity="0" pointer-events="none"/>${labels}</svg><div class="trend-hover-tip" style="display:none;position:absolute;z-index:5;pointer-events:none;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);box-shadow:0 5px 18px rgba(0,0,0,.14);font-size:11px;font-weight:700;white-space:nowrap"></div></div><div style="margin-top:8px"><span class="muted" style="font-size:12px">Total Sale: <b style="color:var(--text)">${fmt(values.reduce((a,b)=>a+b,0))}</b></span></div>`;
  const plot=$("salesTrendChart").querySelector(".trend-plot-wrap"),svg=plot.querySelector("svg"),tip=plot.querySelector(".trend-hover-tip"),guide=svg.querySelector(".trend-hover-guide");
- const showTrendPoint=ev=>{const rect=svg.getBoundingClientRect(),viewX=(ev.clientX-rect.left)/Math.max(1,rect.width)*w;const clamped=Math.max(left,Math.min(w-right,viewX));const index=Math.max(0,Math.min(days-1,Math.round((clamped-left)/(plotW/Math.max(1,days-1)))));const px=x(index);tip.textContent=`Day ${index+1} · Sale: ${fmt(values[index])}`;tip.style.display="block";guide.setAttribute("x1",px);guide.setAttribute("x2",px);guide.setAttribute("opacity","0.55");const parent=plot.getBoundingClientRect(),svgRect=svg.getBoundingClientRect(),screenX=svgRect.left-parent.left+(px/w)*svgRect.width;tip.style.left=`${Math.max(0,Math.min(parent.width-tip.offsetWidth,screenX-tip.offsetWidth/2))}px`;tip.style.top=`${Math.max(0,svgRect.top-parent.top+top/h*svgRect.height-tip.offsetHeight-8)}px`;};
- svg.addEventListener("pointermove",showTrendPoint);
- svg.addEventListener("pointerdown",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")showTrendPoint(ev);});
+ const showTrendPoint=ev=>{const rect=svg.getBoundingClientRect(),viewX=(ev.clientX-rect.left)/Math.max(1,rect.width)*w,clamped=Math.max(left,Math.min(w-right,viewX)),index=Math.max(0,Math.min(days-1,Math.round((clamped-left)/(plotW/Math.max(1,days-1))))),px=x(index);tip.textContent=`${dateFmt(dates[index])} · Sale: ${fmt(values[index])}`;tip.style.display="block";guide.setAttribute("x1",px);guide.setAttribute("x2",px);guide.setAttribute("opacity","0.55");const parent=plot.getBoundingClientRect(),svgRect=svg.getBoundingClientRect(),screenX=svgRect.left-parent.left+(px/w)*svgRect.width;tip.style.left=`${Math.max(0,Math.min(parent.width-tip.offsetWidth,screenX-tip.offsetWidth/2))}px`;tip.style.top=`${Math.max(0,svgRect.top-parent.top+top/h*svgRect.height-tip.offsetHeight-8)}px`;};
+ svg.addEventListener("pointermove",showTrendPoint);svg.addEventListener("pointerdown",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")showTrendPoint(ev);});
  svg.addEventListener("pointerleave",ev=>{if(ev.pointerType==="touch"||ev.pointerType==="pen")return;tip.style.display="none";guide.setAttribute("opacity","0");});
 }
 function renderTeamComparison(){
